@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nobunaga — スマホでAIを学習させる</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: sans-serif; margin: 0; padding: 16px; line-height: 1.7; max-width: 720px; margin-inline: auto; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.15rem; margin-top: 2em; border-left: 6px solid #d97706; padding-left: 8px; }
+  button { font-size: 1rem; padding: 10px 18px; margin: 4px 4px 4px 0; border-radius: 8px; border: 1px solid #888; background: #d97706; color: #fff; }
+  button.sub { background: transparent; color: inherit; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 0.95rem; }
+  .card { border: 1px solid #8886; border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  .num { font-variant-numeric: tabular-nums; font-weight: bold; }
+  #lmOut, #xorOut { white-space: pre-wrap; word-break: break-all; background: #8881; border-radius: 8px; padding: 10px; min-height: 3em; }
+  canvas { width: 100%; height: 120px; background: #8881; border-radius: 8px; }
+  small { opacity: .8; }
+</style>
+</head>
+<body>
+<h1>nobunaga — スマホでAIを学習させる</h1>
+<p>このページは、<strong>あなたのスマホの中だけで</strong>AIが学習します。
+サーバーには何も送りません。アプリのインストールも不要です。
+学習のしくみは <a href="../how-to-train.md">学習ガイド</a> を先に読むと分かりやすいです。</p>
+
+<h2>練習1: 一番小さい学習（XOR）</h2>
+<div class="card">
+  <p>4問のパズルをAIに解かせます。「学習開始」を押すと、間違いの点数（loss）が下がっていき、やがて全問正解になります。</p>
+  <button id="xorStart">学習開始</button>
+  <button id="xorReset" class="sub">最初から</button>
+  <p>繰り返し回数: <span class="num" id="xorStep">0</span> ／ loss: <span class="num" id="xorLoss">-</span></p>
+  <canvas id="xorGraph" width="640" height="120"></canvas>
+  <div id="xorOut">予測はここに表示されます</div>
+</div>
+
+<h2>練習2: ことばAIを学習させる</h2>
+<div class="card">
+  <p>下の文章が「教科書」です。<strong>自分の文章に書き換えて</strong>学習させることもできます。
+  学習すると、AIが文章の続きを書けるようになります。</p>
+  <textarea id="lmText" rows="8">人工知能は、人間の知能を機械で再現する技術である。機械学習は、データから規則を自動で学ぶ手法である。ニューラルネットワークは、脳の神経回路を模した計算モデルである。深層学習は、多層のニューラルネットワークを用いる手法である。言語モデルは、文章の次の単語を予測するモデルである。予測を繰り返すことで、文章を生成できる。小さなモデルから作り始めることが、理解への近道である。まず数えることから始める。次に学習させる。最後に大きなモデルへ進む。誰でも、自分のパソコンで、今日から始められる。学習とは、予測と答え合わせを繰り返すことである。間違いを少しずつ直すことで、モデルは賢くなる。データの質が、モデルの質を決める。良い文章で学べば、良い文章が書けるようになる。</textarea>
+  <p>
+    <button id="lmStart">学習開始</button>
+    <button id="lmStop" class="sub">止める</button>
+    <button id="lmGen" class="sub">文章を書かせる</button>
+  </p>
+  <p>学習回数: <span class="num" id="lmStep">0</span> ／ loss: <span class="num" id="lmLoss">-</span>
+  ／ パラメータ数: <span class="num" id="lmParams">-</span></p>
+  <canvas id="lmGraph" width="640" height="120"></canvas>
+  <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。数百〜数千回で文章らしくなります。スマホの発熱が気になったら「止める」を押してください（電池の消費も増えます）。</small></p>
+  <div id="lmOut">AIが書いた文章はここに表示されます</div>
+</div>
+
+<p><small>nobunaga (MIT License) — ソース: <a href="https://github.com/shortcut-guide/nobunaga">github.com/shortcut-guide/nobunaga</a></small></p>
+
+<script src="model.js"></script>
+<script>
+"use strict";
+function drawGraph(canvas, hist, color) {
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (hist.length < 2) return;
+  const max = Math.max(...hist) * 1.05, min = 0;
+  ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2;
+  hist.forEach((v, i) => {
+    const x = (i / (hist.length - 1)) * canvas.width;
+    const y = canvas.height - ((v - min) / (max - min)) * (canvas.height - 8) - 4;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  });
+  ctx.stroke();
+}
+
+/* XOR */
+let xor = new XorNet(0), xorTimer = null, xorHist = [], xorSteps = 0;
+const $ = (id) => document.getElementById(id);
+function xorShow() {
+  $("xorStep").textContent = xorSteps;
+  $("xorOut").textContent = "予測: " + xor.X.map((x, i) =>
+    `[${x}] → ${xor.predict()[i].toFixed(3)}（正解 ${xor.Y[i][0]}）`).join("\n");
+}
+$("xorStart").onclick = () => {
+  if (xorTimer) return;
+  xorTimer = setInterval(() => {
+    let l = 0;
+    for (let i = 0; i < 50; i++) l = xor.trainStep(1.0);
+    xorSteps += 50; xorHist.push(l);
+    $("xorLoss").textContent = l.toFixed(4);
+    drawGraph($("xorGraph"), xorHist, "#d97706"); xorShow();
+    if (l < 0.001 || xorSteps >= 3000) { clearInterval(xorTimer); xorTimer = null; }
+  }, 30);
+};
+$("xorReset").onclick = () => {
+  clearInterval(xorTimer); xorTimer = null;
+  xor = new XorNet(0); xorHist = []; xorSteps = 0;
+  $("xorLoss").textContent = "-"; xorShow();
+};
+xorShow();
+
+/* CharLM */
+let lm = null, lmTimer = null, lmHist = [], lmRng = { s: 1234567 };
+function lmBuild() {
+  lm = new CharLM($("lmText").value, {});
+  lmHist = []; lmRng = { s: 1234567 };
+  $("lmParams").textContent = lm.paramCount().toLocaleString();
+  $("lmStep").textContent = "0"; $("lmLoss").textContent = "-";
+}
+$("lmText").addEventListener("change", lmBuild);
+lmBuild();
+$("lmStart").onclick = () => {
+  if (lmTimer) return;
+  if (lm && lm.ids.length && $("lmText").value !== lm._src) { /* rebuild below */ }
+  lm._src = $("lmText").value;
+  if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
+  lmTimer = setInterval(() => {
+    let l = 0;
+    for (let i = 0; i < 2; i++) l = lm.trainStep(32, 0.01, lmRng);
+    lmHist.push(l);
+    $("lmStep").textContent = lm.step;
+    $("lmLoss").textContent = l.toFixed(3);
+    drawGraph($("lmGraph"), lmHist, "#2563eb");
+  }, 30);
+};
+$("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; };
+$("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
+</script>
+</body>
+</html>
