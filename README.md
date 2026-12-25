@@ -1,5 +1,7 @@
 # nobunaga — AIを0から作る
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 フレームワークに頼らず、**自分の手でAIを組み立てて理解する**ためのオープンソース教材。
 普通のパソコン（GPUなし・CPUのみ）で動く。小さく始めて、段階的に大きくする。
 
@@ -40,4 +42,7 @@ cd 02_bigram_lm && python3 bigram.py
 
 ## ライセンス
 
-MIT
+MIT License — Copyright (c) 2026 Shortcut (Taisei Fukui)
+
+本リポジトリの全コンテンツ（コード・文章・データ）は MIT ライセンスで提供する。
+商用利用・改変・再配布が可能（著作権表示とライセンス文の同梱が条件）。詳細は [LICENSE](LICENSE) を参照。
