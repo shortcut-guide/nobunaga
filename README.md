@@ -6,7 +6,7 @@
 ## 始め方（3分）
 
 ```bash
-git clone <このリポジトリ>
+git clone https://github.com/shortcut-guide/nobunaga.git
 cd nobunaga
 python3 01_numpy_nn/train_xor.py     # 依存は numpy だけ
 cd 02_bigram_lm && python3 bigram.py
