@@ -15,6 +15,7 @@ cd 02_bigram_lm && python3 bigram.py
 ```
 
 必要なもの: Python 3.10+ / numpy のみ。それ以外は各ステップで追加する。
+（Step 3 は PyTorch が必要: `pip install torch --index-url https://download.pytorch.org/whl/cpu`）
 
 ## ロードマップ
 
@@ -22,7 +23,7 @@ cd 02_bigram_lm && python3 bigram.py
 |---|---|---|
 | 1 | ニューラルネットを numpy だけで手書き（順伝播・逆伝播） | ✅ 動作確認済み |
 | 2 | 最小の言語モデル bigram（数えるだけのLLMの原型） | ✅ 動作確認済み |
-| 3 | ミニ Transformer を自作（Attention を手書き） | 🚧 設計中 |
+| 3 | ミニ Transformer を自作（Attention を手書き） | ✅ 動作確認済み |
 | 4 | 日本語BPEトークナイザを自作 | 予定 |
 | 5 | 小規模LLMを事前学習（GPU推奨・数千万パラメータ級） | 予定 |
 | 6 | 自分のデータで追加学習 / 公開 | 予定 |
