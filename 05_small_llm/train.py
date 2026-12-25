@@ -1,0 +1,253 @@
+"""Step 5: 小規模LLMの事前学習 (BPEトークナイザ + Transformer)
+
+Step 3 との違いは3つ。これが「本物のLLMの学習」と同じ形:
+  1. 文字ではなく Step 4 の BPEトークン単位で学習する
+  2. データを「学習用 (train)」と「評価用 (val)」に分け、見せていない文章で
+     成績を測る (Step 3 の 1.5 は学習データへの評価で、暗記を含んでいた)
+  3. トークナイザも学習用データだけで作る (評価データの情報を漏らさない)
+
+評価の見方:
+  - train loss が下がる = 教科書を覚えている
+  - val perplexity が下がる = 初めての文章でも予測できる (本当の実力)
+  - 両方が離れていく = 過学習 (暗記に寄っている) のサイン
+
+依存: PyTorch (CPU版で十分)
+  pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+実行: python3 train.py [コーパスのパス]
+  省略時は ../data/corpus.txt。学習済みは checkpoint.pt に保存される。
+"""
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "04_bpe_tokenizer"))
+from tokenizer import BPETokenizer  # noqa: E402  Step 4 の自作トークナイザ
+
+# ---------------- 設定 ----------------
+torch.manual_seed(0)
+np.random.seed(0)
+torch.set_num_threads(1)  # Step 3 の実測: 小規模+少コアでは 1 スレッドが最速
+
+BLOCK_SIZE = 64      # 文脈の長さ (トークン数)
+BATCH_SIZE = 8
+N_EMBD = 64
+N_HEAD = 4
+N_LAYER = 2
+DROPOUT = 0.2        # 過学習対策 (v1: 0.1 では暗記が止まらなかった)
+MAX_STEPS = 400
+LR = 2e-3
+WEIGHT_DECAY = 0.1   # 過学習対策: パラメータの大きさに罰則
+EVAL_EVERY = 50
+PATIENCE = 4         # 早期終了: val が 4 回連続で改善しなければ止めて最良を残す
+BPE_MERGES = 300
+DEVICE = "cpu"
+
+# ---------------- データ: 分割 -> トークナイズ ----------------
+default_corpus = Path(__file__).resolve().parent.parent / "data" / "corpus.txt"
+corpus_path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_corpus
+text = corpus_path.read_text(encoding="utf-8")
+split = int(len(text) * 0.9)
+train_text, val_text = text[:split], text[split:]
+print(f"コーパス: {corpus_path.name} / 全 {len(text)} 文字 "
+      f"-> 学習用 {len(train_text)} 文字 / 評価用 {len(val_text)} 文字")
+
+# トークナイザは学習用だけで学習する (評価データを見せない)
+tk = BPETokenizer().train(train_text, num_merges=BPE_MERGES)
+vocab_size = len(tk.vocab)
+train_ids = tk.encode(train_text)
+val_ids = tk.encode(val_text)
+print(f"BPE: 語彙 {vocab_size} / 学習用 {len(train_ids)} トークン / 評価用 {len(val_ids)} トークン "
+      f"({len(train_ids)/len(train_text):.2f} トークン/文字)")
+train_data = torch.tensor(train_ids, dtype=torch.long)
+val_data = torch.tensor(val_ids, dtype=torch.long)
+
+
+def token_bigram_val_perplexity() -> float:
+    """トークン版 bigram を学習用で数え、評価用で測る (Transformer と同じ条件)。"""
+    V = vocab_size
+    N = np.ones((V, V))
+    for a, b in zip(train_ids, train_ids[1:]):
+        N[a, b] += 1
+    P = N / N.sum(axis=1, keepdims=True)
+    nll = -np.mean([np.log(P[val_ids[i], val_ids[i + 1]])
+                    for i in range(len(val_ids) - 1)])
+    return float(np.exp(nll))
+
+
+# ---------------- モデル (Step 3 と同じ手書き Attention) ----------------
+class CausalSelfAttention(nn.Module):
+    def __init__(self, n_embd, n_head, block_size):
+        super().__init__()
+        assert n_embd % n_head == 0
+        self.n_head = n_head
+        self.head_dim = n_embd // n_head
+        self.qkv = nn.Linear(n_embd, 3 * n_embd)
+        self.proj = nn.Linear(n_embd, n_embd)
+        self.drop = nn.Dropout(DROPOUT)
+        mask = torch.tril(torch.ones(block_size, block_size))
+        self.register_buffer("mask", mask.view(1, 1, block_size, block_size))
+
+    def forward(self, x):
+        B, T, C = x.shape
+        q, k, v = self.qkv(x).chunk(3, dim=-1)
+        q = q.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+        k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+        v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+        scores = q @ k.transpose(-2, -1) / math.sqrt(self.head_dim)
+        scores = scores.masked_fill(self.mask[:, :, :T, :T] == 0, float("-inf"))
+        out = F.softmax(scores, dim=-1) @ v
+        out = out.transpose(1, 2).contiguous().view(B, T, C)
+        return self.drop(self.proj(out))
+
+
+class Block(nn.Module):
+    def __init__(self, n_embd, n_head, block_size):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(n_embd)
+        self.attn = CausalSelfAttention(n_embd, n_head, block_size)
+        self.ln2 = nn.LayerNorm(n_embd)
+        self.mlp = nn.Sequential(
+            nn.Linear(n_embd, 4 * n_embd), nn.GELU(),
+            nn.Linear(4 * n_embd, n_embd), nn.Dropout(DROPOUT))
+
+    def forward(self, x):
+        x = x + self.attn(self.ln1(x))
+        x = x + self.mlp(self.ln2(x))
+        return x
+
+
+class SmallLLM(nn.Module):
+    def __init__(self, vocab_size, block_size, n_embd, n_head, n_layer):
+        super().__init__()
+        self.block_size = block_size
+        self.tok_emb = nn.Embedding(vocab_size, n_embd)
+        self.pos_emb = nn.Embedding(block_size, n_embd)
+        self.drop = nn.Dropout(DROPOUT)
+        self.blocks = nn.ModuleList(
+            Block(n_embd, n_head, block_size) for _ in range(n_layer))
+        self.ln_f = nn.LayerNorm(n_embd)
+        self.head = nn.Linear(n_embd, vocab_size)
+
+    def forward(self, idx, targets=None):
+        B, T = idx.shape
+        pos = torch.arange(T, device=idx.device)
+        x = self.drop(self.tok_emb(idx) + self.pos_emb(pos))
+        for block in self.blocks:
+            x = block(x)
+        logits = self.head(self.ln_f(x))
+        loss = None
+        if targets is not None:
+            loss = F.cross_entropy(logits.view(B * T, -1), targets.view(B * T))
+        return logits, loss
+
+    @torch.no_grad()
+    def generate(self, idx, max_new_tokens, temperature=0.8):
+        self.eval()
+        for _ in range(max_new_tokens):
+            window = idx[:, -self.block_size:]
+            logits, _ = self(window)
+            probs = F.softmax(logits[:, -1, :] / temperature, dim=-1)
+            idx = torch.cat([idx, torch.multinomial(probs, 1)], dim=1)
+        return idx
+
+
+model = SmallLLM(vocab_size, BLOCK_SIZE, N_EMBD, N_HEAD, N_LAYER).to(DEVICE)
+n_params = sum(p.numel() for p in model.parameters())
+print(f"モデル: n_embd={N_EMBD} / n_head={N_HEAD} / n_layer={N_LAYER} "
+      f"/ block_size={BLOCK_SIZE} / パラメータ数 {n_params:,}")
+
+# ---------------- 学習 ----------------
+def get_batch(data):
+    ix = torch.randint(len(data) - BLOCK_SIZE - 1, (BATCH_SIZE,))
+    x = torch.stack([data[i:i + BLOCK_SIZE] for i in ix])
+    y = torch.stack([data[i + 1:i + BLOCK_SIZE + 1] for i in ix])
+    return x.to(DEVICE), y.to(DEVICE)
+
+
+@torch.no_grad()
+def estimate_loss(data, batches=20):
+    model.eval()
+    losses = []
+    for _ in range(batches):
+        x, y = get_batch(data)
+        _, loss = model(x, y)
+        losses.append(loss.item())
+    model.train()
+    return float(np.mean(losses))
+
+
+optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=MAX_STEPS)  # 早期終了時は途中で止まる
+
+print(f"\n学習開始: batch={BATCH_SIZE} / steps={MAX_STEPS} / lr={LR} / dropout={DROPOUT}")
+t0 = time.time()
+best_val = float("inf")
+best_state = None
+bad_evals = 0
+last_step = 0
+model.train()
+for step in range(1, MAX_STEPS + 1):
+    last_step = step
+    xb, yb = get_batch(train_data)
+    _, loss = model(xb, yb)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    if step % EVAL_EVERY == 0 or step == 1:
+        val_loss = estimate_loss(val_data)
+        mark = ""
+        if val_loss < best_val:
+            best_val = val_loss
+            best_state = {k: v.clone() for k, v in model.state_dict().items()}
+            bad_evals = 0
+            mark = "  <- 最良を記録"
+        else:
+            bad_evals += 1
+        print(f"step {step:4d}  train loss {loss.item():.4f}  "
+              f"val loss {val_loss:.4f} (val perplexity {math.exp(val_loss):.1f})  "
+              f"{time.time() - t0:.0f}s{mark}", flush=True)
+        if bad_evals >= PATIENCE:
+            print(f"早期終了: val が {PATIENCE} 回連続で改善しないため step {step} で停止")
+            break
+train_seconds = time.time() - t0
+if best_state is not None:
+    model.load_state_dict(best_state)
+    print(f"最良の状態 (val loss {best_val:.4f}) に戻した")
+
+# ---------------- 評価 ----------------
+final_train = estimate_loss(train_data, batches=50)
+final_val = estimate_loss(val_data, batches=50)
+bg_val_ppl = token_bigram_val_perplexity()
+print("\n===== 結果 (評価用データ = モデルが見ていない文章) =====")
+print(f"学習時間: {train_seconds:.0f} 秒 / パラメータ数: {n_params:,}")
+print(f"train perplexity: {math.exp(final_train):.1f}")
+print(f"val   perplexity: {math.exp(final_val):.1f}  (最良 {math.exp(best_val):.1f})")
+print(f"bigram val perplexity: {bg_val_ppl:.1f}")
+ratio = bg_val_ppl / math.exp(final_val)
+if ratio >= 1:
+    print(f"改善: bigram の {ratio:.1f} 倍予測しやすい (評価用で比較)")
+else:
+    print(f"未達: 評価用では bigram に及ばない (Transformer {math.exp(final_val):.1f} vs bigram {bg_val_ppl:.1f})"
+          f" = データ量に対して暗記が勝った状態。"
+          f"\n  対策はモデルを小さく/学習を早く止める/データを増やす。詳細は README を参照")
+
+ckpt = Path(__file__).resolve().parent / "checkpoint.pt"
+torch.save({"model": model.state_dict(), "vocab_size": vocab_size,
+            "config": dict(block_size=BLOCK_SIZE, n_embd=N_EMBD,
+                           n_head=N_HEAD, n_layer=N_LAYER)}, ckpt)
+print(f"学習済みを保存: {ckpt.name} (Step 6 の追加学習で使う)")
+
+# ---------------- 生成 ----------------
+prompt = "人工知能は"
+start = torch.tensor([tk.encode(prompt)], dtype=torch.long).to(DEVICE)
+out = model.generate(start, max_new_tokens=120, temperature=0.8)
+print(f"\n===== 生成サンプル (プロンプト: 「{prompt}」、temperature=0.8) =====")
+print(tk.decode(out[0].tolist()))

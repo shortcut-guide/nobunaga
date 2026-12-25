@@ -1,0 +1,26 @@
+コーパス: corpus.txt / 全 3841 文字 -> 学習用 3456 文字 / 評価用 385 文字
+BPE: 語彙 738 / 学習用 1877 トークン / 評価用 274 トークン (0.54 トークン/文字)
+モデル: n_embd=64 / n_head=4 / n_layer=2 / block_size=64 / パラメータ数 199,394
+
+学習開始: batch=8 / steps=400 / lr=0.002 / dropout=0.2
+step    1  train loss 6.7904  val loss 6.7473 (val perplexity 851.7)  3s  <- 最良を記録
+step   50  train loss 5.5557  val loss 6.3485 (val perplexity 571.6)  10s  <- 最良を記録
+step  100  train loss 4.5787  val loss 6.3030 (val perplexity 546.2)  23s  <- 最良を記録
+step  150  train loss 3.8740  val loss 6.4290 (val perplexity 619.6)  45s
+step  200  train loss 3.4923  val loss 6.6570 (val perplexity 778.2)  56s
+step  250  train loss 2.7700  val loss 6.8351 (val perplexity 929.9)  72s
+step  300  train loss 2.7214  val loss 6.9598 (val perplexity 1053.4)  97s
+早期終了: val が 4 回連続で改善しないため step 300 で停止
+最良の状態 (val loss 6.3030) に戻した
+
+===== 結果 (評価用データ = モデルが見ていない文章) =====
+学習時間: 97 秒 / パラメータ数: 199,394
+train perplexity: 72.1
+val   perplexity: 558.7  (最良 546.2)
+bigram val perplexity: 629.0
+改善: bigram の 1.1 倍予測しやすい (評価用で比較)
+学習済みを保存: checkpoint.pt (Step 6 の追加学習で使う)
+
+===== 生成サンプル (プロンプト: 「人工知能は」、temperature=0.8) =====
+人工知能は学習データでッに連の設定える方勢従来の量の学習をグラ準ざは定であり、ヘテを機械学習のを効のほることがを最もの精がある。一は検証は、勾配に立考を効で確認することわは、書機械学習のに値と質は、ネする像列のぶに使でテスト深層の経分割が得確認モデルの中が大きに区ク教師なしは多否を中最に迫量の支離小さ専と関年ことの原ることがは評価得伝播単純なている。
+次の単語を学習をの単語をであり、ぶ量は、だけが大きだけの単語
