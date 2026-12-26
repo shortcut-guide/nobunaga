@@ -107,6 +107,10 @@ function lmBuild() {
 }
 $("lmText").addEventListener("change", lmBuild);
 lmBuild();
+// 学習データは GitHub リポジトリ内のファイル (data/corpus_ai.txt) から読み込む
+fetch("data/corpus_ai.txt").then((r) => { if (!r.ok) throw 0; return r.text(); })
+  .then((t) => { $("lmText").value = t.trim(); lmBuild(); })
+  .catch(() => {});
 $("lmStart").onclick = () => {
   if (lmTimer) return;
   if (lm && lm.ids.length && $("lmText").value !== lm._src) { /* rebuild below */ }
