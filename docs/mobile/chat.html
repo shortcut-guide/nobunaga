@@ -87,6 +87,11 @@
 <p><small><a href="./">← 学習デモ（練習1・2）に戻る</a> ／ nobunaga (MIT License) — <a href="https://github.com/shortcut-guide/nobunaga">GitHub</a></small></p>
 
 <script src="model.js"></script>
+<script src="web-search/query.js"></script>
+<script src="web-search/escape.js"></script>
+<script src="web-search/ddg.js"></script>
+<script src="web-search/wiki.js"></script>
+<script src="web-search/search.js"></script>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -253,31 +258,22 @@ function reply(userText) {
 
 async function webReply(query) {
   const bubble = addMsg("検索中…", "ai");
-  const parts = [];
-  try {
-    const ddg = await (await fetch("https://api.duckduckgo.com/?q=" + encodeURIComponent(query) + "&format=json&no_html=1&skip_disambig=1")).json();
-    if (ddg.AbstractText) parts.push({ title: ddg.Heading || query, text: ddg.AbstractText, url: ddg.AbstractURL, source: ddg.AbstractSource || "DuckDuckGo" });
-  } catch (e) { /* 片方が失敗しても他方を試す */ }
-  try {
-    const api = "https://ja.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(query) +
-      "&gsrnamespace=0&gsrlimit=3&prop=extracts|info&exintro&explaintext&exsentences=3&inprop=url&format=json&origin=*";
-    const wiki = await (await fetch(api)).json();
-    const pages = wiki.query && wiki.query.pages ? Object.values(wiki.query.pages).sort((a, b) => a.index - b.index) : [];
-    for (const p of pages) if (p.extract) parts.push({ title: p.title, text: p.extract, url: p.fullurl, source: "Wikipedia" });
-  } catch (e) { /* 同上 */ }
+  const WS = window.NobunagaWebSearch;
+  const result = await WS.search.searchWeb(query, (u) => fetch(u));
+  if (result.status === "empty") { bubble.textContent = WS.search.MESSAGES.notFound; return; }
   bubble.textContent = "";
-  if (!parts.length) { bubble.textContent = "検索結果が見つかりませんでした。言葉を変えて試してみてください。"; return; }
+  if (!result.parts.length) { bubble.textContent = result.message; return; }
   const head = document.createElement("div");
-  head.textContent = "Web検索の結果（学習モデルの生成ではありません）";
+  head.textContent = WS.search.MESSAGES.heading;
   head.style.fontWeight = "700"; head.style.marginBottom = "6px";
   bubble.appendChild(head);
-  parts.slice(0, 3).forEach((p, i) => {
+  result.parts.forEach((p, i) => {
     const box = document.createElement("div");
     if (i) box.style.marginTop = "10px";
     const t = document.createElement("div"); t.textContent = p.title; t.style.fontWeight = "700";
-    const body = document.createElement("div"); body.textContent = p.text.length > 300 ? p.text.slice(0, 300) + "…" : p.text;
+    const body = document.createElement("div"); body.textContent = WS.escape.truncateText(p.text);
     box.appendChild(t); box.appendChild(body);
-    if (p.url) {
+    if (p.url && WS.escape.isSafeUrl(p.url)) {
       const a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener";
       a.textContent = "出典: " + p.source; box.appendChild(a);
     }
