@@ -91,13 +91,13 @@
    "id": "ddg",
    "label": "DuckDuckGo (SCR-T02)",
    "sublabel": "Instant Answer API",
-   "type": "backend"
+   "type": "external"
   },
   {
    "id": "wiki",
    "label": "Wikipedia (SCR-T03)",
    "sublabel": "ja API, limit 3",
-   "type": "backend"
+   "type": "external"
   },
   {
    "id": "render",
