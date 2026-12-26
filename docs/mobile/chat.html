@@ -61,6 +61,7 @@
 <div id="chat">
   <div class="msg sys">AIはまだ学習していません。上の「学習開始」を押してから話しかけてください。</div>
 </div>
+<p><label><input type="checkbox" id="webSearch"> Webで検索する</label> <small>ONのときは学習モデルではなく、Web検索の結果（Wikipedia / DuckDuckGo）を表示します</small></p>
 <div id="inputRow">
   <input id="userInput" type="text" placeholder="メッセージを入力（例: 人工知能は）" autocomplete="off">
   <button id="sendBtn" aria-label="送信"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z"/></svg></button>
@@ -250,12 +251,47 @@ function reply(userText) {
   }, 60);
 }
 
+async function webReply(query) {
+  const bubble = addMsg("検索中…", "ai");
+  const parts = [];
+  try {
+    const ddg = await (await fetch("https://api.duckduckgo.com/?q=" + encodeURIComponent(query) + "&format=json&no_html=1&skip_disambig=1")).json();
+    if (ddg.AbstractText) parts.push({ title: ddg.Heading || query, text: ddg.AbstractText, url: ddg.AbstractURL, source: ddg.AbstractSource || "DuckDuckGo" });
+  } catch (e) { /* 片方が失敗しても他方を試す */ }
+  try {
+    const api = "https://ja.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(query) +
+      "&gsrnamespace=0&gsrlimit=3&prop=extracts|info&exintro&explaintext&exsentences=3&inprop=url&format=json&origin=*";
+    const wiki = await (await fetch(api)).json();
+    const pages = wiki.query && wiki.query.pages ? Object.values(wiki.query.pages).sort((a, b) => a.index - b.index) : [];
+    for (const p of pages) if (p.extract) parts.push({ title: p.title, text: p.extract, url: p.fullurl, source: "Wikipedia" });
+  } catch (e) { /* 同上 */ }
+  bubble.textContent = "";
+  if (!parts.length) { bubble.textContent = "検索結果が見つかりませんでした。言葉を変えて試してみてください。"; return; }
+  const head = document.createElement("div");
+  head.textContent = "Web検索の結果（学習モデルの生成ではありません）";
+  head.style.fontWeight = "700"; head.style.marginBottom = "6px";
+  bubble.appendChild(head);
+  parts.slice(0, 3).forEach((p, i) => {
+    const box = document.createElement("div");
+    if (i) box.style.marginTop = "10px";
+    const t = document.createElement("div"); t.textContent = p.title; t.style.fontWeight = "700";
+    const body = document.createElement("div"); body.textContent = p.text.length > 300 ? p.text.slice(0, 300) + "…" : p.text;
+    box.appendChild(t); box.appendChild(body);
+    if (p.url) {
+      const a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "出典: " + p.source; box.appendChild(a);
+    }
+    bubble.appendChild(box);
+  });
+  bubble.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
 function send() {
   const text = $("userInput").value.trim();
   if (!text) return;
   addMsg(text, "me");
   $("userInput").value = "";
-  reply(text);
+  if ($("webSearch").checked) webReply(text); else reply(text);
 }
 $("sendBtn").onclick = send;
 $("userInput").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
