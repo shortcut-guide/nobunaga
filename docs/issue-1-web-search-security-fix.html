@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Issue #1 Web検索機能 セキュリティ設計書レビュー指摘修正報告</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #999;padding:.4em .8em}.ok{color:#067a06}h1{font-size:1.4em}h2{font-size:1.15em;margin-top:1.6em}</style>
+</head>
+<body>
+<h1>Issue #1「Web検索機能（chat UI）」セキュリティ設計書レビュー指摘修正報告</h1>
+<p>対象: 設計書PR #2（ブランチ <code>docs/issue-1-web-search-screen</code>）／実施日: 2026-12-26</p>
+
+<h2>結論</h2>
+<ul>
+<li><strong>修正不要（現時点では修正対象なし）と判断</strong>。捏造した指摘で設計書を書き換えていない。</li>
+<li>理由: セキュリティ設計書自体が未着であり、セキュリティ設計書レビュー指摘（SEC-T* 等）が存在しないため、修正対象が 0 件。</li>
+<li>既存設計書本文・Archify・実装コードは変更していない。信頼境界・データフローの変更もないため Archify 再出力は実施していない。</li>
+</ul>
+
+<h2>実測結果（2026-12-26、GitHub MCP で確認）</h2>
+<ul>
+<li>PR #2: Open、head <code>be6f269d42e4f79d98d9c78f3c02359c278c90ac</code>（親工程の実測 a3288e1 から画面レビュー修正コミットで進展）、base main <code>bb0d8ab41affdd1d1b20e8a83b46743d7d84692f</code>、変更 13 ファイル、コミット 6 件。</li>
+<li>コード検索 <code>SEC-T security</code>: 0 件。コード検索 <code>security-fix</code>: 0 件。</li>
+<li>PR #2 の変更ファイルに次は存在しない: セキュリティ設計書、セキュリティ設計書レビュー、<code>.muse-skills/security-doc.md</code>、<code>.muse-skills/security-review.md</code>、security 用 Archify（JSON/HTML）。</li>
+<li>存在するのは画面／API／DB 系の設計・レビュー・修正成果物のみ（screen / api-fix / db-review 等）。上流のセキュリティ設計／レビュー工程は未着・並行中の可能性が高い＝前提未充足。</li>
+</ul>
+
+<h2>タスクID × 観点の整理表</h2>
+<table>
+<tr><th>タスクID</th><th>観点</th><th>指摘件数</th><th>対応</th></tr>
+<tr><td>SEC-T*</td><td>セキュリティ全般</td><td>0</td><td>指摘なし（設計書・レビュー未着）</td></tr>
+<tr><td>SCR-T*（セキュリティ関連）</td><td>画面</td><td>0</td><td>セキュリティ観点の指摘なし</td></tr>
+<tr><td>API-T*（セキュリティ関連）</td><td>API</td><td>0</td><td>セキュリティ観点の指摘なし</td></tr>
+<tr><td>DB-T*（セキュリティ関連）</td><td>DB</td><td>0</td><td>DBレビューは PAT localStorage 平文を「セキュリティ設計側の確認事項」と明記（下記参考観点へ引き継ぎ）</td></tr>
+</table>
+<p>拒否／遮断／フェイルクローズの矛盾: 対象となる指摘が存在しないため、検出なし。</p>
+
+<h2>参考観点チェックリスト（レビュー指摘ではない。再開時の突合用）</h2>
+<ul>
+<li>秘匿: 外部API（Wikipedia API／DuckDuckGo Instant Answer）へクエリ＝入力文そのままを送信する。検索語に個人情報を入れない注意喚起の要否、クエリをログ・保存に残さないこと（現行: 保存なし）。</li>
+<li>XSS: 外部応答は <code>textContent</code> で描画必須、<code>innerHTML</code> 禁止（現行実装は textContent、上限 3 件・300 文字）。リンク URL はスキーム検証（http/https のみ、<code>javascript:</code> 等は拒否）の要否を確認する。</li>
+<li>SSRF: ブラウザ直呼びで自前サーバが存在しないため対象外。その根拠をセキュリティ設計書に明記する。</li>
+<li>PAT localStorage 平文保存: 既存仕様であり本機能の範囲外。ただし DB レビューがセキュリティ設計側の確認事項と指摘済みのため、セキュリティ設計工程で要否判断を明記する。</li>
+<li>タイムアウトなし・二重送信ガードなし: 画面設計で受容済み GATE。セキュリティ観点で追加対応が必要かは再開時に判断する。</li>
+<li>レート制限／自動リトライなし: 読み取り専用・冪等な検索のため、現行の「自動リトライなし」は妥当な前提として記録する。</li>
+</ul>
+
+<h2>再開条件</h2>
+<ol>
+<li>セキュリティ設計書（SEC-T* を含む）が設計書PRブランチに作成されること。</li>
+<li>セキュリティ設計書レビュー指摘（HTML／PRコメント等、タスクID付き）が揃うこと。</li>
+<li>上記が揃った時点で、指摘を SEC-T*/SCR-T*/API-T*/DB-T* ×観点で整理し、拒否／遮断／フェイルクローズの矛盾を最優先に、エラー処理ファースト（脅威対策→解消→許可ルート）で該当設計書・タスク仕様・完了条件を修正する。信頼境界／データフローが変わる場合のみ Archify JSON修正・HTML再出力・エラー解消まで反復する。</li>
+</ol>
+
+<h2>本工程の成果物</h2>
+<ul>
+<li>本報告: <code>docs/issue-1-web-search-security-fix.html</code></li>
+<li>Skill記録: <code>.muse-skills/security-fix.md</code></li>
+<li>変更しないもの: 既存設計書本文、Archify JSON/HTML、実装コード。</li>
+</ul>
+</body>
+</html>
