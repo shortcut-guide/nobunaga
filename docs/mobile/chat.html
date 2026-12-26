@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nobunaga chat — 学習したAIとおしゃべり</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: sans-serif; margin: 0; padding: 16px; line-height: 1.6; max-width: 720px; margin-inline: auto; }
+  h1 { font-size: 1.3rem; }
+  button { font-size: 1rem; padding: 9px 16px; border-radius: 8px; border: 1px solid #888; background: #d97706; color: #fff; }
+  button.sub { background: transparent; color: inherit; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 0.95rem; }
+  details { border: 1px solid #8886; border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+  #chat { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; min-height: 200px; }
+  .msg { max-width: 85%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; word-break: break-all; }
+  .me { align-self: flex-end; background: #d97706; color: #fff; border-bottom-right-radius: 4px; }
+  .ai { align-self: flex-start; background: #8882; border-bottom-left-radius: 4px; }
+  .sys { align-self: center; font-size: 0.85rem; opacity: 0.75; }
+  #inputRow { display: flex; gap: 8px; position: sticky; bottom: 8px; }
+  #userInput { flex: 1; font-size: 1rem; padding: 10px; border-radius: 8px; border: 1px solid #888; }
+  .num { font-variant-numeric: tabular-nums; font-weight: bold; }
+  small { opacity: .8; }
+</style>
+</head>
+<body>
+<h1>nobunaga chat</h1>
+<p>下の「教科書」で学習したAIとおしゃべりできます。学習も会話も<strong>全部このスマホの中</strong>で行われます。</p>
+<p><small>正直な注意: このAIは教科書の文章の「続きの書き方」を学んだだけなので、返事は文章の断片のようになります。質問に意味を理解して答える本物のチャットAIとは別物です。「学習するとこうなる」を体感するための教材です。</small></p>
+
+<details id="trainBox" open>
+  <summary>1. まず学習させる（教科書は書き換えられます）</summary>
+  <textarea id="lmText" rows="7">人工知能は、人間の知能を機械で再現する技術である。機械学習は、データから規則を自動で学ぶ手法である。ニューラルネットワークは、脳の神経回路を模した計算モデルである。深層学習は、多層のニューラルネットワークを用いる手法である。言語モデルは、文章の次の単語を予測するモデルである。予測を繰り返すことで、文章を生成できる。小さなモデルから作り始めることが、理解への近道である。まず数えることから始める。次に学習させる。最後に大きなモデルへ進む。誰でも、自分のパソコンで、今日から始められる。学習とは、予測と答え合わせを繰り返すことである。間違いを少しずつ直すことで、モデルは賢くなる。データの質が、モデルの質を決める。良い文章で学べば、良い文章が書けるようになる。</textarea>
+  <p>
+    <button id="lmStart">学習開始</button>
+    <button id="lmStop" class="sub">止める</button>
+    <span>学習回数: <span class="num" id="lmStep">0</span> ／ loss: <span class="num" id="lmLoss">-</span></span>
+  </p>
+  <p><small>目安: 300回くらいで断片らしくなり、1,000回を超えると教科書の言い回しが増えます。学習したら下で話しかけてみてください。</small></p>
+</details>
+
+<h2>2. おしゃべり</h2>
+<div id="chat">
+  <div class="msg sys">AIはまだ学習していません。上の「学習開始」を押してから話しかけてください。</div>
+</div>
+<div id="inputRow">
+  <input id="userInput" type="text" placeholder="メッセージを入力（例: 人工知能は）" autocomplete="off">
+  <button id="sendBtn">送信</button>
+</div>
+
+<p><small><a href="./">← 学習デモ（練習1・2）に戻る</a> ／ nobunaga (MIT License) — <a href="https://github.com/shortcut-guide/nobunaga">GitHub</a></small></p>
+
+<script src="model.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let lm = null, lmTimer = null, lmHist = [], lmRng = { s: 1234567 }, trained = false;
+
+function lmBuild() {
+  lm = new CharLM($("lmText").value, {});
+  lmHist = []; lmRng = { s: 1234567 }; trained = false;
+  $("lmStep").textContent = "0"; $("lmLoss").textContent = "-";
+}
+$("lmText").addEventListener("change", lmBuild);
+lmBuild();
+
+$("lmStart").onclick = () => {
+  if (lmTimer) return;
+  if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
+  lmTimer = setInterval(() => {
+    let l = 0;
+    for (let i = 0; i < 2; i++) l = lm.trainStep(32, 0.01, lmRng);
+    trained = true;
+    $("lmStep").textContent = lm.step;
+    $("lmLoss").textContent = l.toFixed(3);
+  }, 30);
+};
+$("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; };
+
+function addMsg(text, cls) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.textContent = text;
+  $("chat").appendChild(div);
+  div.scrollIntoView({ behavior: "smooth", block: "end" });
+  return div;
+}
+
+function reply(userText) {
+  if (!trained) {
+    addMsg("まだ学習していません。先に「学習開始」を押してください。", "sys");
+    return;
+  }
+  const bubble = addMsg("…考え中", "ai");
+  // 会話の流れを種にする: 直前の入力を文脈として続きを生成する
+  setTimeout(() => {
+    let out = lm.generate(80, 0.8, userText);
+    // 読みやすさ: 最初の文の区切りまでを整え、長すぎたら文末で切る
+    out = out.replace(/\s+/g, "");
+    const cut = Math.max(out.lastIndexOf("。"), out.lastIndexOf("、"));
+    if (cut > 20) out = out.slice(0, cut + 1);
+    bubble.textContent = out || "（うまく書けませんでした。もう少し学習させてみてください）";
+    bubble.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, 60);
+}
+
+function send() {
+  const text = $("userInput").value.trim();
+  if (!text) return;
+  addMsg(text, "me");
+  $("userInput").value = "";
+  reply(text);
+}
+$("sendBtn").onclick = send;
+$("userInput").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+</script>
+</body>
+</html>
