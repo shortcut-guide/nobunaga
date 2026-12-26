@@ -6,6 +6,6 @@
   // SEC(security-fix突合): リンクは http/https のみ許可。javascript: 等はリンク化しない
   function isSafeUrl(u) { if (typeof u !== "string" || !u) return false; try { const p = new URL(u); return p.protocol === "https:" || p.protocol === "http:"; } catch (e) { return false; } }
   // E-09/AE-14: 300文字で切り捨て＋「…」
-  function truncateText(s, max) { const t = String(s == null ? "" : s); const m = max || 300; return t.length > m ? t.slice(0, m) + "…" : t; }
+  function truncateText(s, max) { const t = String(s == null ? "" : s); const m = (typeof max === "number" && Number.isFinite(max) && max > 0) ? Math.floor(max) : 300; if (t.length <= m) return t; let cut = t.slice(0, m); const last = cut.charCodeAt(cut.length - 1); if (last >= 0xD800 && last <= 0xDBFF) cut = cut.slice(0, -1); return cut + "…"; }
   return { escapeHtml, isSafeUrl, truncateText };
 });

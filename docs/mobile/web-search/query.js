@@ -5,7 +5,7 @@
   // AE-01/E-01: 空・空白・非文字列は null（検索しない）
   function normalizeQuery(q) { if (typeof q !== "string") return null; const t = q.trim(); return t ? t : null; }
   // AE-02: 必ず encodeURIComponent 経由で埋め込む
-  function buildDdgUrl(q) { return "https://api.duckduckgo.com/?q=" + encodeURIComponent(q) + "&format=json&no_html=1&skip_disambig=1"; }
-  function buildWikiUrl(q) { return "https://ja.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(q) + "&gsrnamespace=0&gsrlimit=3&prop=extracts|info&exintro&explaintext&exsentences=3&inprop=url&format=json&origin=*"; }
+  function buildDdgUrl(q) { const n = normalizeQuery(q); if (!n) return null; return "https://api.duckduckgo.com/?q=" + encodeURIComponent(n) + "&format=json&no_html=1&skip_disambig=1"; }
+  function buildWikiUrl(q) { const n = normalizeQuery(q); if (!n) return null; return "https://ja.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(n) + "&gsrnamespace=0&gsrlimit=3&prop=extracts|info&exintro&explaintext&exsentences=3&inprop=url&format=json&origin=*"; }
   return { normalizeQuery, buildDdgUrl, buildWikiUrl };
 });

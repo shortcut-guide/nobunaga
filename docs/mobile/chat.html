@@ -259,8 +259,10 @@ function reply(userText) {
 async function webReply(query) {
   const bubble = addMsg("検索中…", "ai");
   const WS = window.NobunagaWebSearch;
-  const result = await WS.search.searchWeb(query, (u) => fetch(u));
-  if (result.status === "empty") { bubble.textContent = WS.search.MESSAGES.notFound; return; }
+  let result;
+  try { result = await WS.search.searchWeb(query, (u) => fetch(u)); }
+  catch (e) { bubble.textContent = (WS && WS.search && WS.search.MESSAGES.failed) || "通信に失敗しました。接続を確認して、もう一度試してみてください。"; return; }
+  if (result.status === "empty") { bubble.textContent = WS.search.MESSAGES.empty; return; }
   bubble.textContent = "";
   if (!result.parts.length) { bubble.textContent = result.message; return; }
   const head = document.createElement("div");
