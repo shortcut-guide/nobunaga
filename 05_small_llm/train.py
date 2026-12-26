@@ -241,6 +241,7 @@ else:
 
 ckpt = Path(__file__).resolve().parent / "checkpoint.pt"
 torch.save({"model": model.state_dict(), "vocab_size": vocab_size,
+            "merges": [list(m) for m in tk.merges],
             "config": dict(block_size=BLOCK_SIZE, n_embd=N_EMBD,
                            n_head=N_HEAD, n_layer=N_LAYER)}, ckpt)
 print(f"学習済みを保存: {ckpt.name} (Step 6 の追加学習で使う)")
