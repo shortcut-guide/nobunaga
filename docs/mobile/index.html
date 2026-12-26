@@ -38,6 +38,12 @@
 <div class="card">
   <p>下の文章が「教科書」です。<strong>自分の文章に書き換えて</strong>学習させることもできます。
   学習すると、AIが文章の続きを書けるようになります。</p>
+  <p>学習データの取得元:
+    <label><input type="radio" name="src" value="own"> このリポジトリ</label>
+    <label><input type="radio" name="src" value="upstream"> 元リポジトリ</label>
+    <label><input type="radio" name="src" value="builtin"> 内蔵テキスト</label>
+    <br><small id="srcInfo"></small>
+  </p>
   <textarea id="lmText" rows="8">人工知能は、人間の知能を機械で再現する技術である。機械学習は、データから規則を自動で学ぶ手法である。ニューラルネットワークは、脳の神経回路を模した計算モデルである。深層学習は、多層のニューラルネットワークを用いる手法である。言語モデルは、文章の次の単語を予測するモデルである。予測を繰り返すことで、文章を生成できる。小さなモデルから作り始めることが、理解への近道である。まず数えることから始める。次に学習させる。最後に大きなモデルへ進む。誰でも、自分のパソコンで、今日から始められる。学習とは、予測と答え合わせを繰り返すことである。間違いを少しずつ直すことで、モデルは賢くなる。データの質が、モデルの質を決める。良い文章で学べば、良い文章が書けるようになる。</textarea>
   <p>
     <button id="lmStart">学習開始</button>
@@ -107,10 +113,40 @@ function lmBuild() {
 }
 $("lmText").addEventListener("change", lmBuild);
 lmBuild();
-// 学習データは GitHub リポジトリ内のファイル (data/corpus_ai.txt) から読み込む
-fetch("data/corpus_ai.txt").then((r) => { if (!r.ok) throw 0; return r.text(); })
-  .then((t) => { $("lmText").value = t.trim(); lmBuild(); })
-  .catch(() => {});
+// 学習データの取得元 (フォーク対応): own = 今のリポジトリ / upstream = 元リポジトリ / builtin = 内蔵
+const UPSTREAM = { owner: "shortcut-guide", repo: "nobunaga" };
+const BUILTIN_TEXT = $("lmText").value;
+function detectRepo() {
+  const m = location.hostname.match(/^(.+)\.github\.io$/);
+  const seg = location.pathname.split("/").filter(Boolean);
+  return (m && seg.length) ? { owner: m[1], repo: decodeURIComponent(seg[0]) } : null;
+}
+const here = detectRepo();
+function currentSource() {
+  const el = document.querySelector('input[name="src"]:checked');
+  return el ? el.value : "own";
+}
+async function loadCorpus() {
+  const src = currentSource();
+  const isUp = here && here.owner === UPSTREAM.owner && here.repo === UPSTREAM.repo;
+  $("srcInfo").textContent = "開いている場所: " + (here ? here.owner + "/" + here.repo + (isUp ? " (元リポジトリ)" : " (フォークと判定)") : "ローカル/不明") +
+    " ／ 取得元: " + (src === "own" ? "このリポジトリ" : src === "upstream" ? "元リポジトリ" : "内蔵テキスト");
+  if (src === "builtin") { $("lmText").value = BUILTIN_TEXT; lmBuild(); return; }
+  const url = src === "own" ? "data/corpus_ai.txt"
+    : "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/corpus_ai.txt";
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (r.ok) { $("lmText").value = (await r.text()).trim(); lmBuild(); }
+  } catch (e) { /* 読めなければ現在のテキストのまま */ }
+}
+(function initSource() {
+  const saved = localStorage.getItem("nobunaga_data_source") || "own";
+  const el = document.querySelector('input[name="src"][value="' + saved + '"]');
+  if (el) el.checked = true;
+  document.querySelectorAll('input[name="src"]').forEach((r) =>
+    r.addEventListener("change", () => { localStorage.setItem("nobunaga_data_source", currentSource()); loadCorpus(); }));
+  loadCorpus();
+})();
 $("lmStart").onclick = () => {
   if (lmTimer) return;
   if (lm && lm.ids.length && $("lmText").value !== lm._src) { /* rebuild below */ }

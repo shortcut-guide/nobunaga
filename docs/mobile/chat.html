@@ -31,6 +31,12 @@
 <details id="trainBox" open>
   <summary>1. まず学習させる（教科書は書き換えられます）</summary>
   <textarea id="lmText" rows="7">人工知能は、人間の知能を機械で再現する技術である。機械学習は、データから規則を自動で学ぶ手法である。ニューラルネットワークは、脳の神経回路を模した計算モデルである。深層学習は、多層のニューラルネットワークを用いる手法である。言語モデルは、文章の次の単語を予測するモデルである。予測を繰り返すことで、文章を生成できる。小さなモデルから作り始めることが、理解への近道である。まず数えることから始める。次に学習させる。最後に大きなモデルへ進む。誰でも、自分のパソコンで、今日から始められる。学習とは、予測と答え合わせを繰り返すことである。間違いを少しずつ直すことで、モデルは賢くなる。データの質が、モデルの質を決める。良い文章で学べば、良い文章が書けるようになる。</textarea>
+  <p>学習データの取得元:
+    <label><input type="radio" name="src" value="own"> このリポジトリ</label>
+    <label><input type="radio" name="src" value="upstream"> 元リポジトリ</label>
+    <label><input type="radio" name="src" value="builtin"> 内蔵テキスト</label>
+    <br><small id="srcInfo"></small>
+  </p>
   <p>
     <button id="lmStart">学習開始</button>
     <button id="lmStop" class="sub">止める</button>
@@ -80,22 +86,70 @@ function lmBuild() {
 }
 $("lmText").addEventListener("change", lmBuild);
 lmBuild();
-// 学習データは GitHub リポジトリ内のファイル (data/corpus_ai.txt) から読み込む。
-// GitHub 上でこのファイルを編集すると、次回アクセス時の教科書が変わる。
-fetch("data/corpus_ai.txt").then((r) => { if (!r.ok) throw 0; return r.text(); })
-  .then((t) => { $("lmText").value = t.trim(); lmBuild(); })
-  .catch(() => {})
-  .finally(() => {
-    // 保存済みの重みがあれば自動で読み込む (学習済みの状態から会話を始められる)
-    fetch("data/model_weights.json").then((r) => { if (!r.ok) throw 0; return r.json(); })
-      .then((j) => {
+
+// ---- 学習データの取得元 (フォーク対応) ----
+// 開いているページの URL から「今のリポジトリ」を判定し、取得元を選べる。
+// own = 今開いているリポジトリ (フォークならフォーク側) / upstream = 元リポジトリ / builtin = 内蔵
+const UPSTREAM = { owner: "shortcut-guide", repo: "nobunaga" };
+const BUILTIN_TEXT = $("lmText").value;
+function detectRepo() {
+  const m = location.hostname.match(/^(.+)\.github\.io$/);
+  const seg = location.pathname.split("/").filter(Boolean);
+  return (m && seg.length) ? { owner: m[1], repo: decodeURIComponent(seg[0]) } : null;
+}
+const here = detectRepo();
+const isUpstreamHere = here && here.owner === UPSTREAM.owner && here.repo === UPSTREAM.repo;
+function dataUrl(src, file) {
+  if (src === "own") return "data/" + file;
+  if (src === "upstream") return "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/" + file;
+  return null;
+}
+function currentSource() {
+  const el = document.querySelector('input[name="src"]:checked');
+  return el ? el.value : "own";
+}
+function srcInfoUpdate() {
+  const src = currentSource();
+  const hereText = here ? here.owner + "/" + here.repo + (isUpstreamHere ? " (元リポジトリ)" : " (フォークと判定)") : "ローカル/不明";
+  $("srcInfo").textContent = "開いている場所: " + hereText + " ／ 取得元: " +
+    (src === "own" ? "このリポジトリ" : src === "upstream" ? "元リポジトリ (" + UPSTREAM.owner + "/" + UPSTREAM.repo + ")" : "内蔵テキスト");
+}
+async function loadData() {
+  const src = currentSource();
+  srcInfoUpdate();
+  const url = dataUrl(src, "corpus_ai.txt");
+  if (url) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (r.ok) { $("lmText").value = (await r.text()).trim(); lmBuild(); }
+    } catch (e) { /* 読めなければ現在のテキストのまま */ }
+  } else {
+    $("lmText").value = BUILTIN_TEXT; lmBuild();
+  }
+  // 保存済みの重みがあれば自動で読み込む (学習済みの状態から会話を始められる)
+  const wurl = dataUrl(src, "model_weights.json");
+  if (wurl) {
+    try {
+      const r = await fetch(wurl, { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
         if (j.text) { $("lmText").value = j.text; lmBuild(); }
         lm.importWeights(j); trained = true;
         $("lmStep").textContent = lm.step;
         addMsg("保存済みの学習状態を読み込みました（学習回数 " + lm.step + "）。そのまま話しかけられます。", "sys");
-      })
-      .catch(() => {});
-  });
+      }
+    } catch (e) { /* 重みが無ければ未学習のまま */ }
+  }
+}
+(function initSource() {
+  const saved = localStorage.getItem("nobunaga_data_source") || "own";
+  const el = document.querySelector('input[name="src"][value="' + saved + '"]');
+  if (el) el.checked = true;
+  document.querySelectorAll('input[name="src"]').forEach((r) =>
+    r.addEventListener("change", () => { localStorage.setItem("nobunaga_data_source", currentSource()); loadData(); }));
+  if (here) { $("ghOwner").value = here.owner; $("ghRepo").value = here.repo; }
+  loadData();
+})();
 
 // ---- GitHub へ保存 (Contents API, PAT はこの端末のブラウザ内だけに保持) ----
 $("ghPat").value = localStorage.getItem("nobunaga_pat") || "";
@@ -132,7 +186,9 @@ $("saveWeights").onclick = () => {
       JSON.stringify(lm.exportWeights($("lmText").value)), "mobile: save trained weights via chat UI"));
 };
 $("loadWeights").onclick = () => {
-  fetch("data/model_weights.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("保存済みの重みがありません"); return r.json(); })
+  const wurl = dataUrl(currentSource(), "model_weights.json");
+  if (!wurl) { $("ghStatus").textContent = "内蔵テキスト選択中は重みを読み込みません。取得元を切り替えてください。"; return; }
+  fetch(wurl, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("保存済みの重みがありません"); return r.json(); })
     .then((j) => {
       if (j.text) { $("lmText").value = j.text; lmBuild(); }
       lm.importWeights(j); trained = true;
