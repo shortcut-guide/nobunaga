@@ -4,6 +4,12 @@
 - 関連: 画面設計書 `docs/issue-1-web-search-screen.md`（PR #2）／API設計書 `docs/issue-1-web-search-api.md`
 - 図解: `docs/archify/issue-1-web-search-db.archify.json` → `issue-1-web-search-db.html`（Archify finalize: validate／deliver／check pass。browser-check は実行環境の Chrome WebGL ポリシーで fail＝成果物起因でない既知パターン、画面設計書と同一）
 
+## 修正履歴（DBレビュー指摘修正、2026-12-26）
+- R-DB-01（🟡）: 「保存しないもの一覧」を上記に明記した（従来は本文に散在）。
+- R-DB-02（🟡）: 画面用・DB用 Archify図解で外部API（DuckDuckGo／Wikipedia）の component type を `backend` → `external` へ修正し再出力した。自前サーバ・DBがあるように読める表記を解消。
+- R-DB-03（🟡）: 再判断トリガーに「端末をまたぐ集計・共有／アカウント分離」「検索結果キャッシュ保存」を追加した。
+- 🔴は0件のため、要否判断（不要）・DE-01〜DE-05・DB-JUDGE-T01〜T03 の結論は変更しない。
+
 ## 要否判断: **不要**
 
 ### 判断理由（基準への照合）
@@ -17,6 +23,16 @@
    - `localStorage` キーは既存2件のみ（`nobunaga_data_source`＝教科書取得元、`nobunaga_pat`＝GitHub保存用PAT）。Web検索はどちらのキーも読み書きしない。
    - 学習した重みの保存先は GitHub 上のファイル `docs/mobile/data/model_weights.json`（Contents API）であり、DBではない。本変更で保存形式・保存先の変更なし。
 4. 画面設計書にも「バックエンド／DB変更はなし」と明記済みで、本判断と矛盾しない。
+
+
+### 保存しないもの一覧（R-DB-01対応、2026-12-26 DBレビュー指摘修正で明記）
+| 対象 | 保存するか | 置き場・寿命 |
+|---|---|---|
+| 検索語（利用者の入力文） | 保存しない | 外部API（DuckDuckGo／Wikipedia）へ送るのみ。履歴として残さない |
+| 検索結果（title／text／url／source） | 保存しない | メモリ上の `parts[]` のみ。描画後に破棄、ページを閉じる／再読み込みで消える |
+| 検索履歴・お気に入り | 保存しない（機能自体がない） | ― |
+| Web検索トグルのON/OFF状態 | 保存しない | 再読み込みで毎回OFFに戻る（画面設計書 E-10と一致） |
+| 検索に関する設定・キャッシュ | 保存しない | localStorage／IndexedDBへの読み書きなし、キャッシュ保存なし |
 
 ## 第1段階: エラー・不整合の洗い出し（DB観点、先に潰す）
 
@@ -58,6 +74,8 @@
 - 検索履歴・お気に入り・設定などを保存する機能を追加する場合（localStorageキー追加も「保存ルールの変更」として再判断する）。
 - サーバ／DB／ORM／マイグレーションを導入する場合。
 - 重みや教科書データをファイル以外（DB等）へ移す場合。
+- 端末をまたぐ集計・共有、利用者アカウントによるデータ分離を行う場合（R-DB-03対応で追加）。
+- 検索結果を貯めて使い回すキャッシュ保存を行う場合（R-DB-03対応で追加）。
 
 ## 観点チェック
 1. 堅牢性: DE-01〜DE-05 を先に洗い出し、全て「対象不存在」または「既存上限で吸収」と実測で確定。
