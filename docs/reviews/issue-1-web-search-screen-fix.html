@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>画面設計書レビュー修正報告 — Issue #1「Web検索機能の追加（chat UI）」</title>
+<style>
+body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.7;color:#222}
+h1{font-size:1.4em} h2{font-size:1.15em;border-bottom:2px solid #ccc;padding-bottom:.2em;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;margin:.6em 0}
+th,td{border:1px solid #bbb;padding:.4em .6em;text-align:left;vertical-align:top;font-size:.92em}
+th{background:#f0f0f0}
+.ok{color:#0a7a2f;font-weight:bold}.note{background:#f7f7f7;border-left:4px solid #888;padding:.6em 1em}
+</style>
+</head>
+<body>
+<h1>画面設計書レビュー修正報告 — Issue #1「Web検索機能の追加（chat UI）」</h1>
+
+<h2>報告情報</h2>
+<table>
+<tr><th>対象の設計書PR</th><td>PR #2「docs: 画面設計書 Issue #1 Web検索機能（chat UI）」／ブランチ <code>docs/issue-1-web-search-screen</code>（新規PRは作成していない。Issue へのコメントはしていない）</td></tr>
+<tr><th>元になったレビュー</th><td><code>docs/reviews/issue-1-web-search-screen-review.html</code>（結論：条件付き合格、重大0件／中4件／小7件、計11件 R-01〜R-11）</td></tr>
+<tr><th>修正対象</th><td>設計書 <code>docs/issue-1-web-search-screen.md</code>、Archify図解 <code>docs/archify/issue-1-web-search-screen.archify.json</code> → <code>issue-1-web-search-screen.html</code>（再出力）</td></tr>
+<tr><th>結論</th><td><span class="ok">指摘11件すべてに対応した</span>（設計書本文の修正10件＋Archify図の修正1件）。ただし R-01 は「設計としての確定」であり、現行の実装コードはまだ文言を分けていない。実装を合わせる作業は、この設計書PRとは別の実装側の作業として必要（下記「残ること」参照）。</td></tr>
+</table>
+
+<h2>指摘ごとの対応（タスクID・観点つき）</h2>
+<table>
+<tr><th>ID</th><th>観点／関係タスク</th><th>対応内容</th></tr>
+<tr><td>R-01（中）</td><td>堅牢性／SCR-T04</td><td>異常系を E-04a（両経路とも通信失敗）と E-04b（通信は成功したが結果ゼロ）に分け、文言も分けた。通信失敗時は「通信に失敗しました。接続を確認して、もう一度試してみてください。」、結果ゼロ時は従来文言。判定は経路ごとの成否フラグで行うと第2段階に明記。あわせて SCR-T04 の目的・例外処理・完了条件を書き換え、「現行実装は単一文言で、実装追随は別途必要」と正直に明記した。</td></tr>
+<tr><td>R-02（中）</td><td>堅牢性／E-07・SCR-T02/T03</td><td>GATE-02（時間制限なし）の受容条件に復旧案内を追記：「検索が長く終わらないときはページを開き直すことが復旧手段」。画面への常時表示はしないことも明記。</td></tr>
+<tr><td>R-03（中）</td><td>Archify図の妥当性／全タスク</td><td>図に不足していた部品を追加した：E-06（二重送信）・E-07（長時間化）・E-09（長文・大量）・E-10（中断）・E-11（生成文との混同）・E-12（権限なし）の受け皿6件と、SCR-T07（上限と折り返し）の部品1件。SCR-T04 は既存の結果なし部品の名前に対応を明記した。カード欄の異常系一覧も E-01〜E-12 全件に更新。これで本文の異常系12件・タスク7件すべてに図の部品が対応する。</td></tr>
+<tr><td>R-04（中）</td><td>わかりやすさ／全体</td><td>設計書に「配置メモ」節を追加：トグルの置き方、吹き出しの幅（チャット欄の幅に合わせる）、長い文字列の折り返し、出典リンクの見た目。公開ページでの目視確認 UNC-01 は未完了のまま管理し、完了時に結果を設計書へ記録することも明記した（実画面の目視そのものはこの修正では実施できていない）。</td></tr>
+<tr><td>R-05（小）</td><td>堅牢性／E-06・SCR-T01</td><td>GATE-01 の受容条件に「吹き出しは質問ごとに追加されるため、結果の順番が前後しても対応が判別できる」を追記。</td></tr>
+<tr><td>R-06（小）</td><td>自然さ／SCR-T01</td><td>SCR-T01 の本文に「トグルの状態は送信の瞬間に読む。検索中に切り替えても進行中の検索には影響せず、次回送信から効く」を追記（これまでは図の説明にしかなかった）。</td></tr>
+<tr><td>R-07（小）</td><td>堅牢性／E-09・SCR-T01</td><td>入力側の境界を確定：入力文の長さは上限なし、そのまま検索の言葉として送る（切らない）。表示側の上限で画面は守られることも併記。</td></tr>
+<tr><td>R-08（小）</td><td>変更のしやすさ／全体</td><td>数字（最大3件・本文300文字）と確定文言の正本を「第2段階」と宣言し、SCR-T05／T07・観点チェックの記述は正本参照として位置付けを明記した。</td></tr>
+<tr><td>R-09（小）</td><td>処理の重さ・広がり／SCR-T07</td><td>SCR-T07 の完了条件に確認方法を追記：長い英単語・長いURLを含む結果で横スクロールが出ないこと、折り返し指定（overflow-wrap:anywhere 相当）が効いていること。</td></tr>
+<tr><td>R-10（小）</td><td>処理の重さ・広がり／SCR-T07</td><td>SCR-T07 に「会話・検索履歴の吹き出しは上限なく増えるが、教材用途として受容する（ページが長くなる以外の実害なし）」を明記。</td></tr>
+<tr><td>R-11（小）</td><td>自然さ／SCR-T06</td><td>SCR-T06 の完了条件に「トグルにラベルが結び付いている（ラベル文字を押しても切り替わる）」を追加。「検索中…」の読み上げ対象化（aria-live）は次回改訂の検討事項として残した。</td></tr>
+</table>
+
+<h2>修正の順序について</h2>
+<p>設計書は「エラー処理 → 解消 → 成功ルート」の順序を保ったまま修正した。変更はすべて第1段階（異常系の表）・第2段階（エラー処理の確定）と各タスクの例外処理側に入れてあり、成功ルート（第3段階）の記述は変更していない。</p>
+
+<h2>Archify再出力の結果</h2>
+<ul>
+<li>JSON修正後、Archify で再出力した。部品（ノード）は 11件 → 18件、つながり（線）は 11件 → 18件。</li>
+<li>1回目の再出力では「図が横に広すぎて文字が小さくなる」という自動チェックのエラー（composition/desktop-readability、図の幅 2037px ＞ 上限 1413px）が出たため、部品名と説明文を短くして再出力し、解消した。</li>
+<li>最終結果：validate／deliver／check は <span class="ok">合格（pass）</span>。browser-check のみ失敗だが、これは実行環境側の都合（Chrome の WebGL ポリシーで起動できない）であり、図そのものの問題ではない（上流の作成時と同じ既知パターン）。</li>
+</ul>
+
+<h2>残ること（未完了事項）</h2>
+<ul>
+<li>R-01 の文言分離と R-11 のラベル結び付けは設計の確定であり、実装コード（docs/mobile/chat.html）はまだ追随していない。実装側の作業はこの設計書PRとは分離して別途行うこと。</li>
+<li>UNC-01（公開ページでの目視確認）は未完了のまま。設計書の「配置メモ」に管理方法を明記した。</li>
+<li>「画面設計書不要」の判断を覆す必要性については、今回の対象は「必要」判断済みの設計書であり、該当しない。</li>
+</ul>
+
+<div class="note">
+<p>この修正で得た再発防止の観点は <code>.muse-skills/screen-fix.md</code> に記録した。</p>
+</div>
+
+</body>
+</html>
