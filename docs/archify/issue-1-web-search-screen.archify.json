@@ -1,1 +1,254 @@
-{"cards":[{"dot":"amber","items":["E-01 empty input: send() returns, no bubble, no fetch","E-02/E-03 one provider fails: catch per provider, try the other (no whole-screen error)","E-04 both fail or zero results: fixed fallback wording, suggest rephrasing","E-05 DDG abstract empty (common for JP queries): skip DDG, show Wikipedia only","E-08 untrusted response text: textContent only, links rel=noopener target=_blank"],"title":"Error-first order"},{"dot":"cyan","items":["DEC-01 providers: Wikipedia API + DuckDuckGo Instant Answer (no API key, CORS allowed, browser-direct)","DEC-02 results are shown as-is with an explicit header: not model generation","DEC-03 query = the exact user message; no query rewriting, no history sent","DEC-04 cap: max 3 results, body truncated at 300 chars, DDG abstract first"],"title":"Decisions"},{"dot":"emerald","items":["GATE-01 no in-flight disable of the send button in current code: double-send creates parallel bubbles (accepted, documented in SCR-T01)","GATE-02 no timeout/AbortController in current code: a hung fetch leaves the searching bubble (documented in SCR-T02/T03)","UNC-01 final visual check on the published GitHub Pages page (mobile width)"],"title":"Open gates"}],"components":[{"id":"user","label":"User","sublabel":"mobile browser, GitHub Pages","type":"external"},{"id":"guard-empty","label":"Guard: empty input (E-01)","sublabel":"trim empty -> return, nothing sent","type":"frontend"},{"id":"guard-ddg","label":"Guard: DDG failure/empty (E-02/E-05)","sublabel":"catch + skip, continue to Wikipedia","type":"frontend"},{"id":"guard-wiki","label":"Guard: Wikipedia failure (E-03)","sublabel":"catch, keep DDG part if any","type":"frontend"},{"id":"guard-noresult","label":"Guard: no results (E-04)","sublabel":"fallback wording + rephrase hint","type":"frontend"},{"id":"guard-xss","label":"Guard: untrusted text (E-08)","sublabel":"textContent only, noopener links","type":"frontend"},{"id":"toggle","label":"Web search toggle (SCR-T01)","sublabel":"#webSearch checkbox + note wording","type":"frontend"},{"id":"send","label":"send() dispatch (SCR-T01)","sublabel":"ON -> webReply(), OFF -> reply() (local model)","type":"frontend"},{"id":"ddg","label":"DuckDuckGo Instant Answer (SCR-T02)","sublabel":"api.duckduckgo.com, format=json","type":"backend"},{"id":"wiki","label":"Wikipedia API (SCR-T03)","sublabel":"ja.wikipedia.org, generator=search, limit 3","type":"backend"},{"id":"render","label":"Result bubble (SCR-T05/T06)","sublabel":"header + title + 300-char body + source link, max 3","type":"frontend"}],"connections":[{"from":"send","label":"empty after trim","to":"guard-empty"},{"from":"ddg","label":"fetch error / no abstract","to":"guard-ddg"},{"from":"wiki","label":"fetch error","to":"guard-wiki"},{"from":"render","label":"zero parts collected","to":"guard-noresult"},{"from":"render","label":"all text via textContent","to":"guard-xss"},{"from":"user","label":"types message, toggle ON","to":"toggle"},{"from":"toggle","label":"checked state read at send","to":"send"},{"from":"send","label":"search mode (success route)","to":"ddg"},{"from":"ddg","label":"then in sequence","to":"wiki"},{"from":"wiki","label":"collected parts","to":"render"},{"from":"render","label":"bubble appended + scroll","to":"user"}],"diagram_type":"architecture","layout":{"mode":"auto"},"meta":{"output":"issue-1-web-search-screen.html","quality_profile":"showcase","subtitle":"Error/guard routes first, then the success route (toggle ON -> DDG + Wikipedia -> result bubble, max 3)","title":"nobunaga Issue #1 - chat UI Web Search (Screen)"},"schema_version":1}
+{
+ "cards": [
+  {
+   "dot": "amber",
+   "items": [
+    "E-01 empty input: send() returns, no bubble, no fetch",
+    "E-02/E-03 one provider fails: catch per provider, try the other (no whole-screen error)",
+    "E-04a both providers failed (network): wording = connection failure, check connection and retry",
+    "E-04b providers answered but zero results: wording = not found, suggest rephrasing",
+    "E-05 DDG abstract empty (common for JP queries): skip DDG, show Wikipedia only",
+    "E-06 double send (GATE-01, accepted): parallel bubbles, one per question so pairing stays clear",
+    "E-07 no timeout (GATE-02, accepted): recovery = reload the page, documented in the design",
+    "E-08 untrusted response text: textContent only, links rel=noopener target=_blank",
+    "E-09 long/large + long input: max 3 results, 300-char body, input sent as-is (no length cap)",
+    "E-10 interruption (reload/navigate): state is memory-only, recovery = search again",
+    "E-11 confusion with model text: fixed header says results are not model generation",
+    "E-12 no auth: search works without PAT or login"
+   ],
+   "title": "Error-first order"
+  },
+  {
+   "dot": "cyan",
+   "items": [
+    "DEC-01 providers: Wikipedia API + DuckDuckGo Instant Answer (no API key, CORS allowed, browser-direct)",
+    "DEC-02 results are shown as-is with an explicit header: not model generation",
+    "DEC-03 query = the exact user message; no query rewriting, no history sent",
+    "DEC-04 cap: max 3 results, body truncated at 300 chars, DDG abstract first"
+   ],
+   "title": "Decisions"
+  },
+  {
+   "dot": "emerald",
+   "items": [
+    "GATE-01 no in-flight disable of the send button in current code: double-send creates parallel bubbles (accepted, documented in SCR-T01)",
+    "GATE-02 no timeout/AbortController in current code: a hung fetch leaves the searching bubble (documented in SCR-T02/T03)",
+    "UNC-01 final visual check on the published GitHub Pages page (mobile width)"
+   ],
+   "title": "Open gates"
+  }
+ ],
+ "components": [
+  {
+   "id": "user",
+   "label": "User",
+   "sublabel": "mobile browser",
+   "type": "external"
+  },
+  {
+   "id": "guard-empty",
+   "label": "Guard E-01 empty",
+   "sublabel": "trim -> return",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-ddg",
+   "label": "Guard E-02/E-05 DDG",
+   "sublabel": "catch + skip",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-wiki",
+   "label": "Guard E-03 Wikipedia",
+   "sublabel": "catch, keep DDG",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-noresult",
+   "label": "Guard E-04a/E-04b (SCR-T04)",
+   "sublabel": "failure vs no-result wording",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-xss",
+   "label": "Guard E-08 untrusted",
+   "sublabel": "textContent only",
+   "type": "frontend"
+  },
+  {
+   "id": "toggle",
+   "label": "Toggle (SCR-T01)",
+   "sublabel": "#webSearch + note",
+   "type": "frontend"
+  },
+  {
+   "id": "send",
+   "label": "send() (SCR-T01)",
+   "sublabel": "ON webReply / OFF reply",
+   "type": "frontend"
+  },
+  {
+   "id": "ddg",
+   "label": "DuckDuckGo (SCR-T02)",
+   "sublabel": "Instant Answer API",
+   "type": "backend"
+  },
+  {
+   "id": "wiki",
+   "label": "Wikipedia (SCR-T03)",
+   "sublabel": "ja API, limit 3",
+   "type": "backend"
+  },
+  {
+   "id": "render",
+   "label": "Result bubble (SCR-T05/T06)",
+   "sublabel": "header+title+body+link, max 3",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-double",
+   "label": "Guard E-06 double (GATE-01)",
+   "sublabel": "parallel bubbles OK",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-timeout",
+   "label": "Guard E-07 hang (GATE-02)",
+   "sublabel": "recovery: reload",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-volume",
+   "label": "Guard E-09 volume",
+   "sublabel": "max 3, 300 chars, wrap",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-interrupt",
+   "label": "Guard E-10 interrupt",
+   "sublabel": "memory-only, re-search",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-confusion",
+   "label": "Guard E-11 confusion",
+   "sublabel": "fixed header",
+   "type": "frontend"
+  },
+  {
+   "id": "guard-noauth",
+   "label": "Guard E-12 no auth",
+   "sublabel": "no PAT needed",
+   "type": "frontend"
+  },
+  {
+   "id": "perf",
+   "label": "Caps & wrap (SCR-T07)",
+   "sublabel": "sequential, text only",
+   "type": "frontend"
+  }
+ ],
+ "connections": [
+  {
+   "from": "send",
+   "label": "empty after trim",
+   "to": "guard-empty"
+  },
+  {
+   "from": "ddg",
+   "label": "fetch error / no abstr",
+   "to": "guard-ddg"
+  },
+  {
+   "from": "wiki",
+   "label": "fetch error",
+   "to": "guard-wiki"
+  },
+  {
+   "from": "render",
+   "label": "zero parts collected",
+   "to": "guard-noresult"
+  },
+  {
+   "from": "render",
+   "label": "all text via textConte",
+   "to": "guard-xss"
+  },
+  {
+   "from": "user",
+   "label": "types message, toggle ",
+   "to": "toggle"
+  },
+  {
+   "from": "toggle",
+   "label": "checked state read at ",
+   "to": "send"
+  },
+  {
+   "from": "send",
+   "label": "search mode (success r",
+   "to": "ddg"
+  },
+  {
+   "from": "ddg",
+   "label": "then in sequence",
+   "to": "wiki"
+  },
+  {
+   "from": "wiki",
+   "label": "collected parts",
+   "to": "render"
+  },
+  {
+   "from": "render",
+   "label": "bubble appended + scro",
+   "to": "user"
+  },
+  {
+   "from": "send",
+   "label": "sent again while searc",
+   "to": "guard-double"
+  },
+  {
+   "from": "ddg",
+   "label": "fetch hangs",
+   "to": "guard-timeout"
+  },
+  {
+   "from": "render",
+   "label": "long titles / URLs / b",
+   "to": "guard-volume"
+  },
+  {
+   "from": "user",
+   "label": "reloads or navigates m",
+   "to": "guard-interrupt"
+  },
+  {
+   "from": "render",
+   "label": "header distinguishes f",
+   "to": "guard-confusion"
+  },
+  {
+   "from": "toggle",
+   "label": "works without PAT",
+   "to": "guard-noauth"
+  },
+  {
+   "from": "render",
+   "label": "caps keep bubble stabl",
+   "to": "perf"
+  }
+ ],
+ "diagram_type": "architecture",
+ "layout": {
+  "mode": "auto"
+ },
+ "meta": {
+  "output": "issue-1-web-search-screen.html",
+  "quality_profile": "showcase",
+  "subtitle": "Error/guard routes first, then the success route (toggle ON -> DDG + Wikipedia -> result bubble, max 3)",
+  "title": "nobunaga Issue #1 - chat UI Web Search (Screen)"
+ },
+ "schema_version": 1
+}

@@ -6221,7 +6221,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1379 686" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+      <svg viewBox="0 0 1658 686" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
         <title id="archify-diagram-title">nobunaga Issue #1 - chat UI Web Search (Screen)</title>
         <desc id="archify-diagram-description">Error/guard routes first, then the success route (toggle ON -&gt; DDG + Wikipedia -&gt; result bubble, max 3)</desc>
         <!-- Definitions -->
@@ -6272,241 +6272,395 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 485 516 L 485 558" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="send" data-edge-to="guard-empty" data-edge-label="empty after trim" data-edge-key="0" data-composition-points="485,516;485,558" data-composition-crossover="halo" data-composition-independent="true" d="M 485 516 L 485 558" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 804.7 516 L 804.7 558" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="send" data-edge-to="guard-empty" data-edge-label="empty after trim" data-edge-key="0" data-composition-points="804.7,516;804.7,558" data-composition-crossover="halo" data-composition-independent="true" d="M 804.7 516 L 804.7 558" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 925 384 L 1083 384" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ddg" data-edge-to="guard-ddg" data-edge-label="fetch error / no abstract" data-edge-key="1" data-composition-points="925,384;1083,384" data-composition-crossover="halo" data-composition-independent="true" d="M 925 384 L 1083 384" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1269.8 377 L 1385.9 377" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ddg" data-edge-to="guard-ddg" data-edge-label="fetch error / no abstr" data-edge-key="1" data-composition-points="1269.8,377;1385.9,377" data-composition-crossover="halo" data-composition-independent="true" d="M 1269.8 377 L 1385.9 377" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 925 282 L 1083 282" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="wiki" data-edge-to="guard-wiki" data-edge-label="fetch error" data-edge-key="2" data-composition-points="925,282;1083,282" data-composition-crossover="halo" data-composition-independent="true" d="M 925 282 L 1083 282" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1269.8 282 L 1385.9 282" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="wiki" data-edge-to="guard-wiki" data-edge-label="fetch error" data-edge-key="2" data-composition-points="1269.8,282;1385.9,282" data-composition-crossover="halo" data-composition-independent="true" d="M 1269.8 282 L 1385.9 282" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 485 150 L 485 108" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="render" data-edge-to="guard-noresult" data-edge-label="zero parts collected" data-edge-key="3" data-composition-points="485,150;485,108" data-composition-crossover="halo" data-composition-independent="true" d="M 485 150 L 485 108" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 804.7 150 L 804.7 108" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="render" data-edge-to="guard-noresult" data-edge-label="zero parts collected" data-edge-key="3" data-composition-points="804.7,150;804.7,108" data-composition-crossover="halo" data-composition-independent="true" d="M 804.7 150 L 804.7 108" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 357 166 L 293 166 Q 285 166 285 158 L 285 108" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="render" data-edge-to="guard-xss" data-edge-label="all text via textContent" data-edge-key="4" data-composition-points="357,166;285,166;285,108" data-composition-crossover="halo" data-composition-independent="true" d="M 357 166 L 293 166 Q 285 166 285 158 L 285 108" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 680.7 166 L 651.2 166 Q 643.2 166 643.2 158 L 643.2 126" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="render" data-edge-to="guard-xss" data-edge-label="all text via textConte" data-edge-key="4" data-composition-points="680.7,166;643.2,166;643.2,126" data-composition-crossover="halo" data-composition-independent="true" d="M 680.7 166 L 651.2 166 Q 643.2 166 643.2 158 L 643.2 126" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 173 312 L 173 354" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="user" data-edge-to="toggle" data-edge-label="types message, toggle ON" data-edge-key="5" data-composition-points="173,312;173,354" data-composition-crossover="halo" data-composition-independent="true" d="M 173 312 L 173 354" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 443.6 312 L 443.6 354" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="user" data-edge-to="toggle" data-edge-label="types message, toggle " data-edge-key="5" data-composition-points="443.6,312;443.6,354" data-composition-crossover="halo" data-composition-independent="true" d="M 443.6 312 L 443.6 354" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 301 398 L 365 398 Q 373 398 373 406 L 373 456" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="toggle" data-edge-to="send" data-edge-label="checked state read at send" data-edge-key="6" data-composition-points="301,398;373,398;373,456" data-composition-crossover="halo" data-composition-independent="true" d="M 301 398 L 365 398 Q 373 398 373 406 L 373 456" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 511.6 414 L 511.6 464 Q 511.6 472 519.6 472 L 688.7 472" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="toggle" data-edge-to="send" data-edge-label="checked state read at " data-edge-key="6" data-composition-points="511.6,414;511.6,472;688.7,472" data-composition-crossover="halo" data-composition-independent="true" d="M 511.6 414 L 511.6 464 Q 511.6 472 519.6 472 L 688.7 472" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 613 472 L 677 472 Q 685 472 685 464 L 685 414" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="send" data-edge-to="ddg" data-edge-label="search mode (success route)" data-edge-key="7" data-composition-points="613,472;685,472;685,414" data-composition-crossover="halo" data-composition-independent="true" d="M 613 472 L 677 472 Q 685 472 685 464 L 685 414" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 920.7 472 L 1077.8 472 Q 1085.8 472 1085.8 464 L 1085.8 414" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="send" data-edge-to="ddg" data-edge-label="search mode (success r" data-edge-key="7" data-composition-points="920.7,472;1085.8,472;1085.8,414" data-composition-crossover="halo" data-composition-independent="true" d="M 920.7 472 L 1077.8 472 Q 1085.8 472 1085.8 464 L 1085.8 414" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 797 354 L 797 312" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ddg" data-edge-to="wiki" data-edge-label="then in sequence" data-edge-key="8" data-composition-points="797,354;797,312" data-composition-crossover="halo" data-composition-independent="true" d="M 797 354 L 797 312" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1169.8 354 L 1169.8 312" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ddg" data-edge-to="wiki" data-edge-label="then in sequence" data-edge-key="8" data-composition-points="1169.8,354;1169.8,312" data-composition-crossover="halo" data-composition-independent="true" d="M 1169.8 354 L 1169.8 312" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 669 268 L 605 268 Q 597 268 597 260 L 597 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="wiki" data-edge-to="render" data-edge-label="collected parts" data-edge-key="9" data-composition-points="669,268;597,268;597,210" data-composition-crossover="halo" data-composition-independent="true" d="M 669 268 L 605 268 Q 597 268 597 260 L 597 210" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1069.8 268 L 920.7 268 Q 912.7 268 912.7 260 L 912.7 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="wiki" data-edge-to="render" data-edge-label="collected parts" data-edge-key="9" data-composition-points="1069.8,268;912.7,268;912.7,210" data-composition-crossover="halo" data-composition-independent="true" d="M 1069.8 268 L 920.7 268 Q 912.7 268 912.7 260 L 912.7 210" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 357 194 L 293 194 Q 285 194 285 202 L 285 252" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="render" data-edge-to="user" data-edge-label="bubble appended + scroll" data-edge-key="10" data-composition-points="357,194;285,194;285,252" data-composition-crossover="halo" data-composition-independent="true" d="M 357 194 L 293 194 Q 285 194 285 202 L 285 252" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 804.7 210 L 804.7 274 Q 804.7 282 796.7 282 L 527.6 282" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="render" data-edge-to="user" data-edge-label="bubble appended + scro" data-edge-key="10" data-composition-points="804.7,210;804.7,282;527.6,282" data-composition-crossover="halo" data-composition-independent="true" d="M 804.7 210 L 804.7 274 Q 804.7 282 796.7 282 L 527.6 282" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:11">
+          <path data-graph-role="automatic-crossover-underlay" d="M 920.7 500 L 1056.3 500 Q 1064.3 500 1064.3 508 L 1064.3 558" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="send" data-edge-to="guard-double" data-edge-label="sent again while searc" data-edge-key="11" data-composition-points="920.7,500;1064.3,500;1064.3,558" data-composition-crossover="halo" data-composition-independent="true" d="M 920.7 500 L 1056.3 500 Q 1064.3 500 1064.3 508 L 1064.3 558" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:12">
+          <path data-graph-role="automatic-crossover-underlay" d="M 1253.8 414 L 1253.8 464 Q 1253.8 472 1261.8 472 L 1385.9 472" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ddg" data-edge-to="guard-timeout" data-edge-label="fetch hangs" data-edge-key="12" data-composition-points="1253.8,414;1253.8,472;1385.9,472" data-composition-crossover="halo" data-composition-independent="true" d="M 1253.8 414 L 1253.8 464 Q 1253.8 472 1261.8 472 L 1385.9 472" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:13">
+          <path data-graph-role="automatic-crossover-underlay" d="M 912.7 150 L 912.7 137 Q 912.7 129 920.7 129 L 1077.8 129 Q 1085.8 129 1085.8 121 L 1085.8 108" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="render" data-edge-to="guard-volume" data-edge-label="long titles / URLs / b" data-edge-key="13" data-composition-points="912.7,150;912.7,129;1085.8,129;1085.8,108" data-composition-crossover="halo" data-composition-independent="true" d="M 912.7 150 L 912.7 137 Q 912.7 129 920.7 129 L 1077.8 129 Q 1085.8 129 1085.8 121 L 1085.8 108" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:14">
+          <path data-graph-role="automatic-crossover-underlay" d="M 359.6 282 L 240 282" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="user" data-edge-to="guard-interrupt" data-edge-label="reloads or navigates m" data-edge-key="14" data-composition-points="359.6,282;240,282" data-composition-crossover="halo" data-composition-independent="true" d="M 359.6 282 L 240 282" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:15">
+          <path data-graph-role="automatic-crossover-underlay" d="M 680.7 184 L 539.6 184" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="render" data-edge-to="guard-confusion" data-edge-label="header distinguishes f" data-edge-key="15" data-composition-points="680.7,184;539.6,184" data-composition-crossover="halo" data-composition-independent="true" d="M 680.7 184 L 539.6 184" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:16">
+          <path data-graph-role="automatic-crossover-underlay" d="M 359.6 384 L 240 384" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="toggle" data-edge-to="guard-noauth" data-edge-label="works without PAT" data-edge-key="16" data-composition-points="359.6,384;240,384" data-composition-crossover="halo" data-composition-independent="true" d="M 359.6 384 L 240 384" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:17">
+          <path data-graph-role="automatic-crossover-underlay" d="M 928.7 180 L 1069.8 180" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="render" data-edge-to="perf" data-edge-label="caps keep bubble stabl" data-edge-key="17" data-composition-points="928.7,180;1069.8,180" data-composition-crossover="halo" data-composition-independent="true" d="M 928.7 180 L 1069.8 180" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
-        <g id="node-user" data-node-id="user" data-node-label="User" tabindex="0" role="button" aria-label="Focus User, mobile browser, GitHub Pages, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="mobile browser, GitHub Pages" data-node-context="Architecture component">
-          <title>User · mobile browser, GitHub Pages · Architecture component</title>
-          <rect x="45" y="252" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="45" y="252" width="256" height="60" rx="8" class="c-external" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(51 258) scale(0.6875)">
+        <g id="node-user" data-node-id="user" data-node-label="User" tabindex="0" role="button" aria-label="Focus User, mobile browser, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="mobile browser" data-node-context="Architecture component">
+          <title>User · mobile browser · Architecture component</title>
+          <rect x="359.6" y="252" width="168" height="60" rx="8" class="c-mask"/>
+          <rect x="359.6" y="252" width="168" height="60" rx="8" class="c-external" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(365.6 258) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="173" y="280" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">User</text>
-        <text data-detail="context" x="173" y="296" class="t-muted" font-size="10.5" text-anchor="middle">mobile browser, GitHub Pages</text>
+          <text data-node-label="" data-detail-anchor="" x="443.6" y="280" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">User</text>
+        <text data-detail="context" x="443.6" y="296" class="t-muted" font-size="10.5" text-anchor="middle">mobile browser</text>
         </g>
 
-        <g id="node-guard-empty" data-node-id="guard-empty" data-node-label="Guard: empty input (E-01)" tabindex="0" role="button" aria-label="Focus Guard: empty input (E-01), trim empty -&gt; return, nothing sent, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="trim empty -&gt; return, nothing sent" data-node-context="Architecture component">
-          <title>Guard: empty input (E-01) · trim empty -&gt; return, nothing sent · Architecture component</title>
-          <rect x="357" y="558" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="357" y="558" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(363 564) scale(0.6875)">
+        <g id="node-guard-empty" data-node-id="guard-empty" data-node-label="Guard E-01 empty" tabindex="0" role="button" aria-label="Focus Guard E-01 empty, trim -&gt; return, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="trim -&gt; return" data-node-context="Architecture component">
+          <title>Guard E-01 empty · trim -&gt; return · Architecture component</title>
+          <rect x="688.7" y="558" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="688.7" y="558" width="232" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(694.7 564) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="485" y="586" class="t-primary" font-size="13.8" font-weight="600" text-anchor="middle">Guard: empty input (E-01)</text>
-        <text data-detail="context" x="485" y="602" class="t-muted" font-size="10.5" text-anchor="middle">trim empty -&gt; return, nothing sent</text>
+          <text data-node-label="" data-detail-anchor="" x="804.7" y="586" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Guard E-01 empty</text>
+        <text data-detail="context" x="804.7" y="602" class="t-muted" font-size="10.5" text-anchor="middle">trim -&gt; return</text>
         </g>
 
-        <g id="node-guard-ddg" data-node-id="guard-ddg" data-node-label="Guard: DDG failure/empty (E-02/E-05)" tabindex="0" role="button" aria-label="Focus Guard: DDG failure/empty (E-02/E-05), catch + skip, continue to Wikipedia, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="catch + skip, continue to Wikipedia" data-node-context="Architecture component">
-          <title>Guard: DDG failure/empty (E-02/E-05) · catch + skip, continue to Wikipedia · Architecture component</title>
-          <rect x="1083" y="354" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="1083" y="354" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1089 360) scale(0.6875)">
+        <g id="node-guard-ddg" data-node-id="guard-ddg" data-node-label="Guard E-02/E-05 DDG" tabindex="0" role="button" aria-label="Focus Guard E-02/E-05 DDG, catch + skip, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="catch + skip" data-node-context="Architecture component">
+          <title>Guard E-02/E-05 DDG · catch + skip · Architecture component</title>
+          <rect x="1385.9" y="354" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="1385.9" y="354" width="232" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1391.9 360) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1211" y="382" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Guard: DDG failure/empty (E-02/E-05)</text>
-        <text data-detail="context" x="1211" y="398" class="t-muted" font-size="10.5" text-anchor="middle">catch + skip, continue to Wikipedia</text>
+          <text data-node-label="" data-detail-anchor="" x="1501.9" y="382" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Guard E-02/E-05 DDG</text>
+        <text data-detail="context" x="1501.9" y="398" class="t-muted" font-size="10.5" text-anchor="middle">catch + skip</text>
         </g>
 
-        <g id="node-guard-wiki" data-node-id="guard-wiki" data-node-label="Guard: Wikipedia failure (E-03)" tabindex="0" role="button" aria-label="Focus Guard: Wikipedia failure (E-03), catch, keep DDG part if any, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="catch, keep DDG part if any" data-node-context="Architecture component">
-          <title>Guard: Wikipedia failure (E-03) · catch, keep DDG part if any · Architecture component</title>
-          <rect x="1083" y="252" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="1083" y="252" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1089 258) scale(0.6875)">
+        <g id="node-guard-wiki" data-node-id="guard-wiki" data-node-label="Guard E-03 Wikipedia" tabindex="0" role="button" aria-label="Focus Guard E-03 Wikipedia, catch, keep DDG, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="catch, keep DDG" data-node-context="Architecture component">
+          <title>Guard E-03 Wikipedia · catch, keep DDG · Architecture component</title>
+          <rect x="1385.9" y="252" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="1385.9" y="252" width="232" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1391.9 258) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="1211" y="280" class="t-primary" font-size="11.1" font-weight="600" text-anchor="middle">Guard: Wikipedia failure (E-03)</text>
-        <text data-detail="context" x="1211" y="296" class="t-muted" font-size="10.5" text-anchor="middle">catch, keep DDG part if any</text>
+          <text data-node-label="" data-detail-anchor="" x="1501.9" y="280" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Guard E-03 Wikipedia</text>
+        <text data-detail="context" x="1501.9" y="296" class="t-muted" font-size="10.5" text-anchor="middle">catch, keep DDG</text>
         </g>
 
-        <g id="node-guard-noresult" data-node-id="guard-noresult" data-node-label="Guard: no results (E-04)" tabindex="0" role="button" aria-label="Focus Guard: no results (E-04), fallback wording + rephrase hint, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="fallback wording + rephrase hint" data-node-context="Architecture component">
-          <title>Guard: no results (E-04) · fallback wording + rephrase hint · Architecture component</title>
-          <rect x="357" y="48" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="357" y="48" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(363 54) scale(0.6875)">
+        <g id="node-guard-noresult" data-node-id="guard-noresult" data-node-label="Guard E-04a/E-04b (SCR-T04)" tabindex="0" role="button" aria-label="Focus Guard E-04a/E-04b (SCR-T04), failure vs no-result wording, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="failure vs no-result wording" data-node-context="Architecture component">
+          <title>Guard E-04a/E-04b (SCR-T04) · failure vs no-result wording · Architecture component</title>
+          <rect x="683.2" y="48" width="243" height="60" rx="8" class="c-mask"/>
+          <rect x="683.2" y="48" width="243" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(689.2 54) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="485" y="76" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Guard: no results (E-04)</text>
-        <text data-detail="context" x="485" y="92" class="t-muted" font-size="10.5" text-anchor="middle">fallback wording + rephrase hint</text>
+          <text data-node-label="" data-detail-anchor="" x="804.7" y="76" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Guard E-04a/E-04b (SCR-T04)</text>
+        <text data-detail="context" x="804.7" y="92" class="t-muted" font-size="10.5" text-anchor="middle">failure vs no-result wording</text>
         </g>
 
-        <g id="node-guard-xss" data-node-id="guard-xss" data-node-label="Guard: untrusted text (E-08)" tabindex="0" role="button" aria-label="Focus Guard: untrusted text (E-08), textContent only, noopener links, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="textContent only, noopener links" data-node-context="Architecture component">
-          <title>Guard: untrusted text (E-08) · textContent only, noopener links · Architecture component</title>
-          <rect x="45" y="48" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="45" y="48" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(51 54) scale(0.6875)">
+        <g id="node-guard-xss" data-node-id="guard-xss" data-node-label="Guard E-08 untrusted" tabindex="0" role="button" aria-label="Focus Guard E-08 untrusted, textContent only, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="textContent only" data-node-context="Architecture component">
+          <title>Guard E-08 untrusted · textContent only · Architecture component</title>
+          <rect x="467.20000000000005" y="66" width="192" height="60" rx="8" class="c-mask"/>
+          <rect x="467.20000000000005" y="66" width="192" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(473.20000000000005 72) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="173" y="76" class="t-primary" font-size="12.3" font-weight="600" text-anchor="middle">Guard: untrusted text (E-08)</text>
-        <text data-detail="context" x="173" y="92" class="t-muted" font-size="10.5" text-anchor="middle">textContent only, noopener links</text>
+          <text data-node-label="" data-detail-anchor="" x="563.2" y="94" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Guard E-08 untrusted</text>
+        <text data-detail="context" x="563.2" y="110" class="t-muted" font-size="10.5" text-anchor="middle">textContent only</text>
         </g>
 
-        <g id="node-toggle" data-node-id="toggle" data-node-label="Web search toggle (SCR-T01)" tabindex="0" role="button" aria-label="Focus Web search toggle (SCR-T01), #webSearch checkbox + note wording, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="#webSearch checkbox + note wording" data-node-context="Architecture component">
-          <title>Web search toggle (SCR-T01) · #webSearch checkbox + note wording · Architecture component</title>
-          <rect x="45" y="354" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="45" y="354" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:6" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(51 360) scale(0.6875)">
+        <g id="node-toggle" data-node-id="toggle" data-node-label="Toggle (SCR-T01)" tabindex="0" role="button" aria-label="Focus Toggle (SCR-T01), #webSearch + note, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="#webSearch + note" data-node-context="Architecture component">
+          <title>Toggle (SCR-T01) · #webSearch + note · Architecture component</title>
+          <rect x="359.6" y="354" width="168" height="60" rx="8" class="c-mask"/>
+          <rect x="359.6" y="354" width="168" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(365.6 360) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="173" y="382" class="t-primary" font-size="12.8" font-weight="600" text-anchor="middle">Web search toggle (SCR-T01)</text>
-        <text data-detail="context" x="173" y="398" class="t-muted" font-size="10.5" text-anchor="middle">#webSearch checkbox + note wording</text>
+          <text data-node-label="" data-detail-anchor="" x="443.6" y="382" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Toggle (SCR-T01)</text>
+        <text data-detail="context" x="443.6" y="398" class="t-muted" font-size="10.5" text-anchor="middle">#webSearch + note</text>
         </g>
 
-        <g id="node-send" data-node-id="send" data-node-label="send() dispatch (SCR-T01)" tabindex="0" role="button" aria-label="Focus send() dispatch (SCR-T01), ON -&gt; webReply(), OFF -&gt; reply() (local model), Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="ON -&gt; webReply(), OFF -&gt; reply() (local model)" data-node-context="Architecture component">
-          <title>send() dispatch (SCR-T01) · ON -&gt; webReply(), OFF -&gt; reply() (local model) · Architecture component</title>
-          <rect x="357" y="456" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="357" y="456" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(363 462) scale(0.6875)">
+        <g id="node-send" data-node-id="send" data-node-label="send() (SCR-T01)" tabindex="0" role="button" aria-label="Focus send() (SCR-T01), ON webReply / OFF reply, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="ON webReply / OFF reply" data-node-context="Architecture component">
+          <title>send() (SCR-T01) · ON webReply / OFF reply · Architecture component</title>
+          <rect x="688.7" y="456" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="688.7" y="456" width="232" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(694.7 462) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="485" y="484" class="t-primary" font-size="13.8" font-weight="600" text-anchor="middle">send() dispatch (SCR-T01)</text>
-        <text data-detail="context" x="485" y="500" class="t-muted" font-size="8.9" text-anchor="middle">ON -&gt; webReply(), OFF -&gt; reply() (local model)</text>
+          <text data-node-label="" data-detail-anchor="" x="804.7" y="484" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">send() (SCR-T01)</text>
+        <text data-detail="context" x="804.7" y="500" class="t-muted" font-size="10.5" text-anchor="middle">ON webReply / OFF reply</text>
         </g>
 
-        <g id="node-ddg" data-node-id="ddg" data-node-label="DuckDuckGo Instant Answer (SCR-T02)" tabindex="0" role="button" aria-label="Focus DuckDuckGo Instant Answer (SCR-T02), api.duckduckgo.com, format=json, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="api.duckduckgo.com, format=json" data-node-context="Architecture component">
-          <title>DuckDuckGo Instant Answer (SCR-T02) · api.duckduckgo.com, format=json · Architecture component</title>
-          <rect x="669" y="354" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="669" y="354" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(675 360) scale(0.6875)">
+        <g id="node-ddg" data-node-id="ddg" data-node-label="DuckDuckGo (SCR-T02)" tabindex="0" role="button" aria-label="Focus DuckDuckGo (SCR-T02), Instant Answer API, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Instant Answer API" data-node-context="Architecture component">
+          <title>DuckDuckGo (SCR-T02) · Instant Answer API · Architecture component</title>
+          <rect x="1069.8" y="354" width="200" height="60" rx="8" class="c-mask"/>
+          <rect x="1069.8" y="354" width="200" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1075.8 360) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="797" y="382" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">DuckDuckGo Instant Answer (SCR-T02)</text>
-        <text data-detail="context" x="797" y="398" class="t-muted" font-size="10.5" text-anchor="middle">api.duckduckgo.com, format=json</text>
+          <text data-node-label="" data-detail-anchor="" x="1169.8" y="382" class="t-primary" font-size="12.6" font-weight="600" text-anchor="middle">DuckDuckGo (SCR-T02)</text>
+        <text data-detail="context" x="1169.8" y="398" class="t-muted" font-size="10.5" text-anchor="middle">Instant Answer API</text>
         </g>
 
-        <g id="node-wiki" data-node-id="wiki" data-node-label="Wikipedia API (SCR-T03)" tabindex="0" role="button" aria-label="Focus Wikipedia API (SCR-T03), ja.wikipedia.org, generator=search, limit 3, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ja.wikipedia.org, generator=search, limit 3" data-node-context="Architecture component">
-          <title>Wikipedia API (SCR-T03) · ja.wikipedia.org, generator=search, limit 3 · Architecture component</title>
-          <rect x="669" y="252" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="669" y="252" width="256" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(675 258) scale(0.6875)">
+        <g id="node-wiki" data-node-id="wiki" data-node-label="Wikipedia (SCR-T03)" tabindex="0" role="button" aria-label="Focus Wikipedia (SCR-T03), ja API, limit 3, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ja API, limit 3" data-node-context="Architecture component">
+          <title>Wikipedia (SCR-T03) · ja API, limit 3 · Architecture component</title>
+          <rect x="1069.8" y="252" width="200" height="60" rx="8" class="c-mask"/>
+          <rect x="1069.8" y="252" width="200" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1075.8 258) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="797" y="280" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Wikipedia API (SCR-T03)</text>
-        <text data-detail="context" x="797" y="296" class="t-muted" font-size="9.6" text-anchor="middle">ja.wikipedia.org, generator=search, limit 3</text>
+          <text data-node-label="" data-detail-anchor="" x="1169.8" y="280" class="t-primary" font-size="13.3" font-weight="600" text-anchor="middle">Wikipedia (SCR-T03)</text>
+        <text data-detail="context" x="1169.8" y="296" class="t-muted" font-size="10.5" text-anchor="middle">ja API, limit 3</text>
         </g>
 
-        <g id="node-render" data-node-id="render" data-node-label="Result bubble (SCR-T05/T06)" tabindex="0" role="button" aria-label="Focus Result bubble (SCR-T05/T06), header + title + 300-char body + source link, max 3, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="header + title + 300-char body + source link, max 3" data-node-context="Architecture component">
-          <title>Result bubble (SCR-T05/T06) · header + title + 300-char body + source link, max 3 · Architecture component</title>
-          <rect x="357" y="150" width="256" height="60" rx="8" class="c-mask"/>
-          <rect x="357" y="150" width="256" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(363 156) scale(0.6875)">
+        <g id="node-render" data-node-id="render" data-node-label="Result bubble (SCR-T05/T06)" tabindex="0" role="button" aria-label="Focus Result bubble (SCR-T05/T06), header+title+body+link, max 3, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="header+title+body+link, max 3" data-node-context="Architecture component">
+          <title>Result bubble (SCR-T05/T06) · header+title+body+link, max 3 · Architecture component</title>
+          <rect x="680.7" y="150" width="248" height="60" rx="8" class="c-mask"/>
+          <rect x="680.7" y="150" width="248" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(686.7 156) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="485" y="178" class="t-primary" font-size="12.8" font-weight="600" text-anchor="middle">Result bubble (SCR-T05/T06)</text>
-        <text data-detail="context" x="485" y="194" class="t-muted" font-size="8.1" text-anchor="middle">header + title + 300-char body + source link, max 3</text>
+          <text data-node-label="" data-detail-anchor="" x="804.7" y="178" class="t-primary" font-size="12.3" font-weight="600" text-anchor="middle">Result bubble (SCR-T05/T06)</text>
+        <text data-detail="context" x="804.7" y="194" class="t-muted" font-size="10.5" text-anchor="middle">header+title+body+link, max 3</text>
+        </g>
+
+        <g id="node-guard-double" data-node-id="guard-double" data-node-label="Guard E-06 double (GATE-01)" tabindex="0" role="button" aria-label="Focus Guard E-06 double (GATE-01), parallel bubbles OK, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="parallel bubbles OK" data-node-context="Architecture component">
+          <title>Guard E-06 double (GATE-01) · parallel bubbles OK · Architecture component</title>
+          <rect x="1048.3" y="558" width="243" height="60" rx="8" class="c-mask"/>
+          <rect x="1048.3" y="558" width="243" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1054.3 564) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1169.8" y="586" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Guard E-06 double (GATE-01)</text>
+        <text data-detail="context" x="1169.8" y="602" class="t-muted" font-size="10.5" text-anchor="middle">parallel bubbles OK</text>
+        </g>
+
+        <g id="node-guard-timeout" data-node-id="guard-timeout" data-node-label="Guard E-07 hang (GATE-02)" tabindex="0" role="button" aria-label="Focus Guard E-07 hang (GATE-02), recovery: reload, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="recovery: reload" data-node-context="Architecture component">
+          <title>Guard E-07 hang (GATE-02) · recovery: reload · Architecture component</title>
+          <rect x="1385.9" y="456" width="232" height="60" rx="8" class="c-mask"/>
+          <rect x="1385.9" y="456" width="232" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1391.9 462) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1501.9" y="484" class="t-primary" font-size="12.2" font-weight="600" text-anchor="middle">Guard E-07 hang (GATE-02)</text>
+        <text data-detail="context" x="1501.9" y="500" class="t-muted" font-size="10.5" text-anchor="middle">recovery: reload</text>
+        </g>
+
+        <g id="node-guard-volume" data-node-id="guard-volume" data-node-label="Guard E-09 volume" tabindex="0" role="button" aria-label="Focus Guard E-09 volume, max 3, 300 chars, wrap, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="max 3, 300 chars, wrap" data-node-context="Architecture component">
+          <title>Guard E-09 volume · max 3, 300 chars, wrap · Architecture component</title>
+          <rect x="1069.8" y="48" width="200" height="60" rx="8" class="c-mask"/>
+          <rect x="1069.8" y="48" width="200" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1075.8 54) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1169.8" y="76" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Guard E-09 volume</text>
+        <text data-detail="context" x="1169.8" y="92" class="t-muted" font-size="10.5" text-anchor="middle">max 3, 300 chars, wrap</text>
+        </g>
+
+        <g id="node-guard-interrupt" data-node-id="guard-interrupt" data-node-label="Guard E-10 interrupt" tabindex="0" role="button" aria-label="Focus Guard E-10 interrupt, memory-only, re-search, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="memory-only, re-search" data-node-context="Architecture component">
+          <title>Guard E-10 interrupt · memory-only, re-search · Architecture component</title>
+          <rect x="48" y="252" width="192" height="60" rx="8" class="c-mask"/>
+          <rect x="48" y="252" width="192" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(54 258) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="144" y="280" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Guard E-10 interrupt</text>
+        <text data-detail="context" x="144" y="296" class="t-muted" font-size="10.5" text-anchor="middle">memory-only, re-search</text>
+        </g>
+
+        <g id="node-guard-confusion" data-node-id="guard-confusion" data-node-label="Guard E-11 confusion" tabindex="0" role="button" aria-label="Focus Guard E-11 confusion, fixed header, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="fixed header" data-node-context="Architecture component">
+          <title>Guard E-11 confusion · fixed header · Architecture component</title>
+          <rect x="347.6" y="150" width="192" height="60" rx="8" class="c-mask"/>
+          <rect x="347.6" y="150" width="192" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(353.6 156) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="443.6" y="178" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Guard E-11 confusion</text>
+        <text data-detail="context" x="443.6" y="194" class="t-muted" font-size="10.5" text-anchor="middle">fixed header</text>
+        </g>
+
+        <g id="node-guard-noauth" data-node-id="guard-noauth" data-node-label="Guard E-12 no auth" tabindex="0" role="button" aria-label="Focus Guard E-12 no auth, no PAT needed, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="no PAT needed" data-node-context="Architecture component">
+          <title>Guard E-12 no auth · no PAT needed · Architecture component</title>
+          <rect x="48" y="354" width="192" height="60" rx="8" class="c-mask"/>
+          <rect x="48" y="354" width="192" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(54 360) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="144" y="382" class="t-primary" font-size="13.3" font-weight="600" text-anchor="middle">Guard E-12 no auth</text>
+        <text data-detail="context" x="144" y="398" class="t-muted" font-size="10.5" text-anchor="middle">no PAT needed</text>
+        </g>
+
+        <g id="node-perf" data-node-id="perf" data-node-label="Caps &amp; wrap (SCR-T07)" tabindex="0" role="button" aria-label="Focus Caps &amp; wrap (SCR-T07), sequential, text only, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="sequential, text only" data-node-context="Architecture component">
+          <title>Caps &amp; wrap (SCR-T07) · sequential, text only · Architecture component</title>
+          <rect x="1069.8" y="150" width="200" height="60" rx="8" class="c-mask"/>
+          <rect x="1069.8" y="150" width="200" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1075.8 156) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1169.8" y="178" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Caps &amp; wrap (SCR-T07)</text>
+        <text data-detail="context" x="1169.8" y="194" class="t-muted" font-size="10.5" text-anchor="middle">sequential, text only</text>
         </g>
 
         <!-- Connection labels -->
         <g data-detail="context" data-edge-from="send" data-edge-to="guard-empty" data-edge-label="empty after trim" data-edge-key="0">
-          <rect x="392.20000000000005" y="530" width="86.8" height="14" rx="3" class="c-mask"/>
-          <text x="435.6" y="540" class="t-edge-default" font-size="10" font-weight="500" textLength="82.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">empty after trim</text>
+          <rect x="711.9000000000001" y="530" width="86.8" height="14" rx="3" class="c-mask"/>
+          <text x="755.3000000000001" y="540" class="t-edge-default" font-size="10" font-weight="500" textLength="82.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">empty after trim</text>
         </g>
-        <g data-detail="context" data-edge-from="ddg" data-edge-to="guard-ddg" data-edge-label="fetch error / no abstract" data-edge-key="1">
-          <rect x="939" y="364" width="130" height="14" rx="3" class="c-mask"/>
-          <text x="1004" y="374" class="t-edge-default" font-size="10" font-weight="500" textLength="126" lengthAdjust="spacingAndGlyphs" text-anchor="middle">fetch error / no abstract</text>
+        <g data-detail="context" data-edge-from="ddg" data-edge-to="guard-ddg" data-edge-label="fetch error / no abstr" data-edge-key="1">
+          <rect x="1270.05" y="357" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="1327.85" y="367" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">fetch error / no abstr</text>
         </g>
         <g data-detail="context" data-edge-from="wiki" data-edge-to="guard-wiki" data-edge-label="fetch error" data-edge-key="2">
-          <rect x="972.6" y="262" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="1004" y="272" class="t-edge-default" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">fetch error</text>
+          <rect x="1296.4499999999998" y="262" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="1327.85" y="272" class="t-edge-default" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">fetch error</text>
         </g>
         <g data-detail="context" data-edge-from="render" data-edge-to="guard-noresult" data-edge-label="zero parts collected" data-edge-key="3">
-          <rect x="373" y="122" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="426" y="132" class="t-edge-default" font-size="10" font-weight="500" textLength="102" lengthAdjust="spacingAndGlyphs" text-anchor="middle">zero parts collected</text>
+          <rect x="692.7" y="122" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="745.7" y="132" class="t-edge-default" font-size="10" font-weight="500" textLength="102" lengthAdjust="spacingAndGlyphs" text-anchor="middle">zero parts collected</text>
         </g>
-        <g data-detail="context" data-edge-from="render" data-edge-to="guard-xss" data-edge-label="all text via textContent" data-edge-key="4">
-          <rect x="153.8" y="130" width="125.19999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="216.4" y="140" class="t-edge-default" font-size="10" font-weight="500" textLength="121.19999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle">all text via textContent</text>
+        <g data-detail="context" data-edge-from="render" data-edge-to="guard-xss" data-edge-label="all text via textConte" data-edge-key="4">
+          <rect x="521.6000000000001" y="129" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="579.4000000000001" y="139" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">all text via textConte</text>
         </g>
-        <g data-detail="context" data-edge-from="user" data-edge-to="toggle" data-edge-label="types message, toggle ON" data-edge-key="5">
-          <rect x="41.80000000000001" y="326" width="125.19999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="104.4" y="336" class="t-edge-default" font-size="10" font-weight="500" textLength="121.19999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle">types message, toggle ON</text>
+        <g data-detail="context" data-edge-from="user" data-edge-to="toggle" data-edge-label="types message, toggle " data-edge-key="5">
+          <rect x="322" y="326" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="379.8" y="336" class="t-edge-default" font-size="8.4" font-weight="500" text-anchor="middle">types message, toggle </text>
         </g>
-        <g data-detail="context" data-edge-from="toggle" data-edge-to="send" data-edge-label="checked state read at send" data-edge-key="6">
-          <rect x="303.5358490566031" y="382.17757009345854" width="134.8" height="14" rx="3" class="c-mask"/>
-          <text x="370.93584905660316" y="392.17757009345854" class="t-edge-default" font-size="10" font-weight="500" textLength="130.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">checked state read at send</text>
+        <g data-detail="context" data-edge-from="toggle" data-edge-to="send" data-edge-label="checked state read at " data-edge-key="6">
+          <rect x="542.3500000000001" y="452" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="600.1500000000001" y="462" class="t-edge-default" font-size="8.4" font-weight="500" text-anchor="middle">checked state read at </text>
         </g>
-        <g data-detail="context" data-edge-from="send" data-edge-to="ddg" data-edge-label="search mode (success route)" data-edge-key="7">
-          <rect x="539.4000000000001" y="436" width="139.6" height="14" rx="3" class="c-mask"/>
-          <text x="609.2" y="446" class="t-edge-default" font-size="10" font-weight="500" textLength="135.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">search mode (success route)</text>
+        <g data-detail="context" data-edge-from="send" data-edge-to="ddg" data-edge-label="search mode (success r" data-edge-key="7">
+          <rect x="945.45" y="452" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="1003.25" y="462" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">search mode (success r</text>
         </g>
         <g data-detail="context" data-edge-from="ddg" data-edge-to="wiki" data-edge-label="then in sequence" data-edge-key="8">
-          <rect x="704.2" y="326" width="86.8" height="14" rx="3" class="c-mask"/>
-          <text x="747.6" y="336" class="t-edge-default" font-size="10" font-weight="500" textLength="82.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">then in sequence</text>
+          <rect x="1076.9999999999998" y="326" width="86.8" height="14" rx="3" class="c-mask"/>
+          <text x="1120.3999999999999" y="336" class="t-edge-default" font-size="10" font-weight="500" textLength="82.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">then in sequence</text>
         </g>
         <g data-detail="context" data-edge-from="wiki" data-edge-to="render" data-edge-label="collected parts" data-edge-key="9">
-          <rect x="509" y="232" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="550" y="242" class="t-edge-default" font-size="10" font-weight="500" textLength="78" lengthAdjust="spacingAndGlyphs" text-anchor="middle">collected parts</text>
+          <rect x="950.25" y="248" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="991.25" y="258" class="t-edge-default" font-size="10" font-weight="500" textLength="78" lengthAdjust="spacingAndGlyphs" text-anchor="middle">collected parts</text>
         </g>
-        <g data-detail="context" data-edge-from="render" data-edge-to="user" data-edge-label="bubble appended + scroll" data-edge-key="10">
-          <rect x="229.4" y="178" width="125.19999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="292" y="188" class="t-edge-default" font-size="10" font-weight="500" textLength="121.19999999999999" lengthAdjust="spacingAndGlyphs" text-anchor="middle">bubble appended + scroll</text>
+        <g data-detail="context" data-edge-from="render" data-edge-to="user" data-edge-label="bubble appended + scro" data-edge-key="10">
+          <rect x="608.3500000000001" y="262" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="666.1500000000001" y="272" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">bubble appended + scro</text>
+        </g>
+        <g data-detail="context" data-edge-from="send" data-edge-to="guard-double" data-edge-label="sent again while searc" data-edge-key="11">
+          <rect x="963.7" y="485" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="1021.5" y="495" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">sent again while searc</text>
+        </g>
+        <g data-detail="context" data-edge-from="ddg" data-edge-to="guard-timeout" data-edge-label="fetch hangs" data-edge-key="12">
+          <rect x="1288.4499999999998" y="452" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="1319.85" y="462" class="t-edge-default" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">fetch hangs</text>
+        </g>
+        <g data-detail="context" data-edge-from="render" data-edge-to="guard-volume" data-edge-label="long titles / URLs / b" data-edge-key="13">
+          <rect x="941.45" y="109" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="999.25" y="119" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">long titles / URLs / b</text>
+        </g>
+        <g data-detail="context" data-edge-from="user" data-edge-to="guard-interrupt" data-edge-label="reloads or navigates m" data-edge-key="14">
+          <rect x="242" y="262" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="299.8" y="272" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">reloads or navigates m</text>
+        </g>
+        <g data-detail="context" data-edge-from="render" data-edge-to="guard-confusion" data-edge-label="header distinguishes f" data-edge-key="15">
+          <rect x="552.3500000000001" y="194" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="610.1500000000001" y="204" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">header distinguishes f</text>
+        </g>
+        <g data-detail="context" data-edge-from="toggle" data-edge-to="guard-noauth" data-edge-label="works without PAT" data-edge-key="16">
+          <rect x="254" y="364" width="91.6" height="14" rx="3" class="c-mask"/>
+          <text x="299.8" y="374" class="t-edge-default" font-size="10" font-weight="500" textLength="87.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">works without PAT</text>
+        </g>
+        <g data-detail="context" data-edge-from="render" data-edge-to="perf" data-edge-label="caps keep bubble stabl" data-edge-key="17">
+          <rect x="941.45" y="160" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="999.25" y="170" class="t-edge-default" font-size="10" font-weight="500" textLength="111.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">caps keep bubble stabl</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
@@ -6735,9 +6889,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>E-01 empty input: send() returns, no bubble, no fetch</li>
           <li>E-02/E-03 one provider fails: catch per provider, try the other (no whole-screen error)</li>
-          <li>E-04 both fail or zero results: fixed fallback wording, suggest rephrasing</li>
+          <li>E-04a both providers failed (network): wording = connection failure, check connection and retry</li>
+          <li>E-04b providers answered but zero results: wording = not found, suggest rephrasing</li>
           <li>E-05 DDG abstract empty (common for JP queries): skip DDG, show Wikipedia only</li>
+          <li>E-06 double send (GATE-01, accepted): parallel bubbles, one per question so pairing stays clear</li>
+          <li>E-07 no timeout (GATE-02, accepted): recovery = reload the page, documented in the design</li>
           <li>E-08 untrusted response text: textContent only, links rel=noopener target=_blank</li>
+          <li>E-09 long/large + long input: max 3 results, 300-char body, input sent as-is (no length cap)</li>
+          <li>E-10 interruption (reload/navigate): state is memory-only, recovery = search again</li>
+          <li>E-11 confusion with model text: fixed header says results are not model generation</li>
+          <li>E-12 no auth: search works without PAT or login</li>
         </ul>
       </div>
 
