@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>Issue #1 Web検索 コードレビュー指摘修正報告</title></head>
+<body>
+<h1>コードレビュー指摘修正報告（実装PR #5 / feat/issue-1-web-search-tdd）</h1>
+<p>前提: コーディングレビュー結果HTMLはローカル・ubuntu1双方の実装ブランチで未検出のため、指摘は現行コード・テスト・既存Skillを精査しタスク単位で再抽出した（CR-FIX-01〜07）。修正は全て /tdd（RED→GREEN→REFACTOR）で実施。</p>
+<table border="1" cellspacing="0" cellpadding="6">
+<tr><th>ID</th><th>対象</th><th>指摘</th><th>修正</th><th>テスト</th></tr>
+<tr><td>CR-FIX-01</td><td>query.js</td><td>URL構築のガード漏れ（空/非文字列）</td><td>normalizeQuery経由・無効時はnull</td><td>追加・PASS</td></tr>
+<tr><td>CR-FIX-02</td><td>escape.js</td><td>truncateTextのmax異常値・サロゲート分断</td><td>既定300フォールバック＋上位サロゲート回避</td><td>追加2件・PASS</td></tr>
+<tr><td>CR-FIX-03</td><td>ddg.js</td><td>空白のみAbstractTextが結果化</td><td>trim後空なら除外</td><td>追加・PASS</td></tr>
+<tr><td>CR-FIX-04</td><td>wiki.js</td><td>title欠落ページの表示崩れ</td><td>title必須化</td><td>追加・PASS</td></tr>
+<tr><td>CR-FIX-05</td><td>search.js</td><td>経路間の重複結果</td><td>URLキーで重複排除後に上限3件</td><td>追加・PASS</td></tr>
+<tr><td>CR-FIX-06</td><td>search.js</td><td>タイムアウトなし（ハングで固まる）</td><td>withTimeout既定8000ms・options.timeoutMs・タイマ解除</td><td>追加・PASS（RED時はハングを確認）</td></tr>
+<tr><td>CR-FIX-07</td><td>search.js / chat.html</td><td>empty文言なし・流用、webReply例外ガードなし</td><td>MESSAGES.empty追加、webReplyをtry/catch化</td><td>追加・PASS／inline script構文OK</td></tr>
+</table>
+<h2>検証結果</h2>
+<ul>
+<li>npm test: 28件全PASS（修正前20件＋新規8テストケース）</li>
+<li>node --check: web-search配下5ファイル＋chat.htmlインラインscript 全OK</li>
+<li>型チェック/ビルド/リント: 静的JSのみのリポジトリで設定自体が存在しないため対象なし（package.jsonはtestのみ）</li>
+</ul>
+<p>Skill記録: .muse-skills/code-fix.md にパターンと検証手順を記録。</p>
+</body></html>

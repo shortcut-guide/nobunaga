@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>実装報告 — Issue #1 Web検索機能（/tdd）</title></head>
+<body>
+<section>
+<h1>実装報告 — Issue #1「Web検索機能の追加（chat UI）」/tdd 実装</h1>
+<ul>
+<li>対象: <code>docs/mobile/chat.html</code> の <code>webReply</code> を設計書の振る舞いへ適合させ、テスト可能なモジュールへ切り出し</li>
+<li>設計正本: 画面設計書 PR #2（SCR-T01〜T07、E-01〜E-12、改訂 R-01）／API設計書 PR #4（API-T01〜T07、AE-01〜AE-17）／DB設計書 PR #3（DB不要判断 DB-JUDGE-T01〜T03、本実装でも永続化なし＝変更なし）</li>
+<li>セキュリティ設計の実測結果: <strong>セキュリティ設計書・セキュリティレビュー指摘は、どの設計PRブランチにも存在しない</strong>（実測日 2026-12-26、GitHub MCP <code>list_pull_requests</code>／<code>get_file_contents</code>／<code>search_code</code> 相当で確認。PR #2 ブランチの <code>.muse-skills/security-fix.md</code> 自身も「セキュリティ設計書は未存在・修正不要」と記録）。代替正本として画面/API設計書内のセキュリティ記述（textContent描画、URLはAPI応答のみ、PATは検索へ送らない）を採用し、security-fix の突合リストにあった URL スキーム検証（http/https のみ許可）を不足ガードとして実装した。捏造した指摘は作っていない。</li>
+<li>設計間の矛盾の扱い: 通信失敗と結果ゼロの文言について、API設計 AE-09 は「区別しない」、画面設計改訂 R-01（E-04a/E-04b）は「分ける」。より新しい画面改訂を優先し分離実装した。</li>
+</ul>
+</section>
+<section>
+<h2>TDD 記録（RED → GREEN → REFACTOR）</h2>
+<table>
+<tr><th>順</th><th>振る舞い</th><th>RED</th><th>GREEN</th></tr>
+<tr><td>1</td><td>空/空白クエリは検索しない（AE-01/E-01）</td><td>モジュール未存在で <code>MODULE_NOT_FOUND</code>、全テスト失敗を確認</td><td>query.js normalizeQuery</td></tr>
+<tr><td>2</td><td>encodeURIComponent でURL構築（AE-02）</td><td>同上</td><td>buildDdgUrl/buildWikiUrl</td></tr>
+<tr><td>3</td><td>XSSエスケープ・URLスキーム検証・300文字切り捨て（E-08/E-09、SEC）</td><td>同上</td><td>escape.js</td></tr>
+<tr><td>4</td><td>DDG要約空→追加しない、欠落フォールバック（AE-05）</td><td>同上</td><td>ddg.js</td></tr>
+<tr><td>5</td><td>Wiki index昇順・extractなし除外・欠落は空（AE-07/AE-08）</td><td>同上</td><td>wiki.js</td></tr>
+<tr><td>6</td><td>集約: 片経路失敗の吸収、全滅=通信失敗文言／成功+0件=結果ゼロ文言、上限3件、送信先は2ドメインのみ（E-04a/E-04b、API-T01/T04/T07）</td><td>同上</td><td>search.js searchWeb</td></tr>
+<tr><td>7</td><td>REFACTOR: 1機能1ファイル化し chat.html は薄い結線のみに。ブラウザ読込順（通常script）でも動作することを vm で検証</td><td>-</td><td>全20テスト PASS 維持</td></tr>
+</table>
+</section>
+<section>
+<h2>タスク別対応</h2>
+<table>
+<tr><th>タスク</th><th>実装</th><th>テスト</th></tr>
+<tr><td>SCR-T01/API-T01</td><td>トグル分岐は既存 send() を維持（変更なし）。検索中核は search.js へ集約</td><td>search.test.js 集約・順序・上限</td></tr>
+<tr><td>SCR-T02/API-T02</td><td>ddg.js + query.js buildDdgUrl</td><td>ddg.test.js / query.test.js</td></tr>
+<tr><td>SCR-T03/API-T03</td><td>wiki.js + buildWikiUrl</td><td>wiki.test.js</td></tr>
+<tr><td>SCR-T04/API-T04</td><td>成否フラグで文言分離（通信失敗／結果ゼロ）</td><td>search.test.js E-04a/E-04b</td></tr>
+<tr><td>SCR-T05/API-T05</td><td>描画は textContent 維持、見出し定数化、出典リンクは isSafeUrl 通過時のみ</td><td>escape.test.js</td></tr>
+<tr><td>SCR-T06/API-T07</td><td>PAT・学習データには一切触れない。送信先は DDG/Wikipedia の2ドメインのみ</td><td>search.test.js 送信先ドメイン検証</td></tr>
+<tr><td>SCR-T07/API-T06</td><td>上限3件・300文字・直列2経路・画像なし（従来どおり）</td><td>escape/search テスト</td></tr>
+<tr><td>DB-JUDGE</td><td>永続化・localStorage 追加なし（判断どおり変更なし）</td><td>-</td></tr>
+<tr><td>SEC観点</td><td>escapeHtml、isSafeUrl（javascript: 等を拒否）、クエリ以外を外部送信しない</td><td>escape.test.js / search.test.js</td></tr>
+</table>
+</section>
+<section>
+<h2>テスト実行結果</h2>
+<ul>
+<li>コマンド: <code>npm test</code>（<code>node --test tests/web-search/*.test.js</code>、Node標準のみ）</li>
+<li>結果: tests 20 / pass 20 / fail 0（2026-12-26 実測）</li>
+<li>未実施: 公開 GitHub Pages 上の実機目視（UNC-01）は従来どおり未完了として残る。本PRはマージ判断待ち。</li>
+</ul>
+</section>
+</body></html>
