@@ -22,3 +22,5 @@
 - res.ok チェックなし設計（API設計で確定）: 非JSON・項目欠落は .json() の例外または正規化の空配列で吸収される。
 - URLスキーム検証は現行コードに無かった不足ガード。security設計書は未存在（security-fix.md実測）のため、画面/API設計の「API応答URLのみ使う」に加え http/https 許可リストで実装した。
 - セキュリティ設計書・レビュー指摘は未存在（2026-12-26実測、PR #2ブランチの .muse-skills/security-fix.md が同旨を記録）。代替正本は画面/API設計書のセキュリティ記述。
+
+- 完了マーカー: 実装用PRの最終コミットメッセージに [CODING_COMPLETE] を含め、PRコメントにも CODING_COMPLETE を投稿する（Issueへは投稿しない）。
