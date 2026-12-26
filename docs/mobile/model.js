@@ -203,6 +203,24 @@ class CharLM {
     }
     return out.join("");
   }
+
+  // 学習状態の書き出し/読み込み (GitHub へ保存して再開するため)
+  exportWeights(text) {
+    const round = (a) => a.map((v) => Array.isArray(v) ? round(v) : Math.round(v * 1e5) / 1e5);
+    return {
+      version: 1, text, chars: this.chars, step: this.step,
+      context: this.context, embDim: this.embDim, hidden: this.hidden,
+      C: round(this.C), W1: round(this.W1), b1: round(this.b1), W2: round(this.W2), b2: round(this.b2),
+    };
+  }
+  importWeights(j) {
+    if (!j || j.version !== 1) throw new Error("unsupported weights");
+    if (JSON.stringify(j.chars) !== JSON.stringify(this.chars)) throw new Error("vocab mismatch");
+    if (j.context !== this.context || j.embDim !== this.embDim || j.hidden !== this.hidden)
+      throw new Error("shape mismatch");
+    this.C = j.C; this.W1 = j.W1; this.b1 = j.b1; this.W2 = j.W2; this.b2 = j.b2;
+    this.step = j.step || 0; this.adam = null;
+  }
 }
 
 if (typeof module !== "undefined") module.exports = { XorNet, CharLM };

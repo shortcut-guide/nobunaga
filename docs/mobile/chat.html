@@ -48,6 +48,23 @@
   <button id="sendBtn">送信</button>
 </div>
 
+<details>
+  <summary>3. GitHubに保存する（任意・上級者向け）</summary>
+  <p><small>教科書と学習した重みを、このリポジトリへ直接保存できます。保存には GitHub の Personal Access Token（PAT）が必要です。トークンは<strong>この端末のブラウザ内にだけ</strong>保存され、GitHub API 以外へは送信されません。必要な権限: Fine-grained PAT で対象リポジトリの Contents = Read and write。</small></p>
+  <p>
+    <label>owner <input id="ghOwner" type="text" value="shortcut-guide" size="14"></label>
+    <label>repo <input id="ghRepo" type="text" value="nobunaga" size="12"></label>
+  </p>
+  <p><label>PAT <input id="ghPat" type="password" placeholder="github_pat_..." size="28" autocomplete="off"></label></p>
+  <p>
+    <button id="saveCorpus" class="sub">教科書を保存</button>
+    <button id="saveWeights" class="sub">学習した重みを保存</button>
+    <button id="loadWeights" class="sub">保存した重みを読み込む</button>
+  </p>
+  <p><small id="ghStatus">未保存</small></p>
+  <p><small>保存先: 教科書 = docs/mobile/data/corpus_ai.txt ／ 重み = docs/mobile/data/model_weights.json。ページを開いたとき、重みが保存されていれば自動で読み込みます。</small></p>
+</details>
+
 <p><small><a href="./">← 学習デモ（練習1・2）に戻る</a> ／ nobunaga (MIT License) — <a href="https://github.com/shortcut-guide/nobunaga">GitHub</a></small></p>
 
 <script src="model.js"></script>
@@ -67,7 +84,63 @@ lmBuild();
 // GitHub 上でこのファイルを編集すると、次回アクセス時の教科書が変わる。
 fetch("data/corpus_ai.txt").then((r) => { if (!r.ok) throw 0; return r.text(); })
   .then((t) => { $("lmText").value = t.trim(); lmBuild(); })
-  .catch(() => {});
+  .catch(() => {})
+  .finally(() => {
+    // 保存済みの重みがあれば自動で読み込む (学習済みの状態から会話を始められる)
+    fetch("data/model_weights.json").then((r) => { if (!r.ok) throw 0; return r.json(); })
+      .then((j) => {
+        if (j.text) { $("lmText").value = j.text; lmBuild(); }
+        lm.importWeights(j); trained = true;
+        $("lmStep").textContent = lm.step;
+        addMsg("保存済みの学習状態を読み込みました（学習回数 " + lm.step + "）。そのまま話しかけられます。", "sys");
+      })
+      .catch(() => {});
+  });
+
+// ---- GitHub へ保存 (Contents API, PAT はこの端末のブラウザ内だけに保持) ----
+$("ghPat").value = localStorage.getItem("nobunaga_pat") || "";
+$("ghPat").addEventListener("change", () => localStorage.setItem("nobunaga_pat", $("ghPat").value.trim()));
+function b64encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(bin);
+}
+async function ghPut(path, content, message) {
+  const o = $("ghOwner").value.trim(), r = $("ghRepo").value.trim(), pat = $("ghPat").value.trim();
+  if (!pat) throw new Error("PATを入力してください");
+  const api = "https://api.github.com/repos/" + o + "/" + r + "/contents/" + path;
+  const head = { "Authorization": "Bearer " + pat, "Accept": "application/vnd.github+json" };
+  let sha = null;
+  const g = await fetch(api, { headers: head });
+  if (g.ok) sha = (await g.json()).sha;
+  const res = await fetch(api, { method: "PUT", headers: head,
+    body: JSON.stringify({ message, content: b64encode(content), sha: sha || undefined }) });
+  if (!res.ok) throw new Error("GitHub API " + res.status + " " + (await res.text()).slice(0, 120));
+  return res.json();
+}
+function ghReport(btn, okText) {
+  return (p) => p.then(() => { $("ghStatus").textContent = okText + "（" + new Date().toLocaleTimeString() + "）"; })
+    .catch((e) => { $("ghStatus").textContent = "保存失敗: " + e.message; });
+}
+$("saveCorpus").onclick = () => ghReport(null, "教科書を保存しました")(
+  ghPut("docs/mobile/data/corpus_ai.txt", $("lmText").value.trim() + "\n", "mobile: update corpus via chat UI"));
+$("saveWeights").onclick = () => {
+  if (!trained) { $("ghStatus").textContent = "まだ学習していません。先に学習してください。"; return; }
+  ghReport(null, "重みを保存しました")(
+    ghPut("docs/mobile/data/model_weights.json",
+      JSON.stringify(lm.exportWeights($("lmText").value)), "mobile: save trained weights via chat UI"));
+};
+$("loadWeights").onclick = () => {
+  fetch("data/model_weights.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("保存済みの重みがありません"); return r.json(); })
+    .then((j) => {
+      if (j.text) { $("lmText").value = j.text; lmBuild(); }
+      lm.importWeights(j); trained = true;
+      $("lmStep").textContent = lm.step;
+      $("ghStatus").textContent = "重みを読み込みました（学習回数 " + lm.step + "）";
+    })
+    .catch((e) => { $("ghStatus").textContent = "読込失敗: " + e.message; });
+};
 
 $("lmStart").onclick = () => {
   if (lmTimer) return;
