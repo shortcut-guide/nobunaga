@@ -5,26 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nobunaga chat — 学習したAIとおしゃべり</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: sans-serif; margin: 0; padding: 16px; line-height: 1.6; max-width: 720px; margin-inline: auto; }
-  h1 { font-size: 1.3rem; }
-  button { font-size: 1rem; padding: 9px 16px; border-radius: 8px; border: 1px solid #888; background: #d97706; color: #fff; }
-  button.sub { background: transparent; color: inherit; }
-  textarea { width: 100%; box-sizing: border-box; font-size: 0.95rem; }
-  details { border: 1px solid #8886; border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
-  #chat { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; min-height: 200px; }
-  .msg { max-width: 85%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; word-break: break-all; }
-  .me { align-self: flex-end; background: #d97706; color: #fff; border-bottom-right-radius: 4px; }
-  .ai { align-self: flex-start; background: #8882; border-bottom-left-radius: 4px; }
-  .sys { align-self: center; font-size: 0.85rem; opacity: 0.75; }
-  #inputRow { display: flex; gap: 8px; position: sticky; bottom: 8px; }
-  #userInput { flex: 1; font-size: 1rem; padding: 10px; border-radius: 8px; border: 1px solid #888; }
-  .num { font-variant-numeric: tabular-nums; font-weight: bold; }
-  small { opacity: .8; }
+  :root { color-scheme: light; --ink:#23233a; --muted:#8a8fa3; --line:#eceaf4; --panel:#f5f5fa; --primary:#4353ff; --violet:#7a5cff; }
+  * { box-sizing: border-box; }
+  body { font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; margin: 0; padding: 18px 12px 28px; line-height: 1.6; color: var(--ink); min-height: 100vh;
+    background: linear-gradient(135deg, #fbd9c2 0%, #f7c9da 28%, #d3d9ff 62%, #c2ecdf 100%); }
+  .app { max-width: 760px; margin: 0 auto; background: #fdfdff; border-radius: 24px; box-shadow: 0 24px 60px rgba(64,60,140,.18); padding: 22px 20px 26px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; box-shadow: 0 8px 18px rgba(67,83,255,.35); flex: none; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 20px 0 4px; }
+  button { font-size: .95rem; padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; background: var(--primary); color: #fff; cursor: pointer; box-shadow: 0 6px 14px rgba(67,83,255,.25); }
+  button.sub { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: none; }
+  textarea { width: 100%; font-size: .95rem; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff; color: var(--ink); }
+  details { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 12px 16px; margin: 14px 0; box-shadow: 0 6px 18px rgba(64,60,140,.05); }
+  summary { font-weight: 700; cursor: pointer; }
+  #chat { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; min-height: 200px; background: var(--panel); border-radius: 18px; padding: 14px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; white-space: pre-wrap; word-break: break-word; box-shadow: 0 4px 12px rgba(64,60,140,.06); }
+  .me { align-self: flex-end; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-bottom-right-radius: 6px; }
+  .ai { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+  .sys { align-self: center; font-size: .85rem; color: var(--muted); background: transparent; box-shadow: none; }
+  #inputRow { display: flex; gap: 8px; position: sticky; bottom: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px; box-shadow: 0 10px 24px rgba(64,60,140,.12); align-items: center; }
+  #userInput { flex: 1; font-size: 1rem; padding: 10px 14px; border: none; background: transparent; color: var(--ink); outline: none; }
+  #sendBtn { width: 44px; height: 44px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; flex: none; }
+  #sendBtn svg { width: 20px; height: 20px; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  small { color: var(--muted); }
+  input[type="text"], input[type="password"] { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: #fff; color: var(--ink); }
+  a { color: var(--primary); }
 </style>
 </head>
 <body>
-<h1>nobunaga chat</h1>
+<div class="app">
+<div class="brand"><div class="logo">N</div><h1>nobunaga chat</h1></div>
 <p>下の「教科書」で学習したAIとおしゃべりできます。学習も会話も<strong>全部このスマホの中</strong>で行われます。</p>
 <p><small>正直な注意: このAIは教科書の文章の「続きの書き方」を学んだだけなので、返事は文章の断片のようになります。質問に意味を理解して答える本物のチャットAIとは別物です。「学習するとこうなる」を体感するための教材です。</small></p>
 
@@ -51,7 +63,7 @@
 </div>
 <div id="inputRow">
   <input id="userInput" type="text" placeholder="メッセージを入力（例: 人工知能は）" autocomplete="off">
-  <button id="sendBtn">送信</button>
+  <button id="sendBtn" aria-label="送信"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z"/></svg></button>
 </div>
 
 <details>
@@ -248,5 +260,6 @@ function send() {
 $("sendBtn").onclick = send;
 $("userInput").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
 </script>
+</div>
 </body>
 </html>
