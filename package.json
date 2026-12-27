@@ -1,0 +1,5 @@
+{
+  "name": "nobunaga",
+  "private": true,
+  "scripts": { "test": "node --test tests/web-search/*.test.js" }
+}
