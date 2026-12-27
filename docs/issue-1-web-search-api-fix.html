@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>API設計レビュー指摘修正報告 — Issue #1 Web検索</title></head>
+<body>
+<h1>API設計レビュー指摘修正報告 — Issue #1「Web検索機能の追加（chat UI）」</h1>
+<p>実施日: 2026-12-26 / 対象ブランチ: docs/issue-1-web-search-screen（head 650b679）</p>
+<h2>結論: 修正不要（修正対象の指摘が未存在のため）</h2>
+<ul>
+<li>API設計書: 未存在（docs/issue-1-web-search-api*.md なし、.muse-skills/api-doc.md なし、API-T のヒットなし）</li>
+<li>API設計レビュー指摘: 未存在（レビューHTML、.muse-skills/api-review.md、PRコメントのいずれもなし）。API設計書作成／APIレビューの並行工程は実行中</li>
+<li>実施ルール3により、指摘がない状態で API設計書・Archify図解への無理な変更は行わない。捏造した指摘に基づく書き換えも行わない</li>
+</ul>
+<h2>突合結果</h2>
+<ul>
+<li>レビュー指摘 × API-T ID の突合: 対象 0件（指摘自体が未存在）</li>
+<li>エラー処理・ステータスコード・再送制御の矛盾: API設計書が無いため判定対象なし</li>
+<li>Archify図解: API用JSON/HTMLが無いため再出力対象なし（画面用 Archify は画面設計工程の成果物で、本工程では変更しない）</li>
+</ul>
+<h2>現行実装との参考照合（レビュー指摘ではない）</h2>
+<ul>
+<li>webReply（docs/mobile/chat.html）: 経路ごとに try/catch 分離、片経路失敗でも他経路を継続、結果ゼロ時は確定文言へ切替、上限3件・本文300文字</li>
+<li>既知の未ガードは画面設計書で受容済み（二重送信無効化なし／fetchタイムアウトなし）</li>
+</ul>
+<h2>再開条件</h2>
+<p>API設計書＋APIレビュー指摘が設計書ブランチに揃った時点で、指摘を API-T ID・観点ごとに突合し、エラー処理→解消→成功ルートの順で設計書と Archify を修正して本報告を更新する。</p>
+</body></html>

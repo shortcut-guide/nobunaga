@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>DB設計書レビュー指摘修正 — Issue #1「Web検索機能の追加（chat UI）」</title></head>
+<body>
+<h1>DB設計書レビュー指摘修正 — Issue #1「Web検索機能の追加（chat UI）」</h1>
+<p>対象PR: 設計書用PR #2（ブランチ <code>docs/issue-1-web-search-screen</code>）／ 修正日: 2026-12-26 ／ レビュー: <code>docs/issue-1-web-search-db-review.html</code>（🔴0件／🟡3件）／ 対象設計書: <code>docs/issue-1-web-search-db.md</code>（要否判断「不要」）</p>
+<h2>1. エラー・不整合対策（最優先で突合）</h2>
+<ul>
+<li>制約・競合・ロールバックに関する矛盾: <strong>なし</strong>。DB自体が存在せず、DE-01（NULL／一意性／FK違反）・DE-02（デッドロック／同時更新）・DE-03（カスケード不整合）・DE-04（マイグレーション失敗／ロールバック）は全て「対象不存在」でレビューと設計書が一致。修正でこの結論は変えない。</li>
+<li>DE-05（肥大化）: メモリ上限 最大3件・本文300文字で吸収、レビュー DB-C04 でも確認済み。変更なし。</li>
+</ul>
+<h2>2. 指摘ごとの修正（🟡3件）</h2>
+<table border="1" cellspacing="0" cellpadding="6">
+<tr><th>ID</th><th>指摘</th><th>修正</th><th>確認</th></tr>
+<tr><td>R-DB-01</td><td>「保存しないもの一覧（検索語／結果／履歴／トグル状態）」が設計書に明記されていない</td><td>DB設計書へ一覧表を新設（検索語／検索結果／履歴・お気に入り／トグル状態／設定・キャッシュの5行、置き場・寿命付き）</td><td>✅ 修正済み</td></tr>
+<tr><td>R-DB-02</td><td>画面用 Archify 図解で外部API（DuckDuckGo／Wikipedia）の component type が <code>backend</code> で、自前サーバ・DBがあるように読める</td><td>画面用・DB用 両図解のJSONで ddg／wiki を <code>backend</code> → <code>external</code> へ修正し、Archifyで両HTMLを再出力（validate／deliver／check pass。browser-checkは実行環境のChrome WebGLポリシーでfail＝成果物起因でない既知パターン）</td><td>✅ 修正済み</td></tr>
+<tr><td>R-DB-03</td><td>将来DB設計が必要になる条件が設計書に不足（集計・共有／アカウント分離／キャッシュが未記載）</td><td>DB設計書の再判断トリガーへ2条件を追加。DB用 Archify の Re-open triggers カードにも同条件を追加し再出力</td><td>✅ 修正済み</td></tr>
+</table>
+<p>🔴（重大）は0件。範囲外メモ2件（PATのlocalStorage平文保存＝セキュリティ側、重み保存のsha先勝ち＝既存仕様）は本修正の対象外とし、変更していない。</p>
+<h2>3. 成功ルート（変更なしの確認）</h2>
+<p>要否判断「DB設計書は不要」は妥当のまま維持。成功ルート（トグルON → 外部API直列取得 → メモリ上の <code>parts[]</code> 集約・描画 → 破棄、DB読み書きなし）にも変更なし。無理なテーブル・図解の追加は行っていない。</p>
+<h2>4. 変更ファイル</h2>
+<ul>
+<li><code>docs/issue-1-web-search-db.md</code>（R-DB-01／03反映、修正履歴追加）</li>
+<li><code>docs/archify/issue-1-web-search-screen.archify.json</code> ＋ <code>.html</code>（R-DB-02、再出力）</li>
+<li><code>docs/archify/issue-1-web-search-db.archify.json</code> ＋ <code>.html</code>（R-DB-02／03、再出力）</li>
+<li><code>docs/issue-1-web-search-db-fix.html</code>（本報告）</li>
+<li><code>.muse-skills/db-fix.md</code>（新規、再発防止パターン記録）。あわせて未反映だったDB設計書・DBレビュー成果物と <code>db-doc.md</code>／<code>db-review.md</code> を同一PRブランチへ反映</li>
+</ul>
+</body></html>
