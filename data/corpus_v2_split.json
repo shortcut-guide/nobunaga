@@ -1,0 +1,159 @@
+{
+  "seed": 42,
+  "method": "category-stratified, coverage-aware deterministic (val docs chosen by fewest exclusive chars first)",
+  "val_ratio_target": 0.1,
+  "train": [
+    {
+      "name": "conversation_001.txt",
+      "chars": 596
+    },
+    {
+      "name": "conversation_002.txt",
+      "chars": 575
+    },
+    {
+      "name": "conversation_004.txt",
+      "chars": 580
+    },
+    {
+      "name": "conversation_005.txt",
+      "chars": 581
+    },
+    {
+      "name": "daily_001.txt",
+      "chars": 752
+    },
+    {
+      "name": "daily_003.txt",
+      "chars": 787
+    },
+    {
+      "name": "daily_004.txt",
+      "chars": 787
+    },
+    {
+      "name": "daily_005.txt",
+      "chars": 768
+    },
+    {
+      "name": "daily_006.txt",
+      "chars": 763
+    },
+    {
+      "name": "daily_007.txt",
+      "chars": 765
+    },
+    {
+      "name": "daily_008.txt",
+      "chars": 761
+    },
+    {
+      "name": "explain_001.txt",
+      "chars": 3840
+    },
+    {
+      "name": "explain_003.txt",
+      "chars": 731
+    },
+    {
+      "name": "explain_004.txt",
+      "chars": 770
+    },
+    {
+      "name": "explain_005.txt",
+      "chars": 779
+    },
+    {
+      "name": "geo_001.txt",
+      "chars": 787
+    },
+    {
+      "name": "geo_002.txt",
+      "chars": 787
+    },
+    {
+      "name": "geo_003.txt",
+      "chars": 796
+    },
+    {
+      "name": "geo_005.txt",
+      "chars": 785
+    },
+    {
+      "name": "geo_006.txt",
+      "chars": 759
+    },
+    {
+      "name": "nature_002.txt",
+      "chars": 793
+    },
+    {
+      "name": "nature_003.txt",
+      "chars": 799
+    },
+    {
+      "name": "nature_004.txt",
+      "chars": 788
+    },
+    {
+      "name": "nature_005.txt",
+      "chars": 791
+    },
+    {
+      "name": "nature_006.txt",
+      "chars": 805
+    },
+    {
+      "name": "story_001.txt",
+      "chars": 833
+    },
+    {
+      "name": "story_003.txt",
+      "chars": 822
+    },
+    {
+      "name": "story_004.txt",
+      "chars": 831
+    },
+    {
+      "name": "story_005.txt",
+      "chars": 821
+    },
+    {
+      "name": "story_006.txt",
+      "chars": 821
+    },
+    {
+      "name": "story_007.txt",
+      "chars": 826
+    }
+  ],
+  "val": [
+    {
+      "name": "conversation_003.txt",
+      "chars": 575
+    },
+    {
+      "name": "daily_002.txt",
+      "chars": 785
+    },
+    {
+      "name": "explain_002.txt",
+      "chars": 725
+    },
+    {
+      "name": "geo_004.txt",
+      "chars": 766
+    },
+    {
+      "name": "nature_001.txt",
+      "chars": 750
+    },
+    {
+      "name": "story_002.txt",
+      "chars": 847
+    }
+  ],
+  "train_chars": 26710,
+  "val_chars": 4454
+}
