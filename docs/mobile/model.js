@@ -181,6 +181,42 @@ class CharLM {
     upd(b2, db2, this.adam.m[4], this.adam.v[4]);
     return loss;
   }
+  // 評価: 推論だけを行い、平均損失・perplexity・次文字正解率 (top-1) を測る。
+  // 未知文字を含む文脈は対象から外す。docs/evaluation.md の評価方法に準拠。
+  evaluate(text) {
+    const ids = [...text].map((c) => this.stoi.get(c));
+    const { C, W1, b1, W2, b2, embDim: D, hidden: H, V } = this;
+    const ctx = this.context;
+    const pos = [];
+    for (let i = ctx; i < ids.length; i++) {
+      if (ids.slice(i - ctx, i + 1).some((v) => v === undefined)) continue;
+      pos.push(i);
+    }
+    let nll = 0, hit = 0, n = 0;
+    const B = 64;
+    for (let s = 0; s < pos.length; s += B) {
+      const chunk = pos.slice(s, s + B);
+      const X = chunk.map((i) => ids.slice(i - ctx, i));
+      const Y = chunk.map((i) => ids[i]);
+      const emb = X.map((c) => c.flatMap((id) => C[id]));
+      const h = emb.map((row) => W1[0].map((_, j) =>
+        Math.tanh(row.reduce((sm, v, k) => sm + v * W1[k][j], 0) + b1[j])));
+      h.forEach((row, r) => {
+        const logits = W2[0].map((_, v) => row.reduce((sm, x, j) => sm + x * W2[j][v], 0) + b2[v]);
+        const mx = Math.max(...logits);
+        const ex = logits.map((x) => Math.exp(x - mx));
+        const sum = ex.reduce((a, b) => a + b, 0);
+        nll += -Math.log(ex[Y[r]] / sum);
+        let best = 0;
+        for (let v = 1; v < V; v++) if (logits[v] > logits[best]) best = v;
+        if (best === Y[r]) hit++;
+        n++;
+      });
+    }
+    if (!n) return null;
+    const loss = nll / n;
+    return { loss, ppl: Math.exp(loss), top1: hit / n, n };
+  }
   generate(n = 200, temperature = 0.8, seedText = "") {
     const { C, W1, b1, W2, b2, embDim: D } = this;
     let ctx = [...seedText].filter((c) => this.stoi.has(c)).map((c) => this.stoi.get(c));

@@ -47,6 +47,9 @@
   <p>学習回数: <span class="num" id="lmStep">0</span> ／ <span class="num">3000</span>
   ／ loss: <span class="num" id="lmLoss">-</span>
   ／ パラメータ数: <span class="num" id="lmParams">-</span></p>
+  <p>評価（教科書で推論を計測）: perplexity <span class="num" id="evPpl">-</span>（目標 20 以下）
+  ／ 次文字正解率 <span class="num" id="evTop1">-</span>（目標 50% 以上）
+  <br><small>評価方法と各学習の合格ラインは <a href="../evaluation.md">評価基準</a> を参照。止める・完了時に自動で計測します。</small></p>
   <canvas id="lmGraph" width="640" height="120"></canvas>
   <p>
     <button id="runToggle">止める</button>
@@ -110,10 +113,18 @@ function restore() {
     return lm.step > 0;
   } catch (e) { return false; }
 }
+function showEval() {
+  if (!lm || !lm.step) return;
+  const ev = lm.evaluate($("lmText").value);
+  if (!ev) return;
+  $("evPpl").textContent = ev.ppl.toFixed(1);
+  $("evTop1").textContent = (ev.top1 * 100).toFixed(0) + "%";
+}
 function stopRun(msg) {
   if (timer) { clearInterval(timer); timer = null; }
   $("runToggle").textContent = "再開する";
   if (msg) $("runState").textContent = msg;
+  showEval();
 }
 function startRun() {
   if (timer || !lm) return;
