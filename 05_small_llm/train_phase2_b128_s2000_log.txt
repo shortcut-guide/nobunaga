@@ -1,0 +1,62 @@
+コーパス: corpus_v2 (文書単位分割, split.json 記録) / 全 104273 文字 -> 学習用 92420 文字 / 評価用 11853 文字
+BPE: 学習用のユニーク文字 1799 種 -> 合体 1201 回 (目標語彙 3000)
+BPE: 語彙 3001 / 学習用 54854 トークン / 評価用 7101 トークン (0.59 トークン/文字)
+モデル: n_embd=64 / n_head=4 / n_layer=2 / block_size=128 / パラメータ数 495,417
+
+学習開始: batch=8 / steps=2000 / lr=0.002 / dropout=0.2
+step    1  train loss 8.1935  val loss 8.1674 (val perplexity 3524.2)  4s  <- 最良を記録
+step   50  train loss 7.2161  val loss 7.0178 (val perplexity 1116.3)  26s  <- 最良を記録
+step  100  train loss 7.0879  val loss 7.0190 (val perplexity 1117.7)  57s
+step  150  train loss 7.1508  val loss 6.9779 (val perplexity 1072.7)  83s  <- 最良を記録
+step  200  train loss 6.8473  val loss 6.9071 (val perplexity 999.3)  117s  <- 最良を記録
+step  250  train loss 6.8649  val loss 6.7979 (val perplexity 896.0)  148s  <- 最良を記録
+step  300  train loss 6.7274  val loss 6.6799 (val perplexity 796.2)  172s  <- 最良を記録
+step  350  train loss 6.4525  val loss 6.5389 (val perplexity 691.5)  198s  <- 最良を記録
+step  400  train loss 6.2031  val loss 6.4054 (val perplexity 605.1)  225s  <- 最良を記録
+step  450  train loss 5.9455  val loss 6.3114 (val perplexity 550.8)  255s  <- 最良を記録
+step  500  train loss 5.7155  val loss 6.2136 (val perplexity 499.5)  277s  <- 最良を記録
+step  550  train loss 5.6786  val loss 6.1076 (val perplexity 449.2)  296s  <- 最良を記録
+step  600  train loss 5.4865  val loss 6.0652 (val perplexity 430.6)  311s  <- 最良を記録
+step  650  train loss 5.5228  val loss 6.0035 (val perplexity 404.8)  338s  <- 最良を記録
+step  700  train loss 5.4686  val loss 6.0045 (val perplexity 405.2)  369s
+step  750  train loss 5.2639  val loss 5.9392 (val perplexity 379.6)  400s  <- 最良を記録
+step  800  train loss 5.2714  val loss 5.9288 (val perplexity 375.7)  431s  <- 最良を記録
+step  850  train loss 5.0639  val loss 5.8762 (val perplexity 356.4)  459s  <- 最良を記録
+step  900  train loss 5.0627  val loss 5.8471 (val perplexity 346.2)  488s  <- 最良を記録
+step  950  train loss 4.9046  val loss 5.8374 (val perplexity 342.9)  515s  <- 最良を記録
+step 1000  train loss 4.9541  val loss 5.8317 (val perplexity 340.9)  540s  <- 最良を記録
+step 1050  train loss 4.9022  val loss 5.8168 (val perplexity 335.9)  561s  <- 最良を記録
+step 1100  train loss 4.8480  val loss 5.8401 (val perplexity 343.8)  578s
+step 1150  train loss 4.7227  val loss 5.7874 (val perplexity 326.2)  584s  <- 最良を記録
+step 1200  train loss 4.7728  val loss 5.8400 (val perplexity 343.8)  590s
+step 1250  train loss 4.7510  val loss 5.7998 (val perplexity 330.2)  602s
+step 1300  train loss 4.7772  val loss 5.8037 (val perplexity 331.5)  619s
+step 1350  train loss 4.6825  val loss 5.8166 (val perplexity 335.8)  633s
+早期終了: val が 4 回連続で改善しないため step 1350 で停止
+最良の状態 (val loss 5.7874) に戻した
+
+===== 結果 (評価用データ = モデルが見ていない文章) =====
+学習時間: 633 秒 / パラメータ数: 495,417
+train perplexity: 90.7
+val   perplexity: 329.7  (最良 326.2)
+bigram val perplexity: 1562.9
+改善: bigram の 4.7 倍予測しやすい (評価用で比較)
+学習済みを保存: checkpoint_v2phase2_b128_s2000.pt (Phase 2 世代 phase2_b128_s2000。旧世代とは語彙が異なる)
+BPE合体表を保存: merges_phase2_b128_s2000.json (語彙 3001)
+
+===== 生成サンプル (プロンプト: 「人工知能は」、temperature=0.8) =====
+人工知能は特別なかつきながら今が、安心を入れてきたてのことを藤さんは水車を見たく謎間には晴れたいになった裏側に残った小さな受講師「きつける布する決まりで、店や安。」
+患者「分かりました。午後は村のいませんでした。祖父は一歩かげました。その生息って、互いにします。」
+受付くも多いの歯科医者「本は再生になると進むものを澄くなったそうです。駅は仕事の愚年を取ます。
+ペダルに生時に便局は、社会の連絡が早くから眺める帰りものだ。良い
+
+===== 生成サンプル (プロンプト: 「むかしむかし」、temperature=0.8) =====
+むかしむかしならから眺める前でした。ある夜、今日でした。ある夜、相談員「ください。」
+患者「ありがとうございます。薬剤師「おね。お喜びくらい丸無理のない傘でした。
+老職人の日、部屋からです。家族や奥歯科医者「も何よ」と答えました。村人たちは確認を見守れたのかもしれたそうです。申し訳になった今も、申しそうです。
+次の道具をどうぞい星はありくら終わり着いた部屋が少なく、時間がれています。あせずに言えります。鍋は槌の音が友達は目は照らしやすくなりました。
+人の味噌汁を授しない。よろう
+
+===== 生成サンプル (プロンプト: 「今日の天気は」、temperature=0.8) =====
+今日の天気は想像う防層では、水で工夫は、日々は、遅くなる恵みを守り、不足と百万、冬はレンは特別な気信わず者がよく最自転車の北の保護のへの備えの恵みである。海や水質は、しみを積み重ねっているのだと頃、生えることではなく、約塩は、雨の降い続けている。
+プラスチック雲の舞る夕が開かれ、島々の自然で水路があり、温泉は望遠鏡は植物の自然が育まれている。人口も海は命も重要である。各ための道具や亀で流れの立つ。電原料
