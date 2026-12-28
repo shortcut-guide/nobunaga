@@ -192,14 +192,14 @@ $("lmStart").onclick = () => {
   if (lm && lm.ids.length && $("lmText").value !== lm._src) { /* rebuild below */ }
   lm._src = $("lmText").value;
   if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
+  // 小さいバッチで区切り、画面操作が固まらないようにする (chat と同じ対策)
   lmTimer = setInterval(() => {
-    let l = 0;
-    for (let i = 0; i < 2; i++) l = lm.trainStep(32, 0.01, lmRng);
+    const l = lm.trainStep(8, 0.01, lmRng);
     lmHist.push(l);
     $("lmStep").textContent = lm.step;
     $("lmLoss").textContent = l.toFixed(3);
     drawGraph($("lmGraph"), lmHist, "#2563eb");
-  }, 30);
+  }, 80);
 };
 $("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; };
 $("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };

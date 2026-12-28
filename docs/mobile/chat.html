@@ -223,16 +223,21 @@ $("loadWeights").onclick = () => {
     .catch((e) => { $("ghStatus").textContent = "読込失敗: " + e.message; });
 };
 
+// 学習は「小さく区切って、間に画面操作の時間を空ける」のが要点。
+// trainStep 1回自体が重い処理なので、バッチを小さくし、1回ごとに間隔を空ける。
+// (以前は 30ms 間隔で大きなバッチを回し続け、メインスレッドが埋まって送信できなくなっていた)
+function trainChunk() {
+  const l = lm.trainStep(8, 0.01, lmRng);
+  trained = true;
+  $("lmStep").textContent = lm.step;
+  $("lmLoss").textContent = l.toFixed(3);
+  return l;
+}
+
 $("lmStart").onclick = () => {
   if (lmTimer) return;
   if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
-  lmTimer = setInterval(() => {
-    let l = 0;
-    for (let i = 0; i < 2; i++) l = lm.trainStep(32, 0.01, lmRng);
-    trained = true;
-    $("lmStep").textContent = lm.step;
-    $("lmLoss").textContent = l.toFixed(3);
-  }, 30);
+  lmTimer = setInterval(trainChunk, 80);
 };
 $("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; autoMode = false; $("autoState").textContent = "自動学習: 停止中"; };
 
@@ -274,15 +279,11 @@ function startAuto() {
   if (lm.step >= AUTO_TARGET) { $("autoState").textContent = "自動学習: 目標 " + AUTO_TARGET + " 回に到達済み"; return; }
   autoMode = true;
   lmTimer = setInterval(() => {
-    let l = 0;
-    for (let i = 0; i < 2; i++) l = lm.trainStep(32, 0.01, lmRng);
-    trained = true;
-    $("lmStep").textContent = lm.step;
-    $("lmLoss").textContent = l.toFixed(3);
+    trainChunk();
     if (lm.step - lastSavedStep >= AUTO_SAVE_EVERY) autoSave();
     if (lm.step >= AUTO_TARGET) { autoSave(); stopAuto("完了（" + AUTO_TARGET + " 回、端末に保存済み）"); }
     else $("autoState").textContent = "自動学習: 学習中… " + lm.step + " / " + AUTO_TARGET + " 回（自動保存済み " + lastSavedStep + " 回）";
-  }, 30);
+  }, 80);
 }
 $("autoLearn").addEventListener("change", () => {
   if ($("autoLearn").checked) startAuto();
