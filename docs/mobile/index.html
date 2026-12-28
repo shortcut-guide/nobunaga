@@ -99,6 +99,7 @@ function lmBuild() {
 function showStep() {
   $("lmStep").textContent = lm.step;
   $("runBar").style.width = Math.min(100, (lm.step / TARGET) * 100) + "%";
+  $("btnState").textContent = (timer ? "学習中" : "停止中") + "（" + lm.step + " / " + TARGET + " 回）";
 }
 function save() {
   try {
