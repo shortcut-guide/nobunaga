@@ -49,7 +49,8 @@
   ／ パラメータ数: <span class="num" id="lmParams">-</span></p>
   <p>評価（教科書で推論を計測）: perplexity <span class="num" id="evPpl">-</span>（目標 20 以下）
   ／ 次文字正解率 <span class="num" id="evTop1">-</span>（目標 50% 以上）
-  <br><small>評価方法と各学習の合格ラインは <a href="../evaluation.md">評価基準</a> を参照。止める・完了時に自動で計測します。</small></p>
+  <br><small>評価方法と各学習の合格ラインは <a href="../evaluation.md">評価基準</a> を参照。学習中は300回ごとに自動で評価し、状態を確認します。</small></p>
+  <div id="evLog" style="font-size:.85rem; color:var(--muted); white-space:pre-wrap;"></div>
   <canvas id="lmGraph" width="640" height="120"></canvas>
   <p>
     <button id="runToggle">止める</button>
@@ -88,6 +89,8 @@ let lm = null, timer = null, hist = [], rng = { s: 1234567 }, lastSaved = 0;
 function lmBuild() {
   lm = new CharLM($("lmText").value, {});
   hist = []; rng = { s: 1234567 }; lastSaved = 0;
+  lastEvalStep = 0; bestPpl = Infinity;
+  if ($("evLog")) $("evLog").textContent = "";
   $("lmParams").textContent = lm.paramCount().toLocaleString();
   showStep();
 }
@@ -113,12 +116,23 @@ function restore() {
     return lm.step > 0;
   } catch (e) { return false; }
 }
-function showEval() {
+const EVAL_EVERY = 300; // 学習中、この回数ごとに評価する
+let lastEvalStep = 0, bestPpl = Infinity;
+function showEval(record) {
   if (!lm || !lm.step) return;
   const ev = lm.evaluate($("lmText").value);
   if (!ev) return;
   $("evPpl").textContent = ev.ppl.toFixed(1);
   $("evTop1").textContent = (ev.top1 * 100).toFixed(0) + "%";
+  if (record) {
+    lastEvalStep = lm.step;
+    if (ev.ppl < bestPpl) bestPpl = ev.ppl;
+    const ok = ev.ppl <= 20 && ev.top1 >= 0.5;
+    const line = "step " + lm.step + ": PPL " + ev.ppl.toFixed(1) + " / 正解率 " + (ev.top1 * 100).toFixed(0) + "%" +
+      (ok ? "（目標達成）" : "") + "（最良 PPL " + bestPpl.toFixed(1) + "）";
+    const log = $("evLog");
+    log.textContent = (line + "\n" + log.textContent).split("\n").slice(0, 11).join("\n");
+  }
 }
 function stopRun(msg) {
   if (timer) { clearInterval(timer); timer = null; }
@@ -140,6 +154,7 @@ function startRun() {
     showStep();
     drawGraph($("lmGraph"), hist, "#2563eb");
     if (lm.step - lastSaved >= SAVE_EVERY) save();
+    if (lm.step - lastEvalStep >= EVAL_EVERY) showEval(true);
     if (lm.step >= TARGET) { save(); stopRun("完了（目標 " + TARGET + " 回に到達、保存済み）"); }
   }, 80);
 }

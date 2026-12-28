@@ -56,7 +56,8 @@
   </p>
   <p>
     <label><input type="checkbox" id="autoLearn" checked> 自動学習（開いたら自動で学習し、進み具合をこの端末に自動保存。次に開いたとき続きから学習します）</label><br>
-    <span id="autoState">自動学習: 待機中</span>
+    <span id="autoState">自動学習: 待機中</span><br>
+    <span id="autoEval">評価: まだ計測していません（300回ごとに自動で計測）</span>
   </p>
   <p><small>目安: 300回くらいで断片らしくなり、1,000回を超えると教科書の言い回しが増えます。学習したら下で話しかけてみてください。</small></p>
 </details>
@@ -245,7 +246,18 @@ $("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; autoMode =
 const AUTO_KEY = "nobunaga_autolearn_v1";
 const AUTO_TARGET = 3000;    // 目標の学習回数
 const AUTO_SAVE_EVERY = 150; // 自動保存の間隔 (回)
-let autoMode = false, lastSavedStep = 0;
+const AUTO_EVAL_EVERY = 300; // 定期評価の間隔 (回)
+let autoMode = false, lastSavedStep = 0, lastAutoEvalStep = 0;
+
+function autoEvaluate() {
+  if (!lm || !lm.step) return;
+  const ev = lm.evaluate($("lmText").value);
+  if (!ev) return;
+  lastAutoEvalStep = lm.step;
+  const ok = ev.ppl <= 20 && ev.top1 >= 0.5;
+  $("autoEval").textContent = "評価 (step " + lm.step + "): PPL " + ev.ppl.toFixed(1) + "（目標 20 以下）" +
+    " / 次文字正解率 " + (ev.top1 * 100).toFixed(0) + "%（目標 50% 以上）" + (ok ? " → 目標達成" : "");
+}
 
 function autoSave() {
   try {
@@ -281,7 +293,8 @@ function startAuto() {
   lmTimer = setInterval(() => {
     trainChunk();
     if (lm.step - lastSavedStep >= AUTO_SAVE_EVERY) autoSave();
-    if (lm.step >= AUTO_TARGET) { autoSave(); stopAuto("完了（" + AUTO_TARGET + " 回、端末に保存済み）"); }
+    if (lm.step - lastAutoEvalStep >= AUTO_EVAL_EVERY) autoEvaluate();
+    if (lm.step >= AUTO_TARGET) { autoSave(); autoEvaluate(); stopAuto("完了（" + AUTO_TARGET + " 回、端末に保存済み）"); }
     else $("autoState").textContent = "自動学習: 学習中… " + lm.step + " / " + AUTO_TARGET + " 回（自動保存済み " + lastSavedStep + " 回）";
   }, 80);
 }
