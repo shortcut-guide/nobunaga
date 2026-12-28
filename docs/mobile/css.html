@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nobunaga — CSS練習</title>
+<style>
+  :root { --accent:#4353ff; --ink:#1e2440; --muted:#6b7194; --line:#e6e7f2; --panel:#f4f5fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px 14px 48px; font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; color:var(--ink);
+    background: linear-gradient(160deg,#fdeaff 0%,#e3f0ff 45%,#eafff3 100%); min-height:100vh; }
+  .sheet { max-width:640px; margin:0 auto; background:#fff; border-radius:24px; padding:22px 18px 26px; box-shadow:0 12px 32px rgba(67,83,255,.10); }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .logo { width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,var(--accent),#8b5cf6);
+    color:#fff; font-weight:800; font-size:1.25rem; display:flex; align-items:center; justify-content:center; }
+  h1 { font-size:1.05rem; margin:0; }
+  h2 { font-size:1rem; margin:22px 0 8px; }
+  p { line-height:1.7; color:var(--muted); font-size:.92rem; }
+  .card { border:1px solid var(--line); border-radius:16px; padding:14px; margin:10px 0; }
+  #pv { border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; min-height:130px; margin:6px 0 12px; }
+  #pvText { transition: all .15s; }
+  label { display:block; font-size:.85rem; margin:10px 0 4px; color:var(--ink); }
+  input[type="range"] { width:100%; accent-color:var(--accent); }
+  input[type="color"] { width:56px; height:34px; border:1px solid var(--line); border-radius:8px; background:#fff; padding:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; }
+  pre { background:#141830; color:#c9f7d4; border-radius:12px; padding:12px; font-size:.82rem; overflow-x:auto; white-space:pre-wrap; }
+  .task { display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+  .task:last-child { border-bottom:none; }
+  .mark { font-weight:700; color:var(--muted); min-width:1.4em; text-align:center; }
+  .task.done .mark { color:#16a34a; }
+  .task.done .tname { color:var(--muted); text-decoration: line-through; }
+  #progress { font-weight:700; }
+  #celebrate { display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:12px; margin-top:10px; }
+  a.back { color:var(--accent); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="brand"><div class="logo">N</div><h1>nobunaga — CSSを触って学ぶ</h1></div>
+  <p>CSS は「見た目を指定する言語」です。下のツマミを動かすと、プレビューの見た目と
+  <strong>実際に効いている CSS のコード</strong>が同時に変わります。コードを見ながら触るのが一番の近道です。</p>
+
+  <h2>プレイグラウンド</h2>
+  <div class="card">
+    <div id="pv"><div id="pvText">nobunaga の文字</div></div>
+    <div class="row">
+      <div><label for="cColor">文字の色</label><input type="color" id="cColor" value="#1e2440"></div>
+      <div><label for="cBg">背景の色</label><input type="color" id="cBg" value="#ffffff"></div>
+      <div><label for="cBold">太字</label><input type="checkbox" id="cBold"></div>
+    </div>
+    <label for="cSize">文字の大きさ: <span id="vSize">20</span>px</label>
+    <input type="range" id="cSize" min="12" max="48" value="20">
+    <label for="cRadius">角の丸み: <span id="vRadius">0</span>px</label>
+    <input type="range" id="cRadius" min="0" max="60" value="0">
+    <label for="cPad">内側の余白: <span id="vPad">16</span>px</label>
+    <input type="range" id="cPad" min="0" max="48" value="16">
+    <label>いま効いている CSS</label>
+    <pre id="cssCode"></pre>
+  </div>
+
+  <h2>お題（3つ）</h2>
+  <div class="card">
+    <div class="task" id="t1"><span class="mark">○</span><span class="tname">文字の色を赤にする（赤系の色を選ぶ）</span></div>
+    <div class="task" id="t2"><span class="mark">○</span><span class="tname">角の丸みを 24px 以上にする</span></div>
+    <div class="task" id="t3"><span class="mark">○</span><span class="tname">文字の大きさを 30px 以上にする</span></div>
+    <p>達成: <span id="progress">0 / 3</span></p>
+    <div id="celebrate">🎉 全お題クリア！ CSS の基本（色・大きさ・角丸・余白）はもう触れます。次は開発者ツールで本物のサイトの CSS を覗いてみましょう。</div>
+  </div>
+
+  <p><a class="back" href="index.html">← 学習トップへ戻る</a></p>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const pv = $("pv"), tx = $("pvText");
+function isRed(hex) {
+  const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+  return r >= 150 && r > g + 40 && r > b + 40;
+}
+function apply() {
+  const color = $("cColor").value, bg = $("cBg").value;
+  const size = +$("cSize").value, radius = +$("cRadius").value, pad = +$("cPad").value;
+  const bold = $("cBold").checked;
+  tx.style.color = color;
+  tx.style.fontSize = size + "px";
+  tx.style.fontWeight = bold ? "700" : "400";
+  pv.style.background = bg;
+  pv.style.borderRadius = radius + "px";
+  pv.style.padding = pad + "px";
+  $("vSize").textContent = size; $("vRadius").textContent = radius; $("vPad").textContent = pad;
+  $("cssCode").textContent =
+    ".preview {\n  background: " + bg + ";\n  border-radius: " + radius + "px;\n  padding: " + pad + "px;\n}\n" +
+    ".preview .text {\n  color: " + color + ";\n  font-size: " + size + "px;\n  font-weight: " + (bold ? "700" : "400") + ";\n}";
+  const done = { t1: isRed(color), t2: radius >= 24, t3: size >= 30 };
+  let n = 0;
+  for (const k of ["t1", "t2", "t3"]) {
+    $(k).classList.toggle("done", done[k]);
+    $(k).querySelector(".mark").textContent = done[k] ? "✓" : "○";
+    if (done[k]) n++;
+  }
+  $("progress").textContent = n + " / 3";
+  $("celebrate").style.display = n === 3 ? "block" : "none";
+}
+for (const id of ["cColor", "cBg", "cSize", "cRadius", "cPad", "cBold"])
+  $(id).addEventListener("input", apply);
+apply();
+</script>
+</body>
+</html>
