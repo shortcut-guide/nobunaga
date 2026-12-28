@@ -1,0 +1,9 @@
+たとえばIBMは、1952年にリリースしたIBM 701の正式な製品名を「IBM 701 Electronic Data Processing Machine」とした。翌1953年にリリースしたIBM 702の正式な製品名は（Machineに変えてSystemという単語を使い） 「IBM 702 Data Processing System」とした。computerではなく「Data Processing System」（データ処理システム）と呼んだ。この呼称はこの機種だけに使われたわけではなく、その後の他の機種も同様の呼び方にしたので、IBMの使用案内冊子の正式名も Introduction to IBM Data Processing Systems Student Textとされた。。特定の1機種だけをData Processing Systemと呼んだわけではなく、IBMが製造している装置はData Processing Systemと呼ぶのが妥当な装置だ、とIBMは判断したのである。ただし、その冊子で、装置全体をData Processing Systemと呼びそれの1要素である装置をcomputerと呼ぶこともしている。
+IBM以外でもこの呼び方を採用する会社が現れた。NCRは1962年1月にリリースしたNCR 315（英語版）の正式製品名を「NCR 315 Data Processing System」とした。こうして業界内ではcomputerに加えてData Processing Systemなる用語の使用も定着してゆき、適宜使い分けられるようになっていった。（業界内では使い分けられているが、一般人の感覚では、いずれも「コンピュータ」と呼んでいる。）
+英語では、systemという単語を使う類似表現には、data processing systemのほかに、computer systemやcomputing systemなる表現も現れた。
+1994年の日本工業規格（JIS）の『情報処理用語−基本用語』 はISOの定義文を改変することなく日本語に翻訳したものであるが、データ処理システム（data processing system），計算機システム（computer system），計算システム（computing system） の（翻訳された）定義文を「データ処理を行う計算機、周辺装置及びソフトウェア」とした。一般人の感覚では、ソフトウェアがインストールされた状態のハードウェアを「コンピュータ」と呼んでいるので、一般人の感覚では "ほぼ同義語"ということになる。
+information processing system（情報処理システム）なる用語も使われるようになった。Federal Information Processing Standards PublicationのInformation Systems Dictionary（米国FIPS情報処理辞典）には「A system that performs data processing integrated with processes such as office automation and data communication.」という定義が書かれ、「See also data processing system.」と書かれており、これもdata processing systemとほぼ同義語だと分かる。
+アメリカの同義語を集めたSynonym.comでは、GCIDE（GNU Collaborative International Dictionary of English）に書かれているcomputerの同義語として、data processor（データプロセッサ）、electronic computer、information processing systemを挙げている。
+日本国内
+日本では現在、「コンピュータ」や「コンピューター」という表記が一番多く使われている。
+日本の法律用語、たとえば刑法や著作権法等では「電子計算機」と表記される（英語のelectronic computerに相当）。

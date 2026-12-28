@@ -12,6 +12,14 @@
       "chars": 575
     },
     {
+      "name": "conversation_003.txt",
+      "chars": 575
+    },
+    {
+      "name": "conversation_004.txt",
+      "chars": 580
+    },
+    {
       "name": "conversation_005.txt",
       "chars": 581
     },
@@ -92,6 +100,66 @@
       "chars": 409
     },
     {
+      "name": "conversation_026.txt",
+      "chars": 1303
+    },
+    {
+      "name": "conversation_027.txt",
+      "chars": 1319
+    },
+    {
+      "name": "conversation_029.txt",
+      "chars": 1346
+    },
+    {
+      "name": "conversation_031.txt",
+      "chars": 1355
+    },
+    {
+      "name": "conversation_032.txt",
+      "chars": 1334
+    },
+    {
+      "name": "conversation_033.txt",
+      "chars": 1301
+    },
+    {
+      "name": "conversation_034.txt",
+      "chars": 1321
+    },
+    {
+      "name": "conversation_035.txt",
+      "chars": 1312
+    },
+    {
+      "name": "conversation_036.txt",
+      "chars": 1311
+    },
+    {
+      "name": "conversation_037.txt",
+      "chars": 1329
+    },
+    {
+      "name": "conversation_038.txt",
+      "chars": 1327
+    },
+    {
+      "name": "conversation_039.txt",
+      "chars": 1339
+    },
+    {
+      "name": "conversation_040.txt",
+      "chars": 1306
+    },
+    {
+      "name": "conversation_041.txt",
+      "chars": 1319
+    },
+    {
+      "name": "conversation_042.txt",
+      "chars": 1358
+    },
+    {
       "name": "daily_001.txt",
       "chars": 752
     },
@@ -100,8 +168,20 @@
       "chars": 785
     },
     {
+      "name": "daily_003.txt",
+      "chars": 787
+    },
+    {
       "name": "daily_004.txt",
       "chars": 787
+    },
+    {
+      "name": "daily_005.txt",
+      "chars": 768
+    },
+    {
+      "name": "daily_006.txt",
+      "chars": 763
     },
     {
       "name": "daily_007.txt",
@@ -244,12 +324,84 @@
       "chars": 459
     },
     {
-      "name": "explain_001.txt",
-      "chars": 3840
+      "name": "daily_042.txt",
+      "chars": 1539
+    },
+    {
+      "name": "daily_045.txt",
+      "chars": 1471
+    },
+    {
+      "name": "daily_046.txt",
+      "chars": 1479
+    },
+    {
+      "name": "daily_047.txt",
+      "chars": 1450
+    },
+    {
+      "name": "daily_049.txt",
+      "chars": 1465
+    },
+    {
+      "name": "daily_050.txt",
+      "chars": 1437
+    },
+    {
+      "name": "daily_051.txt",
+      "chars": 1429
+    },
+    {
+      "name": "daily_052.txt",
+      "chars": 1420
+    },
+    {
+      "name": "daily_053.txt",
+      "chars": 1427
+    },
+    {
+      "name": "daily_054.txt",
+      "chars": 1398
+    },
+    {
+      "name": "daily_055.txt",
+      "chars": 1427
+    },
+    {
+      "name": "daily_056.txt",
+      "chars": 1391
+    },
+    {
+      "name": "daily_057.txt",
+      "chars": 1396
+    },
+    {
+      "name": "daily_058.txt",
+      "chars": 1411
+    },
+    {
+      "name": "daily_060.txt",
+      "chars": 1460
+    },
+    {
+      "name": "daily_061.txt",
+      "chars": 1434
+    },
+    {
+      "name": "explain_002.txt",
+      "chars": 725
     },
     {
       "name": "explain_003.txt",
       "chars": 731
+    },
+    {
+      "name": "explain_004.txt",
+      "chars": 770
+    },
+    {
+      "name": "explain_005.txt",
+      "chars": 779
     },
     {
       "name": "explain_006.txt",
@@ -360,6 +512,394 @@
       "chars": 462
     },
     {
+      "name": "explain_033.txt",
+      "chars": 1503
+    },
+    {
+      "name": "explain_034.txt",
+      "chars": 1707
+    },
+    {
+      "name": "explain_035.txt",
+      "chars": 1681
+    },
+    {
+      "name": "explain_036.txt",
+      "chars": 987
+    },
+    {
+      "name": "explain_037.txt",
+      "chars": 1524
+    },
+    {
+      "name": "explain_038.txt",
+      "chars": 976
+    },
+    {
+      "name": "explain_039.txt",
+      "chars": 1026
+    },
+    {
+      "name": "explain_040.txt",
+      "chars": 1707
+    },
+    {
+      "name": "explain_041.txt",
+      "chars": 448
+    },
+    {
+      "name": "explain_042.txt",
+      "chars": 1739
+    },
+    {
+      "name": "explain_043.txt",
+      "chars": 116
+    },
+    {
+      "name": "explain_044.txt",
+      "chars": 988
+    },
+    {
+      "name": "explain_045.txt",
+      "chars": 1689
+    },
+    {
+      "name": "explain_046.txt",
+      "chars": 1645
+    },
+    {
+      "name": "explain_047.txt",
+      "chars": 291
+    },
+    {
+      "name": "explain_048.txt",
+      "chars": 1751
+    },
+    {
+      "name": "explain_049.txt",
+      "chars": 1751
+    },
+    {
+      "name": "explain_050.txt",
+      "chars": 1305
+    },
+    {
+      "name": "explain_051.txt",
+      "chars": 1739
+    },
+    {
+      "name": "explain_052.txt",
+      "chars": 1013
+    },
+    {
+      "name": "explain_053.txt",
+      "chars": 1774
+    },
+    {
+      "name": "explain_054.txt",
+      "chars": 464
+    },
+    {
+      "name": "explain_055.txt",
+      "chars": 794
+    },
+    {
+      "name": "explain_058.txt",
+      "chars": 202
+    },
+    {
+      "name": "explain_059.txt",
+      "chars": 1419
+    },
+    {
+      "name": "explain_060.txt",
+      "chars": 1576
+    },
+    {
+      "name": "explain_062.txt",
+      "chars": 1710
+    },
+    {
+      "name": "explain_063.txt",
+      "chars": 391
+    },
+    {
+      "name": "explain_064.txt",
+      "chars": 1582
+    },
+    {
+      "name": "explain_065.txt",
+      "chars": 1690
+    },
+    {
+      "name": "explain_066.txt",
+      "chars": 1296
+    },
+    {
+      "name": "explain_067.txt",
+      "chars": 1724
+    },
+    {
+      "name": "explain_070.txt",
+      "chars": 1103
+    },
+    {
+      "name": "explain_071.txt",
+      "chars": 1765
+    },
+    {
+      "name": "explain_072.txt",
+      "chars": 1670
+    },
+    {
+      "name": "explain_073.txt",
+      "chars": 454
+    },
+    {
+      "name": "explain_074.txt",
+      "chars": 1633
+    },
+    {
+      "name": "explain_076.txt",
+      "chars": 1680
+    },
+    {
+      "name": "explain_077.txt",
+      "chars": 124
+    },
+    {
+      "name": "explain_078.txt",
+      "chars": 1189
+    },
+    {
+      "name": "explain_079.txt",
+      "chars": 1624
+    },
+    {
+      "name": "explain_080.txt",
+      "chars": 1380
+    },
+    {
+      "name": "explain_081.txt",
+      "chars": 1723
+    },
+    {
+      "name": "explain_082.txt",
+      "chars": 1603
+    },
+    {
+      "name": "explain_083.txt",
+      "chars": 1748
+    },
+    {
+      "name": "explain_084.txt",
+      "chars": 851
+    },
+    {
+      "name": "explain_085.txt",
+      "chars": 1273
+    },
+    {
+      "name": "explain_086.txt",
+      "chars": 1665
+    },
+    {
+      "name": "explain_087.txt",
+      "chars": 934
+    },
+    {
+      "name": "explain_088.txt",
+      "chars": 936
+    },
+    {
+      "name": "explain_089.txt",
+      "chars": 1312
+    },
+    {
+      "name": "explain_090.txt",
+      "chars": 1577
+    },
+    {
+      "name": "explain_091.txt",
+      "chars": 1572
+    },
+    {
+      "name": "explain_092.txt",
+      "chars": 1447
+    },
+    {
+      "name": "explain_093.txt",
+      "chars": 977
+    },
+    {
+      "name": "explain_094.txt",
+      "chars": 1103
+    },
+    {
+      "name": "explain_095.txt",
+      "chars": 1555
+    },
+    {
+      "name": "explain_096.txt",
+      "chars": 1727
+    },
+    {
+      "name": "explain_098.txt",
+      "chars": 1167
+    },
+    {
+      "name": "explain_099.txt",
+      "chars": 1619
+    },
+    {
+      "name": "explain_100.txt",
+      "chars": 1757
+    },
+    {
+      "name": "explain_101.txt",
+      "chars": 1559
+    },
+    {
+      "name": "explain_103.txt",
+      "chars": 1784
+    },
+    {
+      "name": "explain_104.txt",
+      "chars": 1605
+    },
+    {
+      "name": "explain_105.txt",
+      "chars": 1001
+    },
+    {
+      "name": "explain_106.txt",
+      "chars": 1032
+    },
+    {
+      "name": "explain_107.txt",
+      "chars": 1648
+    },
+    {
+      "name": "explain_108.txt",
+      "chars": 1442
+    },
+    {
+      "name": "explain_109.txt",
+      "chars": 1461
+    },
+    {
+      "name": "explain_110.txt",
+      "chars": 1555
+    },
+    {
+      "name": "explain_111.txt",
+      "chars": 1467
+    },
+    {
+      "name": "explain_112.txt",
+      "chars": 1630
+    },
+    {
+      "name": "explain_113.txt",
+      "chars": 1537
+    },
+    {
+      "name": "explain_114.txt",
+      "chars": 1339
+    },
+    {
+      "name": "explain_115.txt",
+      "chars": 1773
+    },
+    {
+      "name": "explain_116.txt",
+      "chars": 1660
+    },
+    {
+      "name": "explain_117.txt",
+      "chars": 1505
+    },
+    {
+      "name": "explain_118.txt",
+      "chars": 1235
+    },
+    {
+      "name": "explain_119.txt",
+      "chars": 1710
+    },
+    {
+      "name": "explain_120.txt",
+      "chars": 1619
+    },
+    {
+      "name": "explain_121.txt",
+      "chars": 1303
+    },
+    {
+      "name": "explain_122.txt",
+      "chars": 1566
+    },
+    {
+      "name": "explain_123.txt",
+      "chars": 1382
+    },
+    {
+      "name": "explain_124.txt",
+      "chars": 1672
+    },
+    {
+      "name": "explain_125.txt",
+      "chars": 1172
+    },
+    {
+      "name": "explain_126.txt",
+      "chars": 1295
+    },
+    {
+      "name": "explain_127.txt",
+      "chars": 785
+    },
+    {
+      "name": "explain_128.txt",
+      "chars": 1750
+    },
+    {
+      "name": "explain_129.txt",
+      "chars": 1723
+    },
+    {
+      "name": "explain_130.txt",
+      "chars": 641
+    },
+    {
+      "name": "explain_131.txt",
+      "chars": 1129
+    },
+    {
+      "name": "explain_132.txt",
+      "chars": 1532
+    },
+    {
+      "name": "explain_133.txt",
+      "chars": 1660
+    },
+    {
+      "name": "explain_134.txt",
+      "chars": 1779
+    },
+    {
+      "name": "explain_135.txt",
+      "chars": 1655
+    },
+    {
+      "name": "explain_136.txt",
+      "chars": 880
+    },
+    {
+      "name": "geo_001.txt",
+      "chars": 787
+    },
+    {
       "name": "geo_002.txt",
       "chars": 787
     },
@@ -368,8 +908,16 @@
       "chars": 796
     },
     {
+      "name": "geo_004.txt",
+      "chars": 766
+    },
+    {
       "name": "geo_005.txt",
       "chars": 785
+    },
+    {
+      "name": "geo_006.txt",
+      "chars": 759
     },
     {
       "name": "geo_007.txt",
@@ -464,6 +1012,546 @@
       "chars": 457
     },
     {
+      "name": "geo_030.txt",
+      "chars": 1697
+    },
+    {
+      "name": "geo_031.txt",
+      "chars": 1338
+    },
+    {
+      "name": "geo_032.txt",
+      "chars": 1600
+    },
+    {
+      "name": "geo_033.txt",
+      "chars": 1550
+    },
+    {
+      "name": "geo_035.txt",
+      "chars": 1442
+    },
+    {
+      "name": "geo_036.txt",
+      "chars": 1368
+    },
+    {
+      "name": "geo_037.txt",
+      "chars": 1171
+    },
+    {
+      "name": "geo_038.txt",
+      "chars": 1228
+    },
+    {
+      "name": "geo_039.txt",
+      "chars": 1227
+    },
+    {
+      "name": "geo_040.txt",
+      "chars": 1497
+    },
+    {
+      "name": "geo_041.txt",
+      "chars": 1207
+    },
+    {
+      "name": "geo_042.txt",
+      "chars": 1437
+    },
+    {
+      "name": "geo_043.txt",
+      "chars": 1480
+    },
+    {
+      "name": "geo_044.txt",
+      "chars": 1745
+    },
+    {
+      "name": "geo_045.txt",
+      "chars": 1548
+    },
+    {
+      "name": "geo_046.txt",
+      "chars": 1721
+    },
+    {
+      "name": "geo_047.txt",
+      "chars": 1035
+    },
+    {
+      "name": "geo_048.txt",
+      "chars": 1745
+    },
+    {
+      "name": "geo_049.txt",
+      "chars": 1412
+    },
+    {
+      "name": "geo_050.txt",
+      "chars": 1010
+    },
+    {
+      "name": "geo_052.txt",
+      "chars": 1681
+    },
+    {
+      "name": "geo_053.txt",
+      "chars": 1409
+    },
+    {
+      "name": "geo_054.txt",
+      "chars": 1726
+    },
+    {
+      "name": "geo_056.txt",
+      "chars": 1796
+    },
+    {
+      "name": "geo_057.txt",
+      "chars": 1239
+    },
+    {
+      "name": "geo_059.txt",
+      "chars": 405
+    },
+    {
+      "name": "geo_060.txt",
+      "chars": 1776
+    },
+    {
+      "name": "geo_061.txt",
+      "chars": 1221
+    },
+    {
+      "name": "geo_062.txt",
+      "chars": 827
+    },
+    {
+      "name": "geo_063.txt",
+      "chars": 1231
+    },
+    {
+      "name": "geo_064.txt",
+      "chars": 1469
+    },
+    {
+      "name": "geo_065.txt",
+      "chars": 1455
+    },
+    {
+      "name": "geo_066.txt",
+      "chars": 1366
+    },
+    {
+      "name": "geo_067.txt",
+      "chars": 1706
+    },
+    {
+      "name": "geo_068.txt",
+      "chars": 1519
+    },
+    {
+      "name": "geo_069.txt",
+      "chars": 1615
+    },
+    {
+      "name": "geo_070.txt",
+      "chars": 676
+    },
+    {
+      "name": "geo_071.txt",
+      "chars": 575
+    },
+    {
+      "name": "geo_072.txt",
+      "chars": 1542
+    },
+    {
+      "name": "geo_073.txt",
+      "chars": 870
+    },
+    {
+      "name": "geo_074.txt",
+      "chars": 1515
+    },
+    {
+      "name": "geo_076.txt",
+      "chars": 1540
+    },
+    {
+      "name": "geo_077.txt",
+      "chars": 1271
+    },
+    {
+      "name": "geo_078.txt",
+      "chars": 1372
+    },
+    {
+      "name": "geo_079.txt",
+      "chars": 1564
+    },
+    {
+      "name": "geo_081.txt",
+      "chars": 183
+    },
+    {
+      "name": "geo_082.txt",
+      "chars": 753
+    },
+    {
+      "name": "geo_084.txt",
+      "chars": 1767
+    },
+    {
+      "name": "geo_085.txt",
+      "chars": 1092
+    },
+    {
+      "name": "geo_086.txt",
+      "chars": 1682
+    },
+    {
+      "name": "geo_087.txt",
+      "chars": 1517
+    },
+    {
+      "name": "geo_088.txt",
+      "chars": 1697
+    },
+    {
+      "name": "geo_089.txt",
+      "chars": 1409
+    },
+    {
+      "name": "geo_090.txt",
+      "chars": 1547
+    },
+    {
+      "name": "geo_091.txt",
+      "chars": 1622
+    },
+    {
+      "name": "geo_092.txt",
+      "chars": 331
+    },
+    {
+      "name": "geo_093.txt",
+      "chars": 1462
+    },
+    {
+      "name": "geo_094.txt",
+      "chars": 1237
+    },
+    {
+      "name": "geo_095.txt",
+      "chars": 1706
+    },
+    {
+      "name": "geo_096.txt",
+      "chars": 1677
+    },
+    {
+      "name": "geo_098.txt",
+      "chars": 390
+    },
+    {
+      "name": "geo_099.txt",
+      "chars": 1745
+    },
+    {
+      "name": "geo_100.txt",
+      "chars": 1345
+    },
+    {
+      "name": "geo_101.txt",
+      "chars": 1211
+    },
+    {
+      "name": "geo_102.txt",
+      "chars": 1510
+    },
+    {
+      "name": "geo_103.txt",
+      "chars": 419
+    },
+    {
+      "name": "geo_104.txt",
+      "chars": 1380
+    },
+    {
+      "name": "geo_105.txt",
+      "chars": 1765
+    },
+    {
+      "name": "geo_106.txt",
+      "chars": 1381
+    },
+    {
+      "name": "geo_107.txt",
+      "chars": 1121
+    },
+    {
+      "name": "geo_108.txt",
+      "chars": 1298
+    },
+    {
+      "name": "geo_109.txt",
+      "chars": 1681
+    },
+    {
+      "name": "geo_110.txt",
+      "chars": 1253
+    },
+    {
+      "name": "geo_111.txt",
+      "chars": 1530
+    },
+    {
+      "name": "geo_112.txt",
+      "chars": 1573
+    },
+    {
+      "name": "geo_113.txt",
+      "chars": 1194
+    },
+    {
+      "name": "geo_114.txt",
+      "chars": 712
+    },
+    {
+      "name": "geo_115.txt",
+      "chars": 1048
+    },
+    {
+      "name": "geo_117.txt",
+      "chars": 1042
+    },
+    {
+      "name": "geo_118.txt",
+      "chars": 1050
+    },
+    {
+      "name": "geo_119.txt",
+      "chars": 924
+    },
+    {
+      "name": "geo_120.txt",
+      "chars": 1654
+    },
+    {
+      "name": "geo_121.txt",
+      "chars": 1778
+    },
+    {
+      "name": "geo_122.txt",
+      "chars": 1296
+    },
+    {
+      "name": "geo_123.txt",
+      "chars": 1369
+    },
+    {
+      "name": "geo_124.txt",
+      "chars": 896
+    },
+    {
+      "name": "geo_125.txt",
+      "chars": 1431
+    },
+    {
+      "name": "geo_127.txt",
+      "chars": 1482
+    },
+    {
+      "name": "geo_128.txt",
+      "chars": 696
+    },
+    {
+      "name": "geo_129.txt",
+      "chars": 1265
+    },
+    {
+      "name": "geo_130.txt",
+      "chars": 875
+    },
+    {
+      "name": "geo_131.txt",
+      "chars": 1200
+    },
+    {
+      "name": "geo_132.txt",
+      "chars": 1645
+    },
+    {
+      "name": "geo_133.txt",
+      "chars": 1295
+    },
+    {
+      "name": "geo_134.txt",
+      "chars": 817
+    },
+    {
+      "name": "geo_135.txt",
+      "chars": 1618
+    },
+    {
+      "name": "geo_136.txt",
+      "chars": 842
+    },
+    {
+      "name": "geo_137.txt",
+      "chars": 483
+    },
+    {
+      "name": "geo_139.txt",
+      "chars": 890
+    },
+    {
+      "name": "geo_140.txt",
+      "chars": 1518
+    },
+    {
+      "name": "geo_141.txt",
+      "chars": 1398
+    },
+    {
+      "name": "geo_142.txt",
+      "chars": 1397
+    },
+    {
+      "name": "geo_143.txt",
+      "chars": 1240
+    },
+    {
+      "name": "geo_144.txt",
+      "chars": 1783
+    },
+    {
+      "name": "geo_145.txt",
+      "chars": 897
+    },
+    {
+      "name": "geo_146.txt",
+      "chars": 941
+    },
+    {
+      "name": "geo_147.txt",
+      "chars": 1282
+    },
+    {
+      "name": "geo_148.txt",
+      "chars": 1571
+    },
+    {
+      "name": "geo_149.txt",
+      "chars": 1738
+    },
+    {
+      "name": "geo_150.txt",
+      "chars": 1676
+    },
+    {
+      "name": "geo_151.txt",
+      "chars": 1142
+    },
+    {
+      "name": "geo_152.txt",
+      "chars": 636
+    },
+    {
+      "name": "geo_153.txt",
+      "chars": 1764
+    },
+    {
+      "name": "geo_154.txt",
+      "chars": 384
+    },
+    {
+      "name": "geo_155.txt",
+      "chars": 1756
+    },
+    {
+      "name": "geo_156.txt",
+      "chars": 482
+    },
+    {
+      "name": "geo_157.txt",
+      "chars": 1740
+    },
+    {
+      "name": "geo_158.txt",
+      "chars": 211
+    },
+    {
+      "name": "geo_159.txt",
+      "chars": 1531
+    },
+    {
+      "name": "geo_160.txt",
+      "chars": 1731
+    },
+    {
+      "name": "geo_161.txt",
+      "chars": 987
+    },
+    {
+      "name": "geo_162.txt",
+      "chars": 1591
+    },
+    {
+      "name": "geo_163.txt",
+      "chars": 1355
+    },
+    {
+      "name": "geo_164.txt",
+      "chars": 979
+    },
+    {
+      "name": "geo_165.txt",
+      "chars": 1765
+    },
+    {
+      "name": "geo_166.txt",
+      "chars": 1699
+    },
+    {
+      "name": "geo_167.txt",
+      "chars": 1588
+    },
+    {
+      "name": "geo_168.txt",
+      "chars": 1795
+    },
+    {
+      "name": "geo_169.txt",
+      "chars": 1642
+    },
+    {
+      "name": "geo_172.txt",
+      "chars": 1116
+    },
+    {
+      "name": "geo_173.txt",
+      "chars": 1162
+    },
+    {
+      "name": "geo_174.txt",
+      "chars": 1369
+    },
+    {
+      "name": "geo_175.txt",
+      "chars": 1548
+    },
+    {
+      "name": "geo_176.txt",
+      "chars": 1356
+    },
+    {
+      "name": "geo_177.txt",
+      "chars": 1532
+    },
+    {
       "name": "nature_001.txt",
       "chars": 750
     },
@@ -472,12 +1560,20 @@
       "chars": 793
     },
     {
+      "name": "nature_003.txt",
+      "chars": 799
+    },
+    {
       "name": "nature_004.txt",
       "chars": 788
     },
     {
       "name": "nature_005.txt",
       "chars": 791
+    },
+    {
+      "name": "nature_006.txt",
+      "chars": 805
     },
     {
       "name": "nature_007.txt",
@@ -568,6 +1664,354 @@
       "chars": 456
     },
     {
+      "name": "nature_029.txt",
+      "chars": 1776
+    },
+    {
+      "name": "nature_030.txt",
+      "chars": 1157
+    },
+    {
+      "name": "nature_031.txt",
+      "chars": 1313
+    },
+    {
+      "name": "nature_032.txt",
+      "chars": 1543
+    },
+    {
+      "name": "nature_033.txt",
+      "chars": 1738
+    },
+    {
+      "name": "nature_034.txt",
+      "chars": 1380
+    },
+    {
+      "name": "nature_035.txt",
+      "chars": 1673
+    },
+    {
+      "name": "nature_036.txt",
+      "chars": 1706
+    },
+    {
+      "name": "nature_037.txt",
+      "chars": 1628
+    },
+    {
+      "name": "nature_038.txt",
+      "chars": 815
+    },
+    {
+      "name": "nature_039.txt",
+      "chars": 1748
+    },
+    {
+      "name": "nature_040.txt",
+      "chars": 1427
+    },
+    {
+      "name": "nature_041.txt",
+      "chars": 1758
+    },
+    {
+      "name": "nature_042.txt",
+      "chars": 1395
+    },
+    {
+      "name": "nature_043.txt",
+      "chars": 1166
+    },
+    {
+      "name": "nature_044.txt",
+      "chars": 1403
+    },
+    {
+      "name": "nature_045.txt",
+      "chars": 1623
+    },
+    {
+      "name": "nature_046.txt",
+      "chars": 1549
+    },
+    {
+      "name": "nature_047.txt",
+      "chars": 1397
+    },
+    {
+      "name": "nature_048.txt",
+      "chars": 1347
+    },
+    {
+      "name": "nature_049.txt",
+      "chars": 1067
+    },
+    {
+      "name": "nature_050.txt",
+      "chars": 1714
+    },
+    {
+      "name": "nature_051.txt",
+      "chars": 787
+    },
+    {
+      "name": "nature_053.txt",
+      "chars": 148
+    },
+    {
+      "name": "nature_054.txt",
+      "chars": 1329
+    },
+    {
+      "name": "nature_055.txt",
+      "chars": 1371
+    },
+    {
+      "name": "nature_057.txt",
+      "chars": 1459
+    },
+    {
+      "name": "nature_058.txt",
+      "chars": 1279
+    },
+    {
+      "name": "nature_059.txt",
+      "chars": 1338
+    },
+    {
+      "name": "nature_060.txt",
+      "chars": 651
+    },
+    {
+      "name": "nature_061.txt",
+      "chars": 321
+    },
+    {
+      "name": "nature_062.txt",
+      "chars": 1743
+    },
+    {
+      "name": "nature_063.txt",
+      "chars": 1320
+    },
+    {
+      "name": "nature_064.txt",
+      "chars": 1310
+    },
+    {
+      "name": "nature_065.txt",
+      "chars": 1423
+    },
+    {
+      "name": "nature_066.txt",
+      "chars": 1665
+    },
+    {
+      "name": "nature_067.txt",
+      "chars": 1186
+    },
+    {
+      "name": "nature_068.txt",
+      "chars": 1167
+    },
+    {
+      "name": "nature_070.txt",
+      "chars": 564
+    },
+    {
+      "name": "nature_072.txt",
+      "chars": 232
+    },
+    {
+      "name": "nature_073.txt",
+      "chars": 1682
+    },
+    {
+      "name": "nature_074.txt",
+      "chars": 1506
+    },
+    {
+      "name": "nature_075.txt",
+      "chars": 548
+    },
+    {
+      "name": "nature_076.txt",
+      "chars": 1705
+    },
+    {
+      "name": "nature_077.txt",
+      "chars": 1760
+    },
+    {
+      "name": "nature_078.txt",
+      "chars": 1219
+    },
+    {
+      "name": "nature_079.txt",
+      "chars": 1128
+    },
+    {
+      "name": "nature_081.txt",
+      "chars": 208
+    },
+    {
+      "name": "nature_082.txt",
+      "chars": 1271
+    },
+    {
+      "name": "nature_083.txt",
+      "chars": 1520
+    },
+    {
+      "name": "nature_084.txt",
+      "chars": 403
+    },
+    {
+      "name": "nature_085.txt",
+      "chars": 1682
+    },
+    {
+      "name": "nature_088.txt",
+      "chars": 1773
+    },
+    {
+      "name": "nature_089.txt",
+      "chars": 1048
+    },
+    {
+      "name": "nature_090.txt",
+      "chars": 1210
+    },
+    {
+      "name": "nature_091.txt",
+      "chars": 1123
+    },
+    {
+      "name": "nature_092.txt",
+      "chars": 699
+    },
+    {
+      "name": "nature_093.txt",
+      "chars": 1681
+    },
+    {
+      "name": "nature_094.txt",
+      "chars": 1515
+    },
+    {
+      "name": "nature_095.txt",
+      "chars": 353
+    },
+    {
+      "name": "nature_096.txt",
+      "chars": 1619
+    },
+    {
+      "name": "nature_098.txt",
+      "chars": 1742
+    },
+    {
+      "name": "nature_099.txt",
+      "chars": 1747
+    },
+    {
+      "name": "nature_100.txt",
+      "chars": 1428
+    },
+    {
+      "name": "nature_102.txt",
+      "chars": 1533
+    },
+    {
+      "name": "nature_103.txt",
+      "chars": 1517
+    },
+    {
+      "name": "nature_104.txt",
+      "chars": 1766
+    },
+    {
+      "name": "nature_105.txt",
+      "chars": 1655
+    },
+    {
+      "name": "nature_106.txt",
+      "chars": 1726
+    },
+    {
+      "name": "nature_107.txt",
+      "chars": 1647
+    },
+    {
+      "name": "nature_108.txt",
+      "chars": 1224
+    },
+    {
+      "name": "nature_109.txt",
+      "chars": 1764
+    },
+    {
+      "name": "nature_110.txt",
+      "chars": 186
+    },
+    {
+      "name": "nature_111.txt",
+      "chars": 1722
+    },
+    {
+      "name": "nature_112.txt",
+      "chars": 1488
+    },
+    {
+      "name": "nature_113.txt",
+      "chars": 1778
+    },
+    {
+      "name": "nature_114.txt",
+      "chars": 1690
+    },
+    {
+      "name": "nature_115.txt",
+      "chars": 210
+    },
+    {
+      "name": "nature_116.txt",
+      "chars": 1369
+    },
+    {
+      "name": "nature_117.txt",
+      "chars": 1756
+    },
+    {
+      "name": "nature_118.txt",
+      "chars": 1793
+    },
+    {
+      "name": "nature_119.txt",
+      "chars": 1507
+    },
+    {
+      "name": "nature_120.txt",
+      "chars": 1724
+    },
+    {
+      "name": "nature_121.txt",
+      "chars": 1355
+    },
+    {
+      "name": "nature_122.txt",
+      "chars": 1461
+    },
+    {
+      "name": "nature_123.txt",
+      "chars": 682
+    },
+    {
+      "name": "story_001.txt",
+      "chars": 833
+    },
+    {
       "name": "story_002.txt",
       "chars": 847
     },
@@ -578,6 +2022,10 @@
     {
       "name": "story_004.txt",
       "chars": 831
+    },
+    {
+      "name": "story_005.txt",
+      "chars": 821
     },
     {
       "name": "story_006.txt",
@@ -664,6 +2112,10 @@
       "chars": 501
     },
     {
+      "name": "story_027.txt",
+      "chars": 520
+    },
+    {
       "name": "story_028.txt",
       "chars": 499
     },
@@ -698,74 +2150,1194 @@
     {
       "name": "story_036.txt",
       "chars": 488
+    },
+    {
+      "name": "story_037.txt",
+      "chars": 1378
+    },
+    {
+      "name": "story_038.txt",
+      "chars": 1385
+    },
+    {
+      "name": "story_039.txt",
+      "chars": 1504
+    },
+    {
+      "name": "story_040.txt",
+      "chars": 1457
+    },
+    {
+      "name": "story_041.txt",
+      "chars": 1372
+    },
+    {
+      "name": "story_042.txt",
+      "chars": 1470
+    },
+    {
+      "name": "story_043.txt",
+      "chars": 1365
+    },
+    {
+      "name": "story_044.txt",
+      "chars": 1309
+    },
+    {
+      "name": "story_045.txt",
+      "chars": 1405
+    },
+    {
+      "name": "story_046.txt",
+      "chars": 1387
+    },
+    {
+      "name": "story_047.txt",
+      "chars": 1339
+    },
+    {
+      "name": "story_048.txt",
+      "chars": 1348
+    },
+    {
+      "name": "story_049.txt",
+      "chars": 1363
+    },
+    {
+      "name": "story_050.txt",
+      "chars": 1376
+    },
+    {
+      "name": "story_051.txt",
+      "chars": 1442
+    },
+    {
+      "name": "story_052.txt",
+      "chars": 1332
+    },
+    {
+      "name": "story_053.txt",
+      "chars": 1341
+    },
+    {
+      "name": "story_054.txt",
+      "chars": 1320
+    },
+    {
+      "name": "story_055.txt",
+      "chars": 1417
+    },
+    {
+      "name": "story_056.txt",
+      "chars": 1473
+    },
+    {
+      "name": "story_057.txt",
+      "chars": 1347
+    },
+    {
+      "name": "story_058.txt",
+      "chars": 1438
+    },
+    {
+      "name": "story_059.txt",
+      "chars": 1496
+    },
+    {
+      "name": "story_060.txt",
+      "chars": 1260
+    },
+    {
+      "name": "story_061.txt",
+      "chars": 1458
+    },
+    {
+      "name": "story_062.txt",
+      "chars": 1386
+    },
+    {
+      "name": "story_063.txt",
+      "chars": 1340
+    },
+    {
+      "name": "story_064.txt",
+      "chars": 1357
+    },
+    {
+      "name": "story_065.txt",
+      "chars": 1371
+    },
+    {
+      "name": "story_066.txt",
+      "chars": 1385
+    },
+    {
+      "name": "story_067.txt",
+      "chars": 1423
+    },
+    {
+      "name": "story_068.txt",
+      "chars": 1442
+    },
+    {
+      "name": "story_069.txt",
+      "chars": 1455
+    },
+    {
+      "name": "story_070.txt",
+      "chars": 1293
+    },
+    {
+      "name": "story_071.txt",
+      "chars": 1395
+    },
+    {
+      "name": "story_072.txt",
+      "chars": 1469
+    },
+    {
+      "name": "story_073.txt",
+      "chars": 1404
+    },
+    {
+      "name": "story_074.txt",
+      "chars": 1500
+    },
+    {
+      "name": "story_075.txt",
+      "chars": 1366
+    },
+    {
+      "name": "story_076.txt",
+      "chars": 1404
+    },
+    {
+      "name": "story_077.txt",
+      "chars": 1497
+    },
+    {
+      "name": "story_078.txt",
+      "chars": 1439
+    },
+    {
+      "name": "story_079.txt",
+      "chars": 1404
+    },
+    {
+      "name": "story_080.txt",
+      "chars": 1376
+    },
+    {
+      "name": "story_081.txt",
+      "chars": 1479
+    },
+    {
+      "name": "story_082.txt",
+      "chars": 1582
+    },
+    {
+      "name": "story_083.txt",
+      "chars": 1587
+    },
+    {
+      "name": "story_084.txt",
+      "chars": 1519
+    },
+    {
+      "name": "story_085.txt",
+      "chars": 1480
+    },
+    {
+      "name": "story_086.txt",
+      "chars": 1500
+    },
+    {
+      "name": "story_087.txt",
+      "chars": 1503
+    },
+    {
+      "name": "story_088.txt",
+      "chars": 1525
+    },
+    {
+      "name": "story_089.txt",
+      "chars": 1467
+    },
+    {
+      "name": "story_090.txt",
+      "chars": 1475
+    },
+    {
+      "name": "story_091.txt",
+      "chars": 1433
+    },
+    {
+      "name": "story_092.txt",
+      "chars": 1462
+    },
+    {
+      "name": "story_093.txt",
+      "chars": 1445
+    },
+    {
+      "name": "story_094.txt",
+      "chars": 1476
+    },
+    {
+      "name": "story_095.txt",
+      "chars": 1520
+    },
+    {
+      "name": "story_096.txt",
+      "chars": 1510
+    },
+    {
+      "name": "story_097.txt",
+      "chars": 1563
+    },
+    {
+      "name": "story_098.txt",
+      "chars": 102
+    },
+    {
+      "name": "story_099.txt",
+      "chars": 1446
+    },
+    {
+      "name": "story_100.txt",
+      "chars": 1553
+    },
+    {
+      "name": "story_101.txt",
+      "chars": 1522
+    },
+    {
+      "name": "story_102.txt",
+      "chars": 1457
+    },
+    {
+      "name": "story_103.txt",
+      "chars": 1565
+    },
+    {
+      "name": "story_104.txt",
+      "chars": 1529
+    },
+    {
+      "name": "story_105.txt",
+      "chars": 1514
+    },
+    {
+      "name": "story_106.txt",
+      "chars": 1133
+    },
+    {
+      "name": "story_107.txt",
+      "chars": 1440
+    },
+    {
+      "name": "story_108.txt",
+      "chars": 1484
+    },
+    {
+      "name": "story_109.txt",
+      "chars": 1456
+    },
+    {
+      "name": "story_110.txt",
+      "chars": 1575
+    },
+    {
+      "name": "story_111.txt",
+      "chars": 341
+    },
+    {
+      "name": "story_112.txt",
+      "chars": 1465
+    },
+    {
+      "name": "story_113.txt",
+      "chars": 1533
+    },
+    {
+      "name": "story_114.txt",
+      "chars": 1603
+    },
+    {
+      "name": "story_115.txt",
+      "chars": 1533
+    },
+    {
+      "name": "story_116.txt",
+      "chars": 1460
+    },
+    {
+      "name": "story_117.txt",
+      "chars": 1488
+    },
+    {
+      "name": "story_118.txt",
+      "chars": 1076
+    },
+    {
+      "name": "story_119.txt",
+      "chars": 1762
+    },
+    {
+      "name": "story_120.txt",
+      "chars": 269
+    },
+    {
+      "name": "story_121.txt",
+      "chars": 982
+    },
+    {
+      "name": "story_122.txt",
+      "chars": 1644
+    },
+    {
+      "name": "story_124.txt",
+      "chars": 1369
+    },
+    {
+      "name": "story_125.txt",
+      "chars": 1071
+    },
+    {
+      "name": "story_126.txt",
+      "chars": 1792
+    },
+    {
+      "name": "story_127.txt",
+      "chars": 1275
+    },
+    {
+      "name": "story_128.txt",
+      "chars": 1703
+    },
+    {
+      "name": "story_129.txt",
+      "chars": 1218
+    },
+    {
+      "name": "story_130.txt",
+      "chars": 1746
+    },
+    {
+      "name": "story_131.txt",
+      "chars": 1766
+    },
+    {
+      "name": "story_132.txt",
+      "chars": 522
+    },
+    {
+      "name": "story_133.txt",
+      "chars": 1717
+    },
+    {
+      "name": "story_134.txt",
+      "chars": 1772
+    },
+    {
+      "name": "story_135.txt",
+      "chars": 461
+    },
+    {
+      "name": "story_136.txt",
+      "chars": 1710
+    },
+    {
+      "name": "story_137.txt",
+      "chars": 633
+    },
+    {
+      "name": "story_139.txt",
+      "chars": 1750
+    },
+    {
+      "name": "story_140.txt",
+      "chars": 1781
+    },
+    {
+      "name": "story_141.txt",
+      "chars": 1728
+    },
+    {
+      "name": "story_142.txt",
+      "chars": 1754
+    },
+    {
+      "name": "story_143.txt",
+      "chars": 1755
+    },
+    {
+      "name": "story_144.txt",
+      "chars": 1791
+    },
+    {
+      "name": "story_146.txt",
+      "chars": 1788
+    },
+    {
+      "name": "story_147.txt",
+      "chars": 1772
+    },
+    {
+      "name": "story_148.txt",
+      "chars": 1376
+    },
+    {
+      "name": "story_149.txt",
+      "chars": 1546
+    },
+    {
+      "name": "story_150.txt",
+      "chars": 1496
+    },
+    {
+      "name": "story_151.txt",
+      "chars": 1633
+    },
+    {
+      "name": "story_152.txt",
+      "chars": 970
+    },
+    {
+      "name": "story_153.txt",
+      "chars": 1663
+    },
+    {
+      "name": "story_154.txt",
+      "chars": 1700
+    },
+    {
+      "name": "story_156.txt",
+      "chars": 1699
+    },
+    {
+      "name": "story_157.txt",
+      "chars": 1693
+    },
+    {
+      "name": "story_159.txt",
+      "chars": 1670
+    },
+    {
+      "name": "story_160.txt",
+      "chars": 24
+    },
+    {
+      "name": "story_161.txt",
+      "chars": 63
+    },
+    {
+      "name": "story_165.txt",
+      "chars": 1096
+    },
+    {
+      "name": "story_167.txt",
+      "chars": 1680
+    },
+    {
+      "name": "story_168.txt",
+      "chars": 438
+    },
+    {
+      "name": "story_172.txt",
+      "chars": 1747
+    },
+    {
+      "name": "story_173.txt",
+      "chars": 906
+    },
+    {
+      "name": "story_174.txt",
+      "chars": 1704
+    },
+    {
+      "name": "story_176.txt",
+      "chars": 178
+    },
+    {
+      "name": "story_177.txt",
+      "chars": 1672
+    },
+    {
+      "name": "story_179.txt",
+      "chars": 326
+    },
+    {
+      "name": "story_180.txt",
+      "chars": 1666
+    },
+    {
+      "name": "story_181.txt",
+      "chars": 1639
+    },
+    {
+      "name": "story_183.txt",
+      "chars": 1663
+    },
+    {
+      "name": "story_184.txt",
+      "chars": 431
+    },
+    {
+      "name": "story_185.txt",
+      "chars": 1687
+    },
+    {
+      "name": "story_188.txt",
+      "chars": 1308
+    },
+    {
+      "name": "story_189.txt",
+      "chars": 1589
+    },
+    {
+      "name": "story_190.txt",
+      "chars": 136
+    },
+    {
+      "name": "story_191.txt",
+      "chars": 1537
+    },
+    {
+      "name": "story_192.txt",
+      "chars": 1635
+    },
+    {
+      "name": "story_193.txt",
+      "chars": 890
+    },
+    {
+      "name": "story_194.txt",
+      "chars": 1278
+    },
+    {
+      "name": "story_195.txt",
+      "chars": 1379
+    },
+    {
+      "name": "story_196.txt",
+      "chars": 1365
+    },
+    {
+      "name": "story_197.txt",
+      "chars": 1377
+    },
+    {
+      "name": "story_198.txt",
+      "chars": 293
+    },
+    {
+      "name": "story_199.txt",
+      "chars": 1497
+    },
+    {
+      "name": "story_200.txt",
+      "chars": 1561
+    },
+    {
+      "name": "story_201.txt",
+      "chars": 1618
+    },
+    {
+      "name": "story_202.txt",
+      "chars": 1136
+    },
+    {
+      "name": "story_203.txt",
+      "chars": 811
+    },
+    {
+      "name": "story_204.txt",
+      "chars": 1471
+    },
+    {
+      "name": "story_205.txt",
+      "chars": 269
+    },
+    {
+      "name": "story_206.txt",
+      "chars": 341
+    },
+    {
+      "name": "story_207.txt",
+      "chars": 967
+    },
+    {
+      "name": "story_208.txt",
+      "chars": 1417
+    },
+    {
+      "name": "story_209.txt",
+      "chars": 1556
+    },
+    {
+      "name": "story_210.txt",
+      "chars": 1556
+    },
+    {
+      "name": "story_211.txt",
+      "chars": 825
+    },
+    {
+      "name": "story_212.txt",
+      "chars": 1508
+    },
+    {
+      "name": "story_213.txt",
+      "chars": 725
+    },
+    {
+      "name": "story_214.txt",
+      "chars": 704
+    },
+    {
+      "name": "story_215.txt",
+      "chars": 560
+    },
+    {
+      "name": "story_216.txt",
+      "chars": 1550
+    },
+    {
+      "name": "story_217.txt",
+      "chars": 317
+    },
+    {
+      "name": "story_218.txt",
+      "chars": 1588
+    },
+    {
+      "name": "story_219.txt",
+      "chars": 305
+    },
+    {
+      "name": "story_220.txt",
+      "chars": 951
+    },
+    {
+      "name": "story_221.txt",
+      "chars": 1523
+    },
+    {
+      "name": "story_222.txt",
+      "chars": 474
+    },
+    {
+      "name": "story_223.txt",
+      "chars": 1636
+    },
+    {
+      "name": "story_224.txt",
+      "chars": 124
+    },
+    {
+      "name": "story_225.txt",
+      "chars": 1558
+    },
+    {
+      "name": "story_226.txt",
+      "chars": 285
+    },
+    {
+      "name": "story_227.txt",
+      "chars": 1628
+    },
+    {
+      "name": "story_228.txt",
+      "chars": 384
+    },
+    {
+      "name": "story_229.txt",
+      "chars": 1586
+    },
+    {
+      "name": "story_230.txt",
+      "chars": 235
+    },
+    {
+      "name": "story_231.txt",
+      "chars": 1547
+    },
+    {
+      "name": "story_232.txt",
+      "chars": 1603
+    },
+    {
+      "name": "story_233.txt",
+      "chars": 66
+    },
+    {
+      "name": "story_234.txt",
+      "chars": 1537
+    },
+    {
+      "name": "story_235.txt",
+      "chars": 1667
+    },
+    {
+      "name": "story_236.txt",
+      "chars": 187
+    },
+    {
+      "name": "story_237.txt",
+      "chars": 1149
+    },
+    {
+      "name": "story_238.txt",
+      "chars": 1614
+    },
+    {
+      "name": "story_239.txt",
+      "chars": 901
+    },
+    {
+      "name": "story_240.txt",
+      "chars": 1590
+    },
+    {
+      "name": "story_241.txt",
+      "chars": 533
+    },
+    {
+      "name": "story_242.txt",
+      "chars": 1586
+    },
+    {
+      "name": "story_243.txt",
+      "chars": 1597
+    },
+    {
+      "name": "story_244.txt",
+      "chars": 1064
+    },
+    {
+      "name": "story_245.txt",
+      "chars": 1601
+    },
+    {
+      "name": "story_246.txt",
+      "chars": 1149
+    },
+    {
+      "name": "story_247.txt",
+      "chars": 1609
+    },
+    {
+      "name": "story_248.txt",
+      "chars": 57
+    },
+    {
+      "name": "story_249.txt",
+      "chars": 1620
+    },
+    {
+      "name": "story_250.txt",
+      "chars": 258
+    },
+    {
+      "name": "story_251.txt",
+      "chars": 318
+    },
+    {
+      "name": "story_252.txt",
+      "chars": 1683
+    },
+    {
+      "name": "story_253.txt",
+      "chars": 1694
+    },
+    {
+      "name": "story_254.txt",
+      "chars": 1708
+    },
+    {
+      "name": "story_255.txt",
+      "chars": 1715
+    },
+    {
+      "name": "story_256.txt",
+      "chars": 1706
+    },
+    {
+      "name": "story_257.txt",
+      "chars": 1406
+    },
+    {
+      "name": "story_258.txt",
+      "chars": 1709
+    },
+    {
+      "name": "story_259.txt",
+      "chars": 186
+    },
+    {
+      "name": "story_261.txt",
+      "chars": 1740
+    },
+    {
+      "name": "story_262.txt",
+      "chars": 1737
+    },
+    {
+      "name": "story_263.txt",
+      "chars": 1597
+    },
+    {
+      "name": "story_264.txt",
+      "chars": 1688
+    },
+    {
+      "name": "story_265.txt",
+      "chars": 452
+    },
+    {
+      "name": "story_266.txt",
+      "chars": 1683
+    },
+    {
+      "name": "story_269.txt",
+      "chars": 1749
+    },
+    {
+      "name": "story_271.txt",
+      "chars": 1445
+    },
+    {
+      "name": "story_272.txt",
+      "chars": 1585
+    },
+    {
+      "name": "story_273.txt",
+      "chars": 1776
+    },
+    {
+      "name": "story_274.txt",
+      "chars": 1609
+    },
+    {
+      "name": "story_275.txt",
+      "chars": 1654
+    },
+    {
+      "name": "story_277.txt",
+      "chars": 1756
+    },
+    {
+      "name": "story_278.txt",
+      "chars": 1740
+    },
+    {
+      "name": "story_279.txt",
+      "chars": 1590
+    },
+    {
+      "name": "story_280.txt",
+      "chars": 1675
+    },
+    {
+      "name": "story_281.txt",
+      "chars": 1454
+    },
+    {
+      "name": "story_282.txt",
+      "chars": 610
+    },
+    {
+      "name": "story_283.txt",
+      "chars": 1482
+    },
+    {
+      "name": "story_285.txt",
+      "chars": 1614
+    },
+    {
+      "name": "story_286.txt",
+      "chars": 1733
+    },
+    {
+      "name": "story_287.txt",
+      "chars": 1757
+    },
+    {
+      "name": "story_288.txt",
+      "chars": 1751
+    },
+    {
+      "name": "story_289.txt",
+      "chars": 1656
+    },
+    {
+      "name": "story_290.txt",
+      "chars": 629
+    },
+    {
+      "name": "story_291.txt",
+      "chars": 96
+    },
+    {
+      "name": "story_292.txt",
+      "chars": 1703
+    },
+    {
+      "name": "story_293.txt",
+      "chars": 1382
+    },
+    {
+      "name": "story_294.txt",
+      "chars": 684
+    },
+    {
+      "name": "story_295.txt",
+      "chars": 1600
     }
   ],
   "val": [
     {
-      "name": "conversation_003.txt",
-      "chars": 575
+      "name": "conversation_025.txt",
+      "chars": 1384
     },
     {
-      "name": "conversation_004.txt",
-      "chars": 580
+      "name": "conversation_028.txt",
+      "chars": 1382
     },
     {
-      "name": "daily_003.txt",
-      "chars": 787
+      "name": "conversation_030.txt",
+      "chars": 1402
     },
     {
-      "name": "daily_005.txt",
-      "chars": 768
+      "name": "daily_043.txt",
+      "chars": 1520
     },
     {
-      "name": "daily_006.txt",
-      "chars": 763
+      "name": "daily_044.txt",
+      "chars": 1510
     },
     {
-      "name": "explain_002.txt",
-      "chars": 725
+      "name": "daily_048.txt",
+      "chars": 1505
     },
     {
-      "name": "explain_004.txt",
-      "chars": 770
+      "name": "daily_059.txt",
+      "chars": 1506
     },
     {
-      "name": "explain_005.txt",
-      "chars": 779
+      "name": "explain_001.txt",
+      "chars": 3840
     },
     {
-      "name": "geo_001.txt",
-      "chars": 787
+      "name": "explain_056.txt",
+      "chars": 1767
     },
     {
-      "name": "geo_004.txt",
-      "chars": 766
+      "name": "explain_057.txt",
+      "chars": 1771
     },
     {
-      "name": "geo_006.txt",
-      "chars": 759
+      "name": "explain_061.txt",
+      "chars": 1789
     },
     {
-      "name": "nature_003.txt",
-      "chars": 799
+      "name": "explain_068.txt",
+      "chars": 1790
     },
     {
-      "name": "nature_006.txt",
-      "chars": 805
+      "name": "explain_069.txt",
+      "chars": 1789
     },
     {
-      "name": "story_001.txt",
-      "chars": 833
+      "name": "explain_075.txt",
+      "chars": 1758
     },
     {
-      "name": "story_005.txt",
-      "chars": 821
+      "name": "explain_097.txt",
+      "chars": 1791
     },
     {
-      "name": "story_027.txt",
-      "chars": 520
+      "name": "explain_102.txt",
+      "chars": 1755
+    },
+    {
+      "name": "geo_034.txt",
+      "chars": 1756
+    },
+    {
+      "name": "geo_051.txt",
+      "chars": 1768
+    },
+    {
+      "name": "geo_055.txt",
+      "chars": 1750
+    },
+    {
+      "name": "geo_058.txt",
+      "chars": 1746
+    },
+    {
+      "name": "geo_075.txt",
+      "chars": 1746
+    },
+    {
+      "name": "geo_080.txt",
+      "chars": 1783
+    },
+    {
+      "name": "geo_083.txt",
+      "chars": 1780
+    },
+    {
+      "name": "geo_097.txt",
+      "chars": 1758
+    },
+    {
+      "name": "geo_116.txt",
+      "chars": 1769
+    },
+    {
+      "name": "geo_126.txt",
+      "chars": 1760
+    },
+    {
+      "name": "geo_138.txt",
+      "chars": 1781
+    },
+    {
+      "name": "geo_170.txt",
+      "chars": 1777
+    },
+    {
+      "name": "geo_171.txt",
+      "chars": 1712
+    },
+    {
+      "name": "nature_052.txt",
+      "chars": 1776
+    },
+    {
+      "name": "nature_056.txt",
+      "chars": 1791
+    },
+    {
+      "name": "nature_069.txt",
+      "chars": 1762
+    },
+    {
+      "name": "nature_071.txt",
+      "chars": 1765
+    },
+    {
+      "name": "nature_080.txt",
+      "chars": 1736
+    },
+    {
+      "name": "nature_086.txt",
+      "chars": 1729
+    },
+    {
+      "name": "nature_087.txt",
+      "chars": 1799
+    },
+    {
+      "name": "nature_097.txt",
+      "chars": 1757
+    },
+    {
+      "name": "nature_101.txt",
+      "chars": 1749
+    },
+    {
+      "name": "story_123.txt",
+      "chars": 1764
+    },
+    {
+      "name": "story_138.txt",
+      "chars": 1778
+    },
+    {
+      "name": "story_145.txt",
+      "chars": 1752
+    },
+    {
+      "name": "story_155.txt",
+      "chars": 1725
+    },
+    {
+      "name": "story_158.txt",
+      "chars": 1725
+    },
+    {
+      "name": "story_162.txt",
+      "chars": 1706
+    },
+    {
+      "name": "story_163.txt",
+      "chars": 1710
+    },
+    {
+      "name": "story_164.txt",
+      "chars": 1714
+    },
+    {
+      "name": "story_166.txt",
+      "chars": 1742
+    },
+    {
+      "name": "story_169.txt",
+      "chars": 1705
+    },
+    {
+      "name": "story_170.txt",
+      "chars": 1766
+    },
+    {
+      "name": "story_171.txt",
+      "chars": 1745
+    },
+    {
+      "name": "story_175.txt",
+      "chars": 1770
+    },
+    {
+      "name": "story_178.txt",
+      "chars": 1709
+    },
+    {
+      "name": "story_186.txt",
+      "chars": 1715
+    },
+    {
+      "name": "story_187.txt",
+      "chars": 1728
+    },
+    {
+      "name": "story_260.txt",
+      "chars": 1739
+    },
+    {
+      "name": "story_267.txt",
+      "chars": 1720
+    },
+    {
+      "name": "story_268.txt",
+      "chars": 1762
+    },
+    {
+      "name": "story_270.txt",
+      "chars": 1759
+    },
+    {
+      "name": "story_276.txt",
+      "chars": 1727
+    },
+    {
+      "name": "story_284.txt",
+      "chars": 1719
     }
   ],
-  "train_chars": 92420,
-  "val_chars": 11853
+  "train_chars": 873769,
+  "val_chars": 105249
 }

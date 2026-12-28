@@ -1,0 +1,14 @@
+オープンウェイト
+オープンウェイト（英: open weight）とは、機械学習のパラメータ（ウェイト）を公開すること。オープンと付いているが、フリー（自由）を意味しているわけではなく、単に開示しているだけであり、ウェイトの使用にあたっては、プロプライエタリライセンスで有償の支払いが必要だったりする場合もあるし、無償で自由に使え改変が許可されている場合もある。サービス（SaaS）ではなく、ソフトウェアとして配布しているという意味である。
+ソフトウェア
+各種機械学習アルゴリズムを備えたソフトウェアスイートとして、SAS・RapidMiner・LIONsolver・KNIME・Weka・ODM・Shogun toolbox・Orange・Apache Mahout・scikit-learn・mlpy・MCMLL・OpenCV・XGBoost・Jubatus などがある。
+データロボット社 による複数の手法を並列計算させて比較する方法がある。
+学術誌と国際学会
+Machine Learning（学術誌）
+Journal of Machine Learning Research（学術誌）
+Neural Computation（学術誌）
+International Conference on Machine Learning (ICML)（国際学会）
+Neural Information Processing Systems (NeurIPS 旧称NIPS)（国際学会）
+モデルの限界への理解
+「すべてのモデルは間違っている、だが中には役に立つものもある」（All models are wrong, but some are useful）というジョージ・E・P・ボックスによる格言は、機械学習モデルの欠点を認識しつつ、その実用性を強調する際にもしばしば引用される。
+読書案内

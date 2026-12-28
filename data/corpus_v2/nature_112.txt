@@ -1,0 +1,21 @@
+Nyctereutes procyonoides — Common raccoon dog
+Nyctereutes procyonoides procyonoides (Gray, 1834) タイリクタヌキ（ビンエツタヌキ） Chinese raccoon dog
+中国東部・南東部、ベトナム北部。染色体数は2n=54+B。
+N. p. kalininensis・N. p. sinensis・N. p. stegmanniはシノニムとされる。
+Nyctereutes procyonoides koreensis Mori, 1922 コウライタヌキ Korean raccoon dog
+朝鮮半島。タイプ産地は大韓民国・ソウル近郊の議政府。
+Nyctereutes procyonoides orestes Thomas, 1923 ウンナンタヌキ Yunnan raccoon dog
+中国中部・南部。タイプ産地は雲南省麗江市。
+Nyctereutes procyonoides ussuriensis Matschie, 1907 ウスリータヌキ Ussuri raccoon dog、Siberian raccoon dog
+中国東北部、モンゴル東部、シベリアのアムール川・ウスリー川流域。タイプ産地はウスリー川河口。ヨーロッパに移入。
+N. p. amurensis はシノニムとされる。
+日本の個体群を本種の1亜種ニホンタヌキN. p. viverrinusとする説や、北海道産をエゾタヌキN. p. albusとする説もあった。エゾタヌキはホンドタヌキN. p. viverrinusよりやや被毛が長く、四肢もやや長めである。
+2015年に大陸産と比べて頭骨が長いこと・染色体数から日本産の個体群を独立種N. viverrinusとする説も提唱されている。この説では下位分類として亜種N. v. albusも認めている。この説に従うとタヌキ属の模式種は N. viverrinus となる。研究論文ではないが、日高敏隆の『ぼくの世界博物誌』には、日本産タヌキとフィンランドで毛皮用に養殖されているシベリア産タヌキの交配がうまくいかなかったというエピソードがあり、その原因として「日本タヌキとシベリアタヌキは染色体の数が少し違う」ことが述べられている。
+以下の日本個体群の亜種の分類は、Kim et al. (2015) に従う。学名の著者はWard & Wurstar-Hill (1990) に従って補足した。亜種の和名は今泉 (1993)・斎藤・金子 (2018) に従う。
+Nyctereutes viverrinus タヌキ Japanese raccoon dog
+Nyctereutes viverrinus viverrinus (Temmink, 1838) ホンドタヌキ、ニホンタヌキ Japanese raccoon dog
+本州、四国、九州。タイプ産地は本州と考えられている。
+染色体数は2n=38+B。
+Nyctereutes viverrinus albus Hornaday, 1904 エゾタヌキ Yezo raccoon dog、Hokkaido raccoon dog
+北海道。タイプ産地は購入地である長崎や捕獲地とされる北海道とする説もあるが、記載論文では正確に示されておらず不明とされ、ニューヨークで飼育されていた毛皮の白い個体（タイプ標本）の所在も確認されていない。
+染色体数は本州以南の個体群と同様に2n=38+B。

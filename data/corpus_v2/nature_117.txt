@@ -1,0 +1,40 @@
+ジャイアントパンダ亜科 Ailuropodinae
+ジャイアントパンダ属 Ailuropoda
+Ailuropoda melanoleuca ジャイアントパンダ Giant panda
+Ailuropoda microta（絶滅）
+Ailuropoda baconi（絶滅）
+Ailurarctos（絶滅）
+Ailurarctos lufengensis（絶滅）
+Ailurarctos yuanmouensis（絶滅）
+メガネグマ亜科 Tremarctinae（Arctotheriinae亜科とする説もある）
+メガネグマ属 Tremarctos
+Tremarctos ornatus メガネグマ Spectacled bear
+Tremarctos floridanus （絶滅）
+アルクトドゥス属 Arctodus （絶滅）
+Arctodus simus (絶滅）
+Arctodus pristinus （絶滅）
+アルクトテリウム属 Arctotherium （絶滅）
+Arctotherium brasilense （絶滅）
+Arctotherium latidens （絶滅）
+クマ亜科 Ursinae
+マレーグマ属 Helarctos
+Helarctos malayanus マレーグマ Sun bear
+ナマケグマ属 Melursus
+Melursus ursinus ナマケグマ Sloth bear
+クマ属 Ursus
+Ursus americanus アメリカグマ American black bear
+Ursus arctos ヒグマ Brown bear
+Ursus maritimus ホッキョクグマ Polar Bear
+Ursus thibetanus ツキノワグマ Asiatic black bear（ツキノワグマ属Selenarctosに分類する説もあり）
+Ursus spelaeus ホラアナグマ Cave bear（絶滅）
+Ursus minimus  オーベルニュグマ Auvergne bear（絶滅）
+Ursus etruscus エトルリアグマ （絶滅）
+現生種の系統関係は以下（Yu et al. (2007)による）。
+化石分類群としてはヘミキオン亜科Hemicyoninae・アグリオテリウム亜科Agriotheriinae・Ursavinae亜科が挙げられる。Ursavinae亜科の模式属であるウルサブス属Ursavusは、現生するクマ属などの祖先と考えられている。ヘミキオン亜科やアグリオテリウム亜科を独立したHemicyonidae科とする説もある。
+分布
+北アメリカ大陸、南アメリカ大陸、ユーラシア大陸、インドネシア、スリランカ、台湾、日本（北海道、本州、四国）、北極。
+ただし、南半球に生息するのは、メガネグマだけである。
+生態
+主に山岳地帯や森林に生息するが、ホッキョクグマは氷原に生息する。足裏を接地して移動する（蹠行性）。寒い地方および冬季に食料が少ない地域の種類は秋期に豊富に栄養を摂って、冬季に冬ごもりを行う。冬眠中のクマは体温が下がり、呼吸数や心拍数が減るとともに、餌や水を口にしなくなるだけでなく、排泄や排尿も見られなくなる。
+食性については、母熊から教育が行われ、食の受け継ぎが行われ、地域によって食べない食べ物が存在する。主に植物食傾向の強い雑食だが、ホッキョクグマは肉食の傾向が強い。両者の間では顔の骨格も異なり、前者はよく発達した頬骨弓・側面にみられる眼窩および小さな犬歯を収めた短くて円筒形の頭蓋骨・関節が高い位置にある弓型の下顎骨・側頭筋と咬筋の大きな付着部・長い臼歯を特徴に持っている。対称的に、後者は小さな頬骨弓・正面にみられる眼窩およびよく発達した犬歯を収めた長大な頭蓋骨と長い顎・歯列レベルまで低い顎関節・少ない臼歯を特徴に持っている。
+視覚は少なくても人間程度には見えており、夜間は網膜の裏に輝板という反射板を持つことから網膜に受ける光を増幅してみることができるため人間より暗視能力が高い。また、イヌ並み以上に優れた嗅覚や聴覚を持っている。記憶力もあり、一度餌場として記憶すると同じ場所に現れる傾向がある。
