@@ -58,7 +58,8 @@
   <p>
     <button id="lmGen" class="sub">文章を書かせる</button>
   </p>
-  <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。スマホの発熱・電池消費が気になったら「止める」を押してください（進み具合は保存されています）。</small></p>
+  <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。スマホの発熱・電池消費が気になったら「自動学習を止める」を押してください（進み具合は保存されています）。</small></p>
+  <p><small>学習は裏側（Web Worker）で実行されるため、学習中も画面操作やチャット送信が固まりません。学習中は画面が自動で消灯しないようにします（Wake Lock）。ただし、アプリを切り替える・画面を消すとブラウザが一時停止します。その場合も進み具合は自動保存され、開き直すと続きから自動で再開します。</small></p>
   <div id="lmOut">学習が進むと、ここにAIが書いた文章を表示できます</div>
 </div>
 
@@ -83,87 +84,115 @@ function drawGraph(canvas, hist, color) {
   ctx.stroke();
 }
 
-/* 学習の実施 (自動開始・自動保存・自動再開)。保存形式は chat と共通 */
+/* 学習の実施 (Web Worker で裏側実行・自動保存・自動再開)。保存形式は chat と共通 */
 const AUTO_KEY = "nobunaga_autolearn_v1";
 const TARGET = 3000, SAVE_EVERY = 150;
-let lm = null, timer = null, hist = [], rng = { s: 1234567 }, lastSaved = 0;
-
-function lmBuild() {
-  lm = new CharLM($("lmText").value, {});
-  hist = []; rng = { s: 1234567 }; lastSaved = 0;
-  lastEvalStep = 0; bestPpl = Infinity;
-  if ($("evLog")) $("evLog").textContent = "";
-  $("lmParams").textContent = lm.paramCount().toLocaleString();
-  showStep();
-}
-function showStep() {
-  $("lmStep").textContent = lm.step;
-  $("runBar").style.width = Math.min(100, (lm.step / TARGET) * 100) + "%";
-  $("btnState").textContent = (timer ? "学習中" : "停止中") + "（" + lm.step + " / " + TARGET + " 回）";
-}
-function save() {
-  try {
-    localStorage.setItem(AUTO_KEY, JSON.stringify({ text: $("lmText").value, w: lm.exportWeights() }));
-    lastSaved = lm.step;
-  } catch (e) { /* 容量超過などは無視 */ }
-}
-function restore() {
-  try {
-    const raw = localStorage.getItem(AUTO_KEY);
-    if (!raw) return false;
-    const j = JSON.parse(raw);
-    if (j.text !== $("lmText").value) return false;
-    lm.importWeights(j.w);
-    lastSaved = lm.step;
-    showStep();
-    return lm.step > 0;
-  } catch (e) { return false; }
-}
 const EVAL_EVERY = 300; // 学習中、この回数ごとに評価する
-let lastEvalStep = 0, bestPpl = Infinity;
-function showEval(record) {
-  if (!lm || !lm.step) return;
-  const ev = lm.evaluate($("lmText").value);
-  if (!ev) return;
+let wk = null, wkStep = 0, wkRunning = false, wkReady = false;
+let hist = [], lastSaved = 0, lastEvalStep = 0, bestPpl = Infinity, lastEv = null;
+let exportWaiters = [], evalWaiters = [], wakeLock = null;
+
+function showStep() {
+  $("lmStep").textContent = wkStep;
+  $("runBar").style.width = Math.min(100, (wkStep / TARGET) * 100) + "%";
+  $("btnState").textContent = (wkRunning ? "学習中" : "停止中") + "（" + wkStep + " / " + TARGET + " 回）";
+}
+function requestExport(cb) { exportWaiters.push(cb); wk.postMessage({ type: "export" }); }
+function requestEval(record) { evalWaiters.push(record); wk.postMessage({ type: "evaluate" }); }
+function saveToLocal() {
+  requestExport((w) => {
+    try { localStorage.setItem(AUTO_KEY, JSON.stringify({ text: $("lmText").value, w })); lastSaved = w.step; } catch (e) { /* 容量超過などは無視 */ }
+  });
+}
+function readSaved() {
+  try { const raw = localStorage.getItem(AUTO_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+function renderEval(ev, step, record) {
+  lastEv = { ppl: ev.ppl, top1: ev.top1, step };
   $("evPpl").textContent = ev.ppl.toFixed(1);
   $("evTop1").textContent = (ev.top1 * 100).toFixed(0) + "%";
   if (record) {
-    lastEvalStep = lm.step;
+    lastEvalStep = step;
     if (ev.ppl < bestPpl) bestPpl = ev.ppl;
     const ok = ev.ppl <= 20 && ev.top1 >= 0.5;
-    const line = "step " + lm.step + ": PPL " + ev.ppl.toFixed(1) + " / 正解率 " + (ev.top1 * 100).toFixed(0) + "%" +
+    const line = "step " + step + ": PPL " + ev.ppl.toFixed(1) + " / 正解率 " + (ev.top1 * 100).toFixed(0) + "%" +
       (ok ? "（目標達成）" : "") + "（最良 PPL " + bestPpl.toFixed(1) + "）";
     const log = $("evLog");
     log.textContent = (line + "\n" + log.textContent).split("\n").slice(0, 11).join("\n");
   }
 }
-function stopRun(msg) {
-  if (timer) { clearInterval(timer); timer = null; }
+function initWorker(weights) {
+  if (wk) wk.terminate();
+  wk = new Worker("worker.js");
+  wkReady = false; wkRunning = false; hist = [];
+  lastSaved = weights ? (weights.step || 0) : 0;
+  lastEvalStep = 0; bestPpl = Infinity; lastEv = null;
+  if ($("evLog")) $("evLog").textContent = "";
+  wk.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "ready") {
+      wkReady = true; wkStep = m.step;
+      $("lmParams").textContent = m.params.toLocaleString();
+      showStep();
+      if (wkStep > 0) $("runState").textContent = "前回の続きから学習します（" + wkStep + " 回まで学習済み）";
+      startRun();
+    } else if (m.type === "progress") {
+      wkStep = m.step; hist.push(m.loss);
+      $("lmLoss").textContent = m.loss.toFixed(3);
+      showStep();
+      drawGraph($("lmGraph"), hist, "#2563eb");
+      if (wkStep - lastSaved >= SAVE_EVERY) saveToLocal();
+      if (wkStep - lastEvalStep >= EVAL_EVERY) requestEval(true);
+      if (wkStep - lastGhStep >= GH_EVERY) ghRegister();
+    } else if (m.type === "eval") {
+      const rec = evalWaiters.shift();
+      if (m.ev) renderEval(m.ev, m.step, rec);
+    } else if (m.type === "weights") {
+      const cb = exportWaiters.shift();
+      if (cb) cb(m.w);
+    } else if (m.type === "gen") {
+      $("lmOut").textContent = m.text;
+    } else if (m.type === "done") {
+      wkRunning = false;
+      saveToLocal();
+      stopUi("完了（目標 " + TARGET + " 回に到達、保存済み）");
+      ghRegister();
+    }
+  };
+  wk.postMessage({ type: "init", text: $("lmText").value, weights: weights || null });
+}
+async function keepAwake() {
+  try {
+    if (navigator.wakeLock && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  } catch (e) { /* 非対応環境では何もしない */ }
+}
+function stopUi(msg) {
   $("autoBtn").textContent = "自動学習を開始する";
   if (msg) $("runState").textContent = msg;
-  showEval();
-  ghRegister();
+  showStep();
+}
+function stopRun(msg) {
+  if (wk && wkRunning) wk.postMessage({ type: "stop" });
+  wkRunning = false;
+  if (wakeLock) { wakeLock.release(); wakeLock = null; }
+  stopUi(msg);
+  if (wkReady && wkStep > 0) { saveToLocal(); requestEval(false); ghRegister(); }
 }
 function startRun() {
-  if (timer || !lm) return;
-  if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
-  if (lm.step >= TARGET) { $("runState").textContent = "完了（目標 " + TARGET + " 回に到達）"; stopRun("完了（目標 " + TARGET + " 回に到達）"); return; }
+  if (!wkReady || wkRunning) return;
+  if (wkStep >= TARGET) { stopUi("完了（目標 " + TARGET + " 回に到達）"); return; }
+  wkRunning = true;
   $("autoBtn").textContent = "自動学習を止める";
   $("runState").textContent = "学習中…";
-  // 小さいバッチで区切り、画面操作が固まらないようにする
-  timer = setInterval(() => {
-    const l = lm.trainStep(8, 0.01, rng);
-    hist.push(l);
-    $("lmLoss").textContent = l.toFixed(3);
-    showStep();
-    drawGraph($("lmGraph"), hist, "#2563eb");
-    if (lm.step - lastSaved >= SAVE_EVERY) save();
-    if (lm.step - lastEvalStep >= EVAL_EVERY) showEval(true);
-    if (lm.step - lastGhStep >= GH_EVERY) ghRegister();
-    if (lm.step >= TARGET) { save(); stopRun("完了（目標 " + TARGET + " 回に到達、保存済み）"); }
-  }, 80);
+  showStep();
+  keepAwake();
+  wk.postMessage({ type: "start" });
 }
-$("autoBtn").onclick = () => { timer ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
+$("autoBtn").onclick = () => { wkRunning ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && wkRunning) keepAwake(); });
 
 /* 学習記録の GitHub 登録 (重み + 評価ログ)。PAT は chat と共通 (端末内のみ) */
 const GH_LOG_PATH = "docs/mobile/data/training_log.json";
@@ -199,29 +228,33 @@ async function ghRegister() {
     $("ghState").textContent = "GitHub登録: PAT未設定のため未登録（chat 画面の「3. GitHubに保存する」でPATを設定すると、この端末の学習記録が自動で登録されます）";
     return;
   }
-  if (ghBusy || !lm || lm.step === lastGhStep) return;
+  if (ghBusy || !wkReady || wkStep === 0 || wkStep === lastGhStep) return;
   ghBusy = true;
   try {
-    const ev = lm.evaluate($("lmText").value);
+    const w = await new Promise((res) => requestExport(res));
     let log = { version: 1, entries: [] };
     let curLog = null;
     try {
       curLog = await ghApi(GH_LOG_PATH);
       if (curLog && curLog.content) log = JSON.parse(b64decode(curLog.content));
     } catch (e) { /* ログが無ければ新規作成 */ }
-    log.entries.push({ at: new Date().toISOString(), step: lm.step, ppl: ev ? +ev.ppl.toFixed(2) : null, top1: ev ? +ev.top1.toFixed(3) : null });
+    log.entries.push({ at: new Date().toISOString(), step: w.step, ppl: lastEv ? +lastEv.ppl.toFixed(2) : null, top1: lastEv ? +lastEv.top1.toFixed(3) : null });
     log.entries = log.entries.slice(-200);
-    await ghApi(GH_LOG_PATH, "PUT", { message: "mobile: register training record (step " + lm.step + ")", content: b64encode(JSON.stringify(log, null, 1)), sha: curLog ? curLog.sha : undefined });
+    await ghApi(GH_LOG_PATH, "PUT", { message: "mobile: register training record (step " + w.step + ")", content: b64encode(JSON.stringify(log, null, 1)), sha: curLog ? curLog.sha : undefined });
     const curW = await ghApi(GH_W_PATH).catch(() => null);
-    await ghApi(GH_W_PATH, "PUT", { message: "mobile: register trained weights (step " + lm.step + ")", content: b64encode(JSON.stringify(lm.exportWeights($("lmText").value))), sha: curW ? curW.sha : undefined });
-    lastGhStep = lm.step;
-    $("ghState").textContent = "GitHub登録: step " + lm.step + " の記録と重みを登録済み（" + new Date().toLocaleTimeString() + "）";
+    await ghApi(GH_W_PATH, "PUT", { message: "mobile: register trained weights (step " + w.step + ")", content: b64encode(JSON.stringify(w)), sha: curW ? curW.sha : undefined });
+    lastGhStep = w.step;
+    $("ghState").textContent = "GitHub登録: step " + w.step + " の記録と重みを登録済み（" + new Date().toLocaleTimeString() + "）";
   } catch (e) {
     $("ghState").textContent = "GitHub登録: 失敗（" + e.message + "）。学習は継続しています";
   } finally { ghBusy = false; }
 }
-$("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
-$("lmText").addEventListener("change", () => { stopRun("教科書が変更されました"); lmBuild(); startRun(); });
+$("lmGen").onclick = () => { if (wkReady) wk.postMessage({ type: "generate" }); };
+$("lmText").addEventListener("change", () => {
+  stopRun("教科書が変更されました");
+  const saved = readSaved();
+  initWorker(saved && saved.text === $("lmText").value ? saved.w : null);
+});
 
 /* 学習データの取得元 (フォーク対応) */
 const UPSTREAM = { owner: "shortcut-guide", repo: "nobunaga" };
@@ -241,8 +274,8 @@ async function loadCorpus() {
   const isUp = here && here.owner === UPSTREAM.owner && here.repo === UPSTREAM.repo;
   $("srcInfo").textContent = "開いている場所: " + (here ? here.owner + "/" + here.repo + (isUp ? " (元リポジトリ)" : " (フォークと判定)") : "ローカル/不明") +
     " ／ 取得元: " + (src === "own" ? "このリポジトリ" : src === "upstream" ? "元リポジトリ" : "内蔵テキスト");
-  stopRun("読み込み中…");
-  if (src === "builtin") { $("lmText").value = BUILTIN_TEXT; lmBuild(); }
+  $("runState").textContent = "読み込み中…";
+  if (src === "builtin") { $("lmText").value = BUILTIN_TEXT; }
   else {
     const url = src === "own" ? "data/corpus_ai.txt"
       : "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/corpus_ai.txt";
@@ -250,10 +283,9 @@ async function loadCorpus() {
       const r = await fetch(url, { cache: "no-store" });
       if (r.ok) { $("lmText").value = (await r.text()).trim(); }
     } catch (e) { /* 読めなければ現在のテキストのまま */ }
-    lmBuild();
   }
-  if (restore()) $("runState").textContent = "前回の続きから学習します（" + lm.step + " 回まで学習済み）";
-  startRun();
+  const saved = readSaved();
+  initWorker(saved && saved.text === $("lmText").value ? saved.w : null);
 }
 (function initSource() {
   const saved = localStorage.getItem("nobunaga_data_source") || "own";
@@ -261,7 +293,6 @@ async function loadCorpus() {
   if (el) el.checked = true;
   document.querySelectorAll('input[name="src"]').forEach((r) =>
     r.addEventListener("change", () => { localStorage.setItem("nobunaga_data_source", currentSource()); loadCorpus(); }));
-  lmBuild();
   loadCorpus();
 })();
 </script>
