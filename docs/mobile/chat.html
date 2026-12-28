@@ -54,6 +54,10 @@
     <button id="lmStop" class="sub">止める</button>
     <span>学習回数: <span class="num" id="lmStep">0</span> ／ loss: <span class="num" id="lmLoss">-</span></span>
   </p>
+  <p>
+    <label><input type="checkbox" id="autoLearn" checked> 自動学習（開いたら自動で学習し、進み具合をこの端末に自動保存。次に開いたとき続きから学習します）</label><br>
+    <span id="autoState">自動学習: 待機中</span>
+  </p>
   <p><small>目安: 300回くらいで断片らしくなり、1,000回を超えると教科書の言い回しが増えます。学習したら下で話しかけてみてください。</small></p>
 </details>
 
@@ -158,6 +162,9 @@ async function loadData() {
       }
     } catch (e) { /* 重みが無ければ未学習のまま */ }
   }
+  // 自動学習: GitHubの重みが無い場合は端末内の保存を引き継ぎ、目標まで自動で学習する
+  if (lm && lm.step === 0) autoRestore();
+  startAuto();
 }
 (function initSource() {
   const saved = localStorage.getItem("nobunaga_data_source") || "own";
@@ -227,7 +234,60 @@ $("lmStart").onclick = () => {
     $("lmLoss").textContent = l.toFixed(3);
   }, 30);
 };
-$("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; };
+$("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; autoMode = false; $("autoState").textContent = "自動学習: 停止中"; };
+
+// ---- 自動学習 (端末内へ自動保存し、次回開いたとき続きから再開) ----
+const AUTO_KEY = "nobunaga_autolearn_v1";
+const AUTO_TARGET = 3000;    // 目標の学習回数
+const AUTO_SAVE_EVERY = 150; // 自動保存の間隔 (回)
+let autoMode = false, lastSavedStep = 0;
+
+function autoSave() {
+  try {
+    localStorage.setItem(AUTO_KEY, JSON.stringify({ text: $("lmText").value, w: lm.exportWeights() }));
+    lastSavedStep = lm.step;
+  } catch (e) { /* 保存容量超過などは無視して学習を続ける */ }
+}
+function autoRestore() {
+  try {
+    const raw = localStorage.getItem(AUTO_KEY);
+    if (!raw) return false;
+    const j = JSON.parse(raw);
+    if (j.text !== $("lmText").value) return false; // 教科書が変わっていたら引き継がない
+    lm.importWeights(j.w);
+    trained = lm.step > 0;
+    lastSavedStep = lm.step;
+    $("lmStep").textContent = lm.step;
+    if (trained) $("autoState").textContent = "自動学習: 前回の続きから再開します（" + lm.step + " 回まで学習済み）";
+    return trained;
+  } catch (e) { return false; }
+}
+function stopAuto(msg) {
+  autoMode = false;
+  if (lmTimer) { clearInterval(lmTimer); lmTimer = null; }
+  if (msg) $("autoState").textContent = "自動学習: " + msg;
+}
+function startAuto() {
+  if (!$("autoLearn").checked) { $("autoState").textContent = "自動学習: オフ"; return; }
+  if (lmTimer || !lm) return;
+  if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
+  if (lm.step >= AUTO_TARGET) { $("autoState").textContent = "自動学習: 目標 " + AUTO_TARGET + " 回に到達済み"; return; }
+  autoMode = true;
+  lmTimer = setInterval(() => {
+    let l = 0;
+    for (let i = 0; i < 2; i++) l = lm.trainStep(32, 0.01, lmRng);
+    trained = true;
+    $("lmStep").textContent = lm.step;
+    $("lmLoss").textContent = l.toFixed(3);
+    if (lm.step - lastSavedStep >= AUTO_SAVE_EVERY) autoSave();
+    if (lm.step >= AUTO_TARGET) { autoSave(); stopAuto("完了（" + AUTO_TARGET + " 回、端末に保存済み）"); }
+    else $("autoState").textContent = "自動学習: 学習中… " + lm.step + " / " + AUTO_TARGET + " 回（自動保存済み " + lastSavedStep + " 回）";
+  }, 30);
+}
+$("autoLearn").addEventListener("change", () => {
+  if ($("autoLearn").checked) startAuto();
+  else stopAuto("オフ");
+});
 
 function addMsg(text, cls) {
   const div = document.createElement("div");
