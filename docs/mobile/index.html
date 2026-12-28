@@ -13,88 +13,47 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; box-shadow: 0 8px 18px rgba(67,83,255,.35); flex: none; }
   h1 { font-size: 1.35rem; margin: 0; }
-  h2 { font-size: 1.1rem; margin-top: 1.8em; }
   button { font-size: .95rem; padding: 9px 18px; margin: 4px 4px 4px 0; border-radius: 999px; border: 1px solid transparent; background: var(--primary); color: #fff; cursor: pointer; box-shadow: 0 6px 14px rgba(67,83,255,.25); }
   button.sub { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: none; }
   textarea { width: 100%; font-size: .95rem; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff; color: var(--ink); }
   .card { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 14px 18px; margin: 14px 0; box-shadow: 0 6px 18px rgba(64,60,140,.05); }
   .num { font-variant-numeric: tabular-nums; font-weight: 700; }
-  #lmOut, #xorOut, #bgOut { white-space: pre-wrap; word-break: break-word; background: var(--panel); border-radius: 14px; padding: 12px; min-height: 3em; }
-  input[type="text"] { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--ink); font-size: 1rem; }
+  #lmOut { white-space: pre-wrap; word-break: break-word; background: var(--panel); border-radius: 14px; padding: 12px; min-height: 3em; }
   canvas { width: 100%; height: 120px; background: var(--panel); border-radius: 14px; }
+  .bar { height: 12px; background: var(--panel); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--violet)); transition: width .3s; }
   small { color: var(--muted); }
   a { color: var(--primary); }
 </style>
 </head>
 <body>
 <div class="app">
-<div class="brand"><div class="logo">N</div><h1>nobunaga — スマホでAIを学習させる</h1></div>
-<p>このページは、<strong>あなたのスマホの中だけで</strong>AIが学習します。
-サーバーには何も送りません。アプリのインストールも不要です。
-学習のしくみは <a href="../how-to-train.md">学習ガイド</a> を先に読むと分かりやすいです。</p>
+<div class="brand"><div class="logo">N</div><h1>nobunaga — AIの学習</h1></div>
+<p>このページを開くと、<strong>あなたのスマホの中だけでAIの学習を自動で実施</strong>します。
+サーバーには何も送りません。進み具合は端末に自動保存され、次に開いたとき続きから学習します。
+学習のしくみは <a href="../how-to-train.md">学習ガイド</a> へ。</p>
 
-<h2>練習1: 一番小さい学習（XOR）</h2>
 <div class="card">
-  <p>4問のパズルをAIに解かせます。「学習開始」を押すと、間違いの点数（loss）が下がっていき、やがて全問正解になります。</p>
-  <button id="xorStart">学習開始</button>
-  <button id="xorReset" class="sub">最初から</button>
-  <p>繰り返し回数: <span class="num" id="xorStep">0</span> ／ loss: <span class="num" id="xorLoss">-</span></p>
-  <canvas id="xorGraph" width="640" height="120"></canvas>
-  <div id="xorOut">予測はここに表示されます</div>
-</div>
-
-<h2>練習2: ことばAIを学習させる</h2>
-<div class="card">
-  <p>下の文章が「教科書」です。<strong>自分の文章に書き換えて</strong>学習させることもできます。
-  学習すると、AIが文章の続きを書けるようになります。</p>
   <p>学習データの取得元:
     <label><input type="radio" name="src" value="own"> このリポジトリ</label>
     <label><input type="radio" name="src" value="upstream"> 元リポジトリ</label>
     <label><input type="radio" name="src" value="builtin"> 内蔵テキスト</label>
     <br><small id="srcInfo"></small>
   </p>
+  <p><small>教科書（学習させる文章）。書き換えると、その文章で学習し直します。</small></p>
   <textarea id="lmText" rows="8">人工知能は、人間の知能を機械で再現する技術である。機械学習は、データから規則を自動で学ぶ手法である。ニューラルネットワークは、脳の神経回路を模した計算モデルである。深層学習は、多層のニューラルネットワークを用いる手法である。言語モデルは、文章の次の単語を予測するモデルである。予測を繰り返すことで、文章を生成できる。小さなモデルから作り始めることが、理解への近道である。まず数えることから始める。次に学習させる。最後に大きなモデルへ進む。誰でも、自分のパソコンで、今日から始められる。学習とは、予測と答え合わせを繰り返すことである。間違いを少しずつ直すことで、モデルは賢くなる。データの質が、モデルの質を決める。良い文章で学べば、良い文章が書けるようになる。</textarea>
-  <p>
-    <button id="lmStart">学習開始</button>
-    <button id="lmStop" class="sub">止める</button>
-    <button id="lmGen" class="sub">文章を書かせる</button>
-  </p>
-  <p>学習回数: <span class="num" id="lmStep">0</span> ／ loss: <span class="num" id="lmLoss">-</span>
+  <p>状態: <span class="num" id="runState">準備中</span></p>
+  <div class="bar"><div id="runBar"></div></div>
+  <p>学習回数: <span class="num" id="lmStep">0</span> ／ <span class="num">3000</span>
+  ／ loss: <span class="num" id="lmLoss">-</span>
   ／ パラメータ数: <span class="num" id="lmParams">-</span></p>
   <canvas id="lmGraph" width="640" height="120"></canvas>
-  <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。数百〜数千回で文章らしくなります。スマホの発熱が気になったら「止める」を押してください（電池の消費も増えます）。</small></p>
-  <div id="lmOut">AIが書いた文章はここに表示されます</div>
-</div>
-
-<h2>練習3: 数えるだけの言語モデル（bigram）</h2>
-<div class="card">
-  <p>Step 2 のモデルです。学習といっても「ある文字の次に来る文字を<strong>数える</strong>」だけ。
-  練習2と同じ教科書を使います。練習2（ニューラルネット）との違いを比べてみてください。</p>
   <p>
-    <button id="bgBuild">数えて学習</button>
-    <button id="bgGen" class="sub">文章を書かせる</button>
+    <button id="runToggle">止める</button>
+    <button id="lmGen" class="sub">文章を書かせる</button>
   </p>
-  <p>文字の種類: <span class="num" id="bgVocab">-</span> ／ 数えた遷移: <span class="num" id="bgTotal">-</span>
-  ／ パラメータ数: <span class="num" id="bgParams">-</span></p>
-  <p>
-    <input id="bgInput" type="text" placeholder="単語を入力（例: 人工知能は）" autocomplete="off">
-    <button id="bgPredict" class="sub">次の文字を予測</button>
-  </p>
-  <div id="bgOut">「数えて学習」を押すと、予測と生成ができるようになります</div>
-</div>
-
-<h2>練習4: CSSを触って学ぶ</h2>
-<div class="card">
-  <p>AIの学習とは別に、Webの見た目を作る <strong>CSS</strong> も触って学べます。
-  ツマミを動かすと見た目とコードが同時に変わり、お題3つに挑戦できます。</p>
-  <p><a href="css.html"><button type="button">CSS練習を開く →</button></a></p>
-</div>
-
-<h2>練習5: Pythonを書いて学ぶ</h2>
-<div class="card">
-  <p>nobunaga 本体と同じ言語 <strong>Python</strong> を、ブラウザの中で実際に書いて実行できます
-  （本物の Python が端末内で動くので、サーバー送信はありません）。お題3つ付き。</p>
-  <p><a href="python.html"><button type="button">Python練習を開く →</button></a></p>
+  <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。スマホの発熱・電池消費が気になったら「止める」を押してください（進み具合は保存されています）。</small></p>
+  <div id="lmOut">学習が進むと、ここにAIが書いた文章を表示できます</div>
 </div>
 
 <p><a href="chat.html"><button type="button">学習したAIとおしゃべりする（chat UI）→</button></a></p>
@@ -103,6 +62,7 @@
 <script src="model.js"></script>
 <script>
 "use strict";
+const $ = (id) => document.getElementById(id);
 function drawGraph(canvas, hist, color) {
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -117,43 +77,66 @@ function drawGraph(canvas, hist, color) {
   ctx.stroke();
 }
 
-/* XOR */
-let xor = new XorNet(0), xorTimer = null, xorHist = [], xorSteps = 0;
-const $ = (id) => document.getElementById(id);
-function xorShow() {
-  $("xorStep").textContent = xorSteps;
-  $("xorOut").textContent = "予測: " + xor.X.map((x, i) =>
-    `[${x}] → ${xor.predict()[i].toFixed(3)}（正解 ${xor.Y[i][0]}）`).join("\n");
-}
-$("xorStart").onclick = () => {
-  if (xorTimer) return;
-  xorTimer = setInterval(() => {
-    let l = 0;
-    for (let i = 0; i < 50; i++) l = xor.trainStep(1.0);
-    xorSteps += 50; xorHist.push(l);
-    $("xorLoss").textContent = l.toFixed(4);
-    drawGraph($("xorGraph"), xorHist, "#d97706"); xorShow();
-    if (l < 0.001 || xorSteps >= 3000) { clearInterval(xorTimer); xorTimer = null; }
-  }, 30);
-};
-$("xorReset").onclick = () => {
-  clearInterval(xorTimer); xorTimer = null;
-  xor = new XorNet(0); xorHist = []; xorSteps = 0;
-  $("xorLoss").textContent = "-"; xorShow();
-};
-xorShow();
+/* 学習の実施 (自動開始・自動保存・自動再開)。保存形式は chat と共通 */
+const AUTO_KEY = "nobunaga_autolearn_v1";
+const TARGET = 3000, SAVE_EVERY = 150;
+let lm = null, timer = null, hist = [], rng = { s: 1234567 }, lastSaved = 0;
 
-/* CharLM */
-let lm = null, lmTimer = null, lmHist = [], lmRng = { s: 1234567 };
 function lmBuild() {
   lm = new CharLM($("lmText").value, {});
-  lmHist = []; lmRng = { s: 1234567 };
+  hist = []; rng = { s: 1234567 }; lastSaved = 0;
   $("lmParams").textContent = lm.paramCount().toLocaleString();
-  $("lmStep").textContent = "0"; $("lmLoss").textContent = "-";
+  showStep();
 }
-$("lmText").addEventListener("change", lmBuild);
-lmBuild();
-// 学習データの取得元 (フォーク対応): own = 今のリポジトリ / upstream = 元リポジトリ / builtin = 内蔵
+function showStep() {
+  $("lmStep").textContent = lm.step;
+  $("runBar").style.width = Math.min(100, (lm.step / TARGET) * 100) + "%";
+}
+function save() {
+  try {
+    localStorage.setItem(AUTO_KEY, JSON.stringify({ text: $("lmText").value, w: lm.exportWeights() }));
+    lastSaved = lm.step;
+  } catch (e) { /* 容量超過などは無視 */ }
+}
+function restore() {
+  try {
+    const raw = localStorage.getItem(AUTO_KEY);
+    if (!raw) return false;
+    const j = JSON.parse(raw);
+    if (j.text !== $("lmText").value) return false;
+    lm.importWeights(j.w);
+    lastSaved = lm.step;
+    showStep();
+    return lm.step > 0;
+  } catch (e) { return false; }
+}
+function stopRun(msg) {
+  if (timer) { clearInterval(timer); timer = null; }
+  $("runToggle").textContent = "再開する";
+  if (msg) $("runState").textContent = msg;
+}
+function startRun() {
+  if (timer || !lm) return;
+  if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
+  if (lm.step >= TARGET) { $("runState").textContent = "完了（目標 " + TARGET + " 回に到達）"; stopRun("完了（目標 " + TARGET + " 回に到達）"); return; }
+  $("runToggle").textContent = "止める";
+  $("runState").textContent = "学習中…";
+  // 小さいバッチで区切り、画面操作が固まらないようにする
+  timer = setInterval(() => {
+    const l = lm.trainStep(8, 0.01, rng);
+    hist.push(l);
+    $("lmLoss").textContent = l.toFixed(3);
+    showStep();
+    drawGraph($("lmGraph"), hist, "#2563eb");
+    if (lm.step - lastSaved >= SAVE_EVERY) save();
+    if (lm.step >= TARGET) { save(); stopRun("完了（目標 " + TARGET + " 回に到達、保存済み）"); }
+  }, 80);
+}
+$("runToggle").onclick = () => { timer ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
+$("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
+$("lmText").addEventListener("change", () => { stopRun("教科書が変更されました"); lmBuild(); startRun(); });
+
+/* 学習データの取得元 (フォーク対応) */
 const UPSTREAM = { owner: "shortcut-guide", repo: "nobunaga" };
 const BUILTIN_TEXT = $("lmText").value;
 function detectRepo() {
@@ -171,13 +154,19 @@ async function loadCorpus() {
   const isUp = here && here.owner === UPSTREAM.owner && here.repo === UPSTREAM.repo;
   $("srcInfo").textContent = "開いている場所: " + (here ? here.owner + "/" + here.repo + (isUp ? " (元リポジトリ)" : " (フォークと判定)") : "ローカル/不明") +
     " ／ 取得元: " + (src === "own" ? "このリポジトリ" : src === "upstream" ? "元リポジトリ" : "内蔵テキスト");
-  if (src === "builtin") { $("lmText").value = BUILTIN_TEXT; lmBuild(); return; }
-  const url = src === "own" ? "data/corpus_ai.txt"
-    : "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/corpus_ai.txt";
-  try {
-    const r = await fetch(url, { cache: "no-store" });
-    if (r.ok) { $("lmText").value = (await r.text()).trim(); lmBuild(); }
-  } catch (e) { /* 読めなければ現在のテキストのまま */ }
+  stopRun("読み込み中…");
+  if (src === "builtin") { $("lmText").value = BUILTIN_TEXT; lmBuild(); }
+  else {
+    const url = src === "own" ? "data/corpus_ai.txt"
+      : "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/corpus_ai.txt";
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (r.ok) { $("lmText").value = (await r.text()).trim(); }
+    } catch (e) { /* 読めなければ現在のテキストのまま */ }
+    lmBuild();
+  }
+  if (restore()) $("runState").textContent = "前回の続きから学習します（" + lm.step + " 回まで学習済み）";
+  startRun();
 }
 (function initSource() {
   const saved = localStorage.getItem("nobunaga_data_source") || "own";
@@ -185,48 +174,9 @@ async function loadCorpus() {
   if (el) el.checked = true;
   document.querySelectorAll('input[name="src"]').forEach((r) =>
     r.addEventListener("change", () => { localStorage.setItem("nobunaga_data_source", currentSource()); loadCorpus(); }));
+  lmBuild();
   loadCorpus();
 })();
-$("lmStart").onclick = () => {
-  if (lmTimer) return;
-  if (lm && lm.ids.length && $("lmText").value !== lm._src) { /* rebuild below */ }
-  lm._src = $("lmText").value;
-  if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
-  // 小さいバッチで区切り、画面操作が固まらないようにする (chat と同じ対策)
-  lmTimer = setInterval(() => {
-    const l = lm.trainStep(8, 0.01, lmRng);
-    lmHist.push(l);
-    $("lmStep").textContent = lm.step;
-    $("lmLoss").textContent = l.toFixed(3);
-    drawGraph($("lmGraph"), lmHist, "#2563eb");
-  }, 80);
-};
-$("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; };
-$("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
-
-// ---- 練習3: bigram (数えるだけの言語モデル) ----
-let bg = null;
-$("bgBuild").onclick = () => {
-  bg = new BigramLM($("lmText").value);
-  $("bgVocab").textContent = bg.V;
-  $("bgTotal").textContent = bg.total;
-  $("bgParams").textContent = bg.params().toLocaleString();
-  $("bgOut").textContent = "数え終わりました。単語を入力して「次の文字を予測」か、「文章を書かせる」を押してみてください。";
-};
-$("bgPredict").onclick = () => {
-  if (!bg) { $("bgOut").textContent = "先に「数えて学習」を押してください。"; return; }
-  const text = $("bgInput").value.trim();
-  if (!text) { $("bgOut").textContent = "単語を入力してください。"; return; }
-  const last = [...text].pop();
-  const top = bg.predictTop(last, 5);
-  $("bgOut").textContent = top.length
-    ? "「" + last + "」の次に来る文字の予測（教科書で数えた割合）:\n" + top.map((x) => "・" + x.ch + " … " + (x.p * 100).toFixed(0) + "%（" + x.n + "回）").join("\n")
-    : "「" + last + "」は教科書に無い文字か、次が記録されていません。";
-};
-$("bgGen").onclick = () => {
-  if (!bg) { $("bgOut").textContent = "先に「数えて学習」を押してください。"; return; }
-  $("bgOut").textContent = bg.generate(120, $("bgInput").value.trim());
-};
 </script>
 </div>
 </body>
