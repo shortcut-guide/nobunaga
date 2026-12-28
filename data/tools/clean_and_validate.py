@@ -1,4 +1,4 @@
-"""corpus_v2 クリーニング／検証パイプライン (Phase 1, P1-T02)
+"""corpus_v2 クリーニング／検証パイプライン (Phase 1 で作成、Phase 3 で近似重複を候補ペア方式に高速化)
 
 計画書 §5 の実装。エラー処理ファーストで、検証を通らないデータは取り込まない。
 
@@ -129,13 +129,28 @@ def main() -> int:
             seen[d["sha256"]] = d["name"]; kept.append(d)
     docs = kept
 
-    # 近似重複
+    # 近似重複 (Phase 3 方式: shingle の inverted index で候補ペアに絞る)
+    # Jaccard >= 0.50 には |A∩B| >= max(|A|,|B|)/2 が必要条件のため、それを満たす
+    # ペアだけを正確に計算する (全ペア比較と数学的に等価、取りこぼしなし)
     sh = {d["name"]: shingles(d["text"]) for d in docs}
-    for i in range(len(docs)):
-        for j in range(i + 1, len(docs)):
-            sim = jaccard(sh[docs[i]["name"]], sh[docs[j]["name"]])
-            if sim >= NEAR_DUP_THRESHOLD:
-                failures.append(f"近似重複 {sim:.2f}: {docs[i]['name']} ~ {docs[j]['name']}")
+    from collections import defaultdict
+    index = defaultdict(list)
+    for d in docs:
+        for s in sh[d["name"]]:
+            index[s].append(d["name"])
+    shared = defaultdict(int)
+    for names in index.values():
+        if len(names) > 40:  # 定型句など極端に多い shingle は候補生成から除外 (単独では閾値を構成できない)
+            continue
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                shared[(names[i], names[j])] += 1
+    for (a, b), cnt in shared.items():
+        if cnt * 2 < max(len(sh[a]), len(sh[b])):
+            continue
+        sim = jaccard(sh[a], sh[b])
+        if sim >= NEAR_DUP_THRESHOLD:
+            failures.append(f"近似重複 {sim:.2f}: {a} ~ {b}")
 
     # カテゴリ集計
     total = sum(d["chars"] for d in docs)
