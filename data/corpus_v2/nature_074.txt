@@ -1,0 +1,28 @@
+サクラ節 sect. Cargentiella (sect. Pseudocerasus)
+ヤマザクラ群 - ヤマザクラ、オオヤマザクラ、カスミザクラ、オオシマザクラ など
+エドヒガン群 - エドヒガン など
+マメザクラ群 - マメザクラ など
+チョウジザクラ群 - チョウジザクラ など
+カンヒザクラ群 - カンヒザクラ など
+サトザクラグループ（雑種からなる群）
+ミザクラ節 sect. Cerasus
+ミザクラ群 - セイヨウミザクラ など
+ミヤマザクラ節 sect. Phyllomahaleb
+ミヤマザクラ群 - ミヤマザクラ など
+ロボペタルム節 sect. Lobopetalum
+カラミザクラ群 - カラミザクラ など
+サクラ属であり、やはり名前に「サクラ」と付くイヌザクラ、ウワミズザクラなどはウワミズザクラ亜属 subg. Padus（もしくはウワミズザクラ属 Padus）であり、サクラ亜属ではない。
+かつてはニワザクラ、ユスラウメなどを含むユスラウメ節 sect. Microcerasus もサクラ亜属とされたが、Krüssmann (1978) によりニワウメ亜属 subg. Lithocerasus に分離された。分子系統からは、ニワウメ亜属はサクラ亜属とは別系統であり、しかもスモモ亜属/モモ亜属 Prunus/Amygdalus alliance 内に分散した多系統という結果が出ている。ただし、サクラ亜属をサクラ節 sect. Cerasus（通常のサクラ亜属）とニワウメ節 sect. Lithocerasus（ニワウメ亜属とウワミズザクラ亜属?）に分ける資料もある。
+日本に自生する野生種
+日本に自生するサクラのうち、現在の生物学上で独立した野生種（species）と認められるのは次の11種、もしくはカンヒザクラを除いた10種である。このうちクマノザクラは2018年に発見された種で、オオシマザクラ以来約100年ぶりに発見されたサクラの基本野生種である。日本人は歴史的にこれらの野生種とその種間雑種からサトザクラ群に代表される少なくとも200品種以上（分類によっては600品種以上、または800品種）の栽培品種などを生み出して花見に利用してきたのである。Cerasus での学名のほかに Prunus に分類にした場合に Cerasus と別の学名がある場合はその一部の主なものを P. の略表記で記載した。
+オオシマザクラ (Cerasus speciosa, P. lannesiana var. speciosa) - 日本固有種
+ヤマザクラ (Cerasus jamasakura) - 日本固有種
+オオヤマザクラ (Cerasus sargentii)
+カスミザクラ (Cerasus laveilleana, P. verecunda)
+エドヒガン (Cerasus spachiana, Cerasus itosakura, P. pendula f.ascendens, P. subhirtella var. ascendens)
+マメザクラ (Cerasus incisa) - 日本固有種
+タカネザクラ (Cerasus nipponica)
+チョウジザクラ (Cerasus apetala) - 日本固有種
+ミヤマザクラ (Cerasus maximowiczii)
+クマノザクラ (Cerasus kumanoensis) - 日本固有種
+カンヒザクラ (Cerasus campanulata) - 人為的に持ち込まれて野生化した疑義あり
