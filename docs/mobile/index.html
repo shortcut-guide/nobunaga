@@ -34,6 +34,7 @@
 学習のしくみは <a href="../how-to-train.md">学習ガイド</a> へ。</p>
 
 <div class="card">
+  <p><button id="autoBtn" style="font-size:1.05rem; padding:12px 28px;">自動学習を開始する</button></p>
   <p>学習データの取得元:
     <label><input type="radio" name="src" value="own"> このリポジトリ</label>
     <label><input type="radio" name="src" value="upstream"> 元リポジトリ</label>
@@ -53,7 +54,6 @@
   <div id="evLog" style="font-size:.85rem; color:var(--muted); white-space:pre-wrap;"></div>
   <canvas id="lmGraph" width="640" height="120"></canvas>
   <p>
-    <button id="runToggle">止める</button>
     <button id="lmGen" class="sub">文章を書かせる</button>
   </p>
   <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。スマホの発熱・電池消費が気になったら「止める」を押してください（進み具合は保存されています）。</small></p>
@@ -136,7 +136,7 @@ function showEval(record) {
 }
 function stopRun(msg) {
   if (timer) { clearInterval(timer); timer = null; }
-  $("runToggle").textContent = "再開する";
+  $("autoBtn").textContent = "自動学習を開始する";
   if (msg) $("runState").textContent = msg;
   showEval();
 }
@@ -144,7 +144,7 @@ function startRun() {
   if (timer || !lm) return;
   if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
   if (lm.step >= TARGET) { $("runState").textContent = "完了（目標 " + TARGET + " 回に到達）"; stopRun("完了（目標 " + TARGET + " 回に到達）"); return; }
-  $("runToggle").textContent = "止める";
+  $("autoBtn").textContent = "自動学習を止める";
   $("runState").textContent = "学習中…";
   // 小さいバッチで区切り、画面操作が固まらないようにする
   timer = setInterval(() => {
@@ -158,7 +158,7 @@ function startRun() {
     if (lm.step >= TARGET) { save(); stopRun("完了（目標 " + TARGET + " 回に到達、保存済み）"); }
   }, 80);
 }
-$("runToggle").onclick = () => { timer ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
+$("autoBtn").onclick = () => { timer ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
 $("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
 $("lmText").addEventListener("change", () => { stopRun("教科書が変更されました"); lmBuild(); startRun(); });
 
