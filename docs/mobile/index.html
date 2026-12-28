@@ -52,6 +52,7 @@
   ／ 次文字正解率 <span class="num" id="evTop1">-</span>（目標 50% 以上）
   <br><small>評価方法と各学習の合格ラインは <a href="../evaluation.md">評価基準</a> を参照。学習中は300回ごとに自動で評価し、状態を確認します。</small></p>
   <div id="evLog" style="font-size:.85rem; color:var(--muted); white-space:pre-wrap;"></div>
+  <p><small id="ghState">GitHub登録: -</small></p>
   <canvas id="lmGraph" width="640" height="120"></canvas>
   <p>
     <button id="lmGen" class="sub">文章を書かせる</button>
@@ -139,6 +140,7 @@ function stopRun(msg) {
   $("autoBtn").textContent = "自動学習を開始する";
   if (msg) $("runState").textContent = msg;
   showEval();
+  ghRegister();
 }
 function startRun() {
   if (timer || !lm) return;
@@ -155,10 +157,67 @@ function startRun() {
     drawGraph($("lmGraph"), hist, "#2563eb");
     if (lm.step - lastSaved >= SAVE_EVERY) save();
     if (lm.step - lastEvalStep >= EVAL_EVERY) showEval(true);
+    if (lm.step - lastGhStep >= GH_EVERY) ghRegister();
     if (lm.step >= TARGET) { save(); stopRun("完了（目標 " + TARGET + " 回に到達、保存済み）"); }
   }, 80);
 }
 $("autoBtn").onclick = () => { timer ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
+
+/* 学習記録の GitHub 登録 (重み + 評価ログ)。PAT は chat と共通 (端末内のみ) */
+const GH_LOG_PATH = "docs/mobile/data/training_log.json";
+const GH_W_PATH = "docs/mobile/data/model_weights.json";
+const GH_EVERY = 600; // GitHub 登録の間隔 (回)
+let lastGhStep = 0, ghBusy = false;
+function ghRepo() { return here || UPSTREAM; }
+function b64encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(bin);
+}
+function b64decode(b64) {
+  const bytes = Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+async function ghApi(path, method, body) {
+  const pat = localStorage.getItem("nobunaga_pat") || "";
+  if (!pat) return null;
+  const { owner, repo } = ghRepo();
+  const res = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/contents/" + path, {
+    method: method || "GET",
+    headers: { "Authorization": "Bearer " + pat, "Accept": "application/vnd.github+json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok) throw new Error("GitHub API " + res.status);
+  return res.json();
+}
+async function ghRegister() {
+  const pat = localStorage.getItem("nobunaga_pat") || "";
+  if (!pat) {
+    $("ghState").textContent = "GitHub登録: PAT未設定のため未登録（chat 画面の「3. GitHubに保存する」でPATを設定すると、この端末の学習記録が自動で登録されます）";
+    return;
+  }
+  if (ghBusy || !lm || lm.step === lastGhStep) return;
+  ghBusy = true;
+  try {
+    const ev = lm.evaluate($("lmText").value);
+    let log = { version: 1, entries: [] };
+    let curLog = null;
+    try {
+      curLog = await ghApi(GH_LOG_PATH);
+      if (curLog && curLog.content) log = JSON.parse(b64decode(curLog.content));
+    } catch (e) { /* ログが無ければ新規作成 */ }
+    log.entries.push({ at: new Date().toISOString(), step: lm.step, ppl: ev ? +ev.ppl.toFixed(2) : null, top1: ev ? +ev.top1.toFixed(3) : null });
+    log.entries = log.entries.slice(-200);
+    await ghApi(GH_LOG_PATH, "PUT", { message: "mobile: register training record (step " + lm.step + ")", content: b64encode(JSON.stringify(log, null, 1)), sha: curLog ? curLog.sha : undefined });
+    const curW = await ghApi(GH_W_PATH).catch(() => null);
+    await ghApi(GH_W_PATH, "PUT", { message: "mobile: register trained weights (step " + lm.step + ")", content: b64encode(JSON.stringify(lm.exportWeights($("lmText").value))), sha: curW ? curW.sha : undefined });
+    lastGhStep = lm.step;
+    $("ghState").textContent = "GitHub登録: step " + lm.step + " の記録と重みを登録済み（" + new Date().toLocaleTimeString() + "）";
+  } catch (e) {
+    $("ghState").textContent = "GitHub登録: 失敗（" + e.message + "）。学習は継続しています";
+  } finally { ghBusy = false; }
+}
 $("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
 $("lmText").addEventListener("change", () => { stopRun("教科書が変更されました"); lmBuild(); startRun(); });
 
