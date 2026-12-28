@@ -223,4 +223,48 @@ class CharLM {
   }
 }
 
-if (typeof module !== "undefined") module.exports = { XorNet, CharLM };
+// Step 2: bigram — 「次の文字を数えるだけ」の最小言語モデル
+class BigramLM {
+  constructor(text) {
+    this.chars = [...new Set(text)].sort();
+    this.stoi = new Map(this.chars.map((c, i) => [c, i]));
+    this.V = this.chars.length;
+    this.counts = Array.from({ length: this.V }, () => new Array(this.V).fill(0));
+    const ids = [...text].map((c) => this.stoi.get(c));
+    this.total = Math.max(0, ids.length - 1);
+    for (let i = 0; i + 1 < ids.length; i++) this.counts[ids[i]][ids[i + 1]]++;
+  }
+  params() { return this.V * this.V; }
+  predictTop(ch, k = 5) {
+    const id = this.stoi.get(ch);
+    if (id === undefined) return [];
+    const row = this.counts[id];
+    const sum = row.reduce((a, b) => a + b, 0);
+    if (!sum) return [];
+    return row.map((c, i) => ({ ch: this.chars[i], p: c / sum, n: c }))
+      .filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, k);
+  }
+  generate(n = 120, seedText = "") {
+    let cur = -1;
+    for (const c of [...seedText].reverse()) if (this.stoi.has(c)) { cur = this.stoi.get(c); break; }
+    if (cur < 0) { // 最もよく出る文字から開始
+      let best = -1;
+      this.counts.forEach((row, i) => { const s = row.reduce((a, b) => a + b, 0); if (s > best) { best = s; cur = i; } });
+    }
+    let s = 246813579;
+    const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+    const out = [this.chars[cur]];
+    for (let i = 1; i < n; i++) {
+      const row = this.counts[cur];
+      const sum = row.reduce((a, b) => a + b, 0);
+      if (!sum) break;
+      let r = rnd() * sum, pick = cur;
+      for (let v = 0; v < this.V; v++) { r -= row[v]; if (r <= 0) { pick = v; break; } }
+      out.push(this.chars[pick]); cur = pick;
+      if (this.chars[pick] === "。") { /* 文末でも少し続ける */ }
+    }
+    return out.join("");
+  }
+}
+
+if (typeof module !== "undefined") module.exports = { XorNet, CharLM, BigramLM };

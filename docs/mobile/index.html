@@ -19,7 +19,8 @@
   textarea { width: 100%; font-size: .95rem; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff; color: var(--ink); }
   .card { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 14px 18px; margin: 14px 0; box-shadow: 0 6px 18px rgba(64,60,140,.05); }
   .num { font-variant-numeric: tabular-nums; font-weight: 700; }
-  #lmOut, #xorOut { white-space: pre-wrap; word-break: break-word; background: var(--panel); border-radius: 14px; padding: 12px; min-height: 3em; }
+  #lmOut, #xorOut, #bgOut { white-space: pre-wrap; word-break: break-word; background: var(--panel); border-radius: 14px; padding: 12px; min-height: 3em; }
+  input[type="text"] { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--ink); font-size: 1rem; }
   canvas { width: 100%; height: 120px; background: var(--panel); border-radius: 14px; }
   small { color: var(--muted); }
   a { color: var(--primary); }
@@ -63,6 +64,23 @@
   <canvas id="lmGraph" width="640" height="120"></canvas>
   <p><small>loss が下がるほど「次の文字を当てられる」ようになっています。数百〜数千回で文章らしくなります。スマホの発熱が気になったら「止める」を押してください（電池の消費も増えます）。</small></p>
   <div id="lmOut">AIが書いた文章はここに表示されます</div>
+</div>
+
+<h2>練習3: 数えるだけの言語モデル（bigram）</h2>
+<div class="card">
+  <p>Step 2 のモデルです。学習といっても「ある文字の次に来る文字を<strong>数える</strong>」だけ。
+  練習2と同じ教科書を使います。練習2（ニューラルネット）との違いを比べてみてください。</p>
+  <p>
+    <button id="bgBuild">数えて学習</button>
+    <button id="bgGen" class="sub">文章を書かせる</button>
+  </p>
+  <p>文字の種類: <span class="num" id="bgVocab">-</span> ／ 数えた遷移: <span class="num" id="bgTotal">-</span>
+  ／ パラメータ数: <span class="num" id="bgParams">-</span></p>
+  <p>
+    <input id="bgInput" type="text" placeholder="単語を入力（例: 人工知能は）" autocomplete="off">
+    <button id="bgPredict" class="sub">次の文字を予測</button>
+  </p>
+  <div id="bgOut">「数えて学習」を押すと、予測と生成ができるようになります</div>
 </div>
 
 <p><a href="chat.html"><button type="button">学習したAIとおしゃべりする（chat UI）→</button></a></p>
@@ -171,6 +189,30 @@ $("lmStart").onclick = () => {
 };
 $("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; };
 $("lmGen").onclick = () => { $("lmOut").textContent = lm.generate(200, 0.8); };
+
+// ---- 練習3: bigram (数えるだけの言語モデル) ----
+let bg = null;
+$("bgBuild").onclick = () => {
+  bg = new BigramLM($("lmText").value);
+  $("bgVocab").textContent = bg.V;
+  $("bgTotal").textContent = bg.total;
+  $("bgParams").textContent = bg.params().toLocaleString();
+  $("bgOut").textContent = "数え終わりました。単語を入力して「次の文字を予測」か、「文章を書かせる」を押してみてください。";
+};
+$("bgPredict").onclick = () => {
+  if (!bg) { $("bgOut").textContent = "先に「数えて学習」を押してください。"; return; }
+  const text = $("bgInput").value.trim();
+  if (!text) { $("bgOut").textContent = "単語を入力してください。"; return; }
+  const last = [...text].pop();
+  const top = bg.predictTop(last, 5);
+  $("bgOut").textContent = top.length
+    ? "「" + last + "」の次に来る文字の予測（教科書で数えた割合）:\n" + top.map((x) => "・" + x.ch + " … " + (x.p * 100).toFixed(0) + "%（" + x.n + "回）").join("\n")
+    : "「" + last + "」は教科書に無い文字か、次が記録されていません。";
+};
+$("bgGen").onclick = () => {
+  if (!bg) { $("bgOut").textContent = "先に「数えて学習」を押してください。"; return; }
+  $("bgOut").textContent = bg.generate(120, $("bgInput").value.trim());
+};
 </script>
 </div>
 </body>
