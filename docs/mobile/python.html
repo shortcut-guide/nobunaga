@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nobunaga — Python練習</title>
+<style>
+  :root { --accent:#4353ff; --ink:#1e2440; --muted:#6b7194; --line:#e6e7f2; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px 14px 48px; font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; color:var(--ink);
+    background: linear-gradient(160deg,#fdeaff 0%,#e3f0ff 45%,#eafff3 100%); min-height:100vh; }
+  .sheet { max-width:640px; margin:0 auto; background:#fff; border-radius:24px; padding:22px 18px 26px; box-shadow:0 12px 32px rgba(67,83,255,.10); }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .logo { width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,var(--accent),#8b5cf6);
+    color:#fff; font-weight:800; font-size:1.25rem; display:flex; align-items:center; justify-content:center; }
+  h1 { font-size:1.05rem; margin:0; }
+  h2 { font-size:1rem; margin:22px 0 8px; }
+  p { line-height:1.7; color:var(--muted); font-size:.92rem; }
+  .card { border:1px solid var(--line); border-radius:16px; padding:14px; margin:10px 0; }
+  button { background:linear-gradient(135deg,var(--accent),#7c5cff); color:#fff; border:none; border-radius:999px;
+    padding:10px 18px; font-size:.95rem; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.sub { background:#fff; color:var(--accent); border:1.5px solid var(--accent); }
+  textarea { width:100%; min-height:150px; border:1px solid var(--line); border-radius:12px; padding:10px;
+    font-family: ui-monospace, Menlo, monospace; font-size:.88rem; color:var(--ink); background:#fbfbff; }
+  pre { background:#141830; color:#d7ffe0; border-radius:12px; padding:12px; font-size:.85rem; overflow-x:auto;
+    white-space:pre-wrap; min-height:3em; }
+  .task { display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+  .task:last-child { border-bottom:none; }
+  .mark { font-weight:700; color:var(--muted); min-width:1.4em; text-align:center; }
+  .task.done .mark { color:#16a34a; }
+  .task.done .tname { color:var(--muted); text-decoration:line-through; }
+  #progress { font-weight:700; }
+  #celebrate { display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:12px; margin-top:10px; }
+  code { background:#f4f5fb; border-radius:6px; padding:1px 5px; font-size:.86em; }
+  a.back { color:var(--accent); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="brand"><div class="logo">N</div><h1>nobunaga — Pythonを書いて学ぶ</h1></div>
+  <p>このページでは <strong>本物の Python</strong> がブラウザの中で動きます（Pyodide という仕組みで、
+  サーバーには何も送りません）。nobunaga 本体の Step 1〜6 も Python で書かれています。</p>
+  <p>まず「Pythonを準備する」を押してください（初回だけ数十秒かかります）。</p>
+
+  <h2>コードを書いて実行</h2>
+  <div class="card">
+    <p><button id="pyLoad">Pythonを準備する</button> <span id="pyState">未準備</span></p>
+    <textarea id="pyCode" spellcheck="false"># 例: まずは表示してみよう
+print("こんにちは、nobunaga")
+
+# 計算もできます
+print(7 * 8)
+</textarea>
+    <p><button id="pyRun" disabled>実行する</button></p>
+    <label style="font-size:.85rem;">出力</label>
+    <pre id="pyOut">（ここに結果が出ます）</pre>
+  </div>
+
+  <h2>お題（3つ）</h2>
+  <div class="card">
+    <div class="task" id="t1"><span class="mark">○</span><span class="tname"><code>print</code> で「こんにちは、nobunaga」と表示する</span></div>
+    <div class="task" id="t2"><span class="mark">○</span><span class="tname">変数を使って 7 × 8 の答え「56」を表示する</span></div>
+    <div class="task" id="t3"><span class="mark">○</span><span class="tname"><code>for</code> ループで 1 から 5 までの合計「15」を表示する</span></div>
+    <p>達成: <span id="progress">0 / 3</span>（実行するたびに自動判定します）</p>
+    <div id="celebrate">🎉 全お題クリア！ print・変数・ループという Python の入口3つを体験できました。次は PC で nobunaga の Step 1（XOR）を動かしてみましょう。</div>
+  </div>
+
+  <p><a class="back" href="index.html">← 学習トップへ戻る</a></p>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let pyodide = null;
+const done = { t1: false, t2: false, t3: false };
+
+function refreshProgress() {
+  let n = 0;
+  for (const k of ["t1", "t2", "t3"]) {
+    $(k).classList.toggle("done", done[k]);
+    $(k).querySelector(".mark").textContent = done[k] ? "✓" : "○";
+    if (done[k]) n++;
+  }
+  $("progress").textContent = n + " / 3";
+  $("celebrate").style.display = n === 3 ? "block" : "none";
+}
+
+$("pyLoad").onclick = async () => {
+  $("pyLoad").disabled = true;
+  $("pyState").textContent = "読み込み中…";
+  try {
+    pyodide = await loadPyodide();
+    $("pyState").textContent = "準備OK（Python " + pyodide.runPython("import sys; sys.version.split()[0]") + "）";
+    $("pyRun").disabled = false;
+  } catch (e) {
+    $("pyState").textContent = "読み込みに失敗しました（通信環境を確認してください）";
+    $("pyLoad").disabled = false;
+  }
+};
+
+$("pyRun").onclick = async () => {
+  if (!pyodide) return;
+  const code = $("pyCode").value;
+  let buf = "";
+  pyodide.setStdout({ batched: (s) => { buf += s + "\n"; } });
+  pyodide.setStderr({ batched: (s) => { buf += s + "\n"; } });
+  try {
+    await pyodide.runPythonAsync(code);
+  } catch (e) {
+    buf += String(e.message || e).split("\n").slice(-4).join("\n") + "\n";
+  }
+  $("pyOut").textContent = buf || "（出力なし）";
+  // お題の自動判定（出力ベース）
+  const lines = buf.split("\n").map((s) => s.trim());
+  if (lines.includes("こんにちは、nobunaga")) done.t1 = true;
+  if (lines.includes("56") && /[a-zA-Z_]\w*\s*=/.test(code)) done.t2 = true;
+  if (lines.includes("15") && /\bfor\b/.test(code)) done.t3 = true;
+  refreshProgress();
+};
+</script>
+</body>
+</html>
