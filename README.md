@@ -7,15 +7,22 @@
 
 ## 始め方（3分）
 
+主言語は **Rust**（2026-12-28 に Python／JavaScript から切替。ML フレームワークも
+行列ライブラリも使わず、外部クレート依存ゼロで全部手書き）。
+
 ```bash
 git clone https://github.com/shortcut-guide/nobunaga.git
-cd nobunaga
-python3 01_numpy_nn/train_xor.py     # 依存は numpy だけ
-cd 02_bigram_lm && python3 bigram.py
+cd nobunaga/rust
+cargo build --release
+./target/release/step1_xor                      # Step 1: XOR
+./target/release/step2_bigram ../data/sample.txt # Step 2: bigram
 ```
 
-必要なもの: Python 3.10+ / numpy のみ。それ以外は各ステップで追加する。
-（Step 3 は PyTorch が必要: `pip install torch --index-url https://download.pytorch.org/whl/cpu`）
+必要なもの: Rust（stable）のみ。詳細は [`rust/README.md`](rust/README.md) と
+移行報告書 [`docs/rust-migration-report.md`](docs/rust-migration-report.md) を参照。
+
+Python／JS 版は「切替前の参照実装（legacy）」として各フォルダに残してある
+（`01_numpy_nn/` 〜 `06_finetune/`、`docs/mobile/`）。数値の比較検証に使う。
 
 ## ロードマップ
 
@@ -31,6 +38,9 @@ cd 02_bigram_lm && python3 bigram.py
 全6ステップ完走。ここから先は「データをもっと増やす」「評価をもっと厳密にする」など、各自の実験フェーズ。
 
 ## スマホで試す（ブラウザ版）
+
+Rust 版は `docs/mobile-rust/`（Rust → WebAssembly、学習・生成・重みの保存/復元つき）。
+検証が済むまでは既存の JS 版を正とする。
 
 GitHub Pages で公開している学習デモと chat UI は、スマホのブラウザ内だけで学習が動く（`docs/mobile/`）。
 

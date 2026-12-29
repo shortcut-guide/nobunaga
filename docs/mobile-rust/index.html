@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nobunaga スマホ版（Rust/WASM）</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; line-height: 1.6; }
+  button { padding: 8px 14px; margin: 4px 4px 4px 0; font-size: 16px; }
+  #log { white-space: pre-wrap; background: #f4f4f4; padding: 12px; border-radius: 8px; }
+  #gen { white-space: pre-wrap; background: #eef6ff; padding: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>nobunaga スマホ版（Rust / WebAssembly）</h1>
+<p>
+  JS 版（<code>docs/mobile/</code>）と同じ CharLM（context 3 / 埋め込み 24 /
+  隠れ 128、tanh MLP、Adam）を Rust で実装し、WebAssembly 化したもの。
+  学習も生成もブラウザ内だけで動く（サーバ送信なし）。
+</p>
+<p id="status">WASM を読み込み中…</p>
+<button id="train" disabled>学習する（+300回）</button>
+<button id="auto" disabled>自動学習 ON/OFF</button>
+<button id="gen" disabled>文章を生成</button>
+<button id="save" disabled>重みを保存</button>
+<button id="load" disabled>重みを復元</button>
+<h2>学習のようす</h2>
+<div id="log"></div>
+<h2>生成した文章</h2>
+<div id="gen"></div>
+<script type="module">
+const status = document.getElementById("status");
+const log = document.getElementById("log");
+const genBox = document.getElementById("gen");
+let ex, mem, autoTimer = null;
+
+const wasmUrl = "../../rust/target/wasm32-unknown-unknown/release/nobunaga_mobile_wasm.wasm";
+// 開発時は上記パス、Pages 配信時は wasm をこのフォルダへコピーして配置すること
+const { instance } = await WebAssembly.instantiateStreaming(fetch(wasmUrl), {}).catch(async () => {
+  const res = await fetch(wasmUrl);
+  return WebAssembly.instantiate(await res.arrayBuffer(), {});
+});
+ex = instance.exports;
+mem = ex.memory;
+const vocab = ex.charlm_init();
+status.textContent = `準備完了：語彙 ${vocab} 文字 / パラメータ ${ex.charlm_param_count()}`;
+for (const id of ["train", "auto", "gen", "save", "load"]) {
+  document.getElementById(id).disabled = false;
+}
+function showLoss(loss) {
+  log.textContent = `ステップ ${ex.charlm_step()} / loss ${loss.toFixed(4)}\n` + log.textContent.slice(0, 2000);
+}
+document.getElementById("train").onclick = () => showLoss(ex.charlm_train(300));
+document.getElementById("auto").onclick = () => {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  else { autoTimer = setInterval(() => showLoss(ex.charlm_train(30)), 100); }
+};
+document.getElementById("gen").onclick = () => {
+  const n = ex.charlm_generate(80);
+  genBox.textContent = new TextDecoder().decode(new Uint8Array(mem.buffer, ex.charlm_gen_ptr(), n));
+};
+document.getElementById("save").onclick = () => {
+  const n = ex.charlm_save_weights();
+  const bytes = new Uint8Array(mem.buffer, ex.charlm_weights_ptr(), n).slice();
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  localStorage.setItem("nobunaga_rust_weights", btoa(bin));
+  status.textContent = `重みを保存した（${n} バイト、localStorage）`;
+};
+document.getElementById("load").onclick = () => {
+  const s = localStorage.getItem("nobunaga_rust_weights");
+  if (!s) { status.textContent = "保存された重みがない"; return; }
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const ptr = ex.charlm_scratch(bytes.length);
+  new Uint8Array(mem.buffer, ptr, bytes.length).set(bytes);
+  status.textContent = ex.charlm_load_weights(bytes.length) === 1 ? "重みを復元した" : "重みの復元に失敗した";
+};
+</script>
+</body>
+</html>

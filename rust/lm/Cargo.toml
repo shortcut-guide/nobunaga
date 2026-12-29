@@ -1,0 +1,10 @@
+[package]
+name = "nobunaga-lm"
+version = "0.1.0"
+edition = "2021"
+description = "nobunaga Rust版: 依存クレートなしで手書きしたNN/BPE/Transformer"
+license = "MIT"
+
+[lib]
+name = "nobunaga_lm"
+path = "src/lib.rs"
