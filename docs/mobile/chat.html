@@ -28,6 +28,9 @@
   #userInput { flex: 1; font-size: 1rem; padding: 10px 14px; border: none; background: transparent; color: var(--ink); outline: none; }
   #sendBtn { width: 44px; height: 44px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; flex: none; }
   #sendBtn svg { width: 20px; height: 20px; }
+  .note { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .88rem; }
+  .note .noteTitle { font-weight: 700; color: var(--violet); }
+  .note .fixed { background: var(--panel); border-radius: 10px; padding: 6px 10px; margin-top: 4px; }
   .num { font-variant-numeric: tabular-nums; font-weight: 700; }
   small { color: var(--muted); }
   input[type="text"], input[type="password"] { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: #fff; color: var(--ink); }
@@ -57,12 +60,14 @@
   <p>
     <label><input type="checkbox" id="autoLearn" checked> 自動学習（開いたら自動で学習し、進み具合をこの端末に自動保存。次に開いたとき続きから学習します）</label><br>
     <span id="autoState">自動学習: 待機中</span><br>
+    <span id="corrState">修正文コーパス: 読み込み中…</span><br>
     <span id="autoEval">評価: まだ計測していません（300回ごとに自動で計測）</span>
   </p>
   <p><small>目安: 300回くらいで断片らしくなり、1,000回を超えると教科書の言い回しが増えます。学習したら下で話しかけてみてください。</small></p>
 </details>
 
 <h2>2. おしゃべり</h2>
+<p><small>AIの返答の下には「Muse の間違い指摘」が表示されます。このページは静的ページで Muse API のキーを埋め込むことはできないため、指摘は Muse が事前にモデルの生成文を採取して作成した指摘データ（data/corrections.json）と照合して表示します。照合できなかった返答には、その旨を正直に表示します。指摘の修正文は、上の学習の教科書にも自動で合流しています。</small></p>
 <div id="chat">
   <div class="msg sys">AIはまだ学習していません。上の「学習開始」を押してから話しかけてください。</div>
 </div>
@@ -92,6 +97,7 @@
 <p><small><a href="./">← 学習デモ（練習1・2）に戻る</a> ／ nobunaga (MIT License) — <a href="https://github.com/shortcut-guide/nobunaga">GitHub</a></small></p>
 
 <script src="model.js"></script>
+<script src="corrections.js"></script>
 <script src="web-search/query.js"></script>
 <script src="web-search/escape.js"></script>
 <script src="web-search/ddg.js"></script>
@@ -137,6 +143,33 @@ function srcInfoUpdate() {
   $("srcInfo").textContent = "開いている場所: " + hereText + " ／ 取得元: " +
     (src === "own" ? "このリポジトリ" : src === "upstream" ? "元リポジトリ (" + UPSTREAM.owner + "/" + UPSTREAM.repo + ")" : "内蔵テキスト");
 }
+// ---- 修正文コーパスの合流 (自動学習の教科書へ) ----
+// Muse が指摘データの修正文だけを集めた data/corrections_corpus.txt を fetch し、
+// 教科書の末尾へ合流させる。合流方法 (繰り返し回数と根拠) は corrections.js を参照。
+// fetch 失敗時は合流せず、従来どおり教科書のみで学習を続行する (フォールバック)。
+let correctionsChars = 0;
+async function applyCorrections() {
+  const src = currentSource();
+  const url = dataUrl(src, "corrections_corpus.txt");
+  if (!url) { $("corrState").textContent = "修正文コーパス: 内蔵テキスト選択中は合流しません"; return; }
+  let corr = "";
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (r.ok) corr = (await r.text()).trim();
+  } catch (e) { /* 読めなければ合流なしで続行 */ }
+  if (!corr) { $("corrState").textContent = "修正文コーパス: 読み込めなかったため合流なし（教科書のみで学習）"; return; }
+  correctionsChars = corr.length;
+  const cur = $("lmText").value.trim();
+  if (cur.includes(corr)) {
+    $("corrState").textContent = "修正文コーパス: " + correctionsChars + " 文字を合流中（合流済み）";
+    return;
+  }
+  $("lmText").value = window.NobunagaCorrections.mergeCorrectionsCorpus(cur, corr);
+  $("corrState").textContent = "修正文コーパス: " + correctionsChars + " 文字を合流中（教科書末尾に " +
+    window.NobunagaCorrections.CORRECTIONS_REPEAT + " 回繰り返し）";
+  lmBuild();
+}
+
 async function loadData() {
   const src = currentSource();
   srcInfoUpdate();
@@ -149,6 +182,7 @@ async function loadData() {
   } else {
     $("lmText").value = BUILTIN_TEXT; lmBuild();
   }
+  await applyCorrections();
   // 保存済みの重みがあれば自動で読み込む (学習済みの状態から会話を始められる)
   const wurl = dataUrl(src, "model_weights.json");
   if (wurl) {
@@ -312,6 +346,50 @@ function addMsg(text, cls) {
   return div;
 }
 
+// ---- Muse の間違い指摘 (データセットとの照合) ----
+// 指摘データセット data/corrections.json は遅延読み込みして使い回す。
+let correctionsDataPromise = null;
+function loadCorrectionsData() {
+  if (!correctionsDataPromise) {
+    correctionsDataPromise = (async () => {
+      const url = dataUrl(currentSource(), "corrections.json") || "data/corrections.json";
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error("corrections " + r.status);
+      return r.json();
+    })();
+  }
+  return correctionsDataPromise;
+}
+// 返答バブルの下に指摘欄を付ける。一致しなければ「一致しませんでした」と正直に表示する。
+async function showCorrection(bubble, replyText) {
+  const box = document.createElement("div");
+  box.className = "note";
+  const title = document.createElement("div");
+  title.className = "noteTitle";
+  title.textContent = "Muse の間違い指摘";
+  box.appendChild(title);
+  const body = document.createElement("div");
+  box.appendChild(body);
+  bubble.appendChild(box);
+  let dataset = null;
+  try { dataset = await loadCorrectionsData(); } catch (e) { /* 読めなければ照合不可 */ }
+  if (!dataset) {
+    body.textContent = "指摘データを読み込めなかったため、この返答は照合できませんでした。";
+    return;
+  }
+  const hit = window.NobunagaCorrections.matchCorrection(replyText, dataset);
+  if (!hit) {
+    body.textContent = "登録済みの指摘パターンには一致しませんでした。";
+    return;
+  }
+  const e = hit.entry;
+  body.textContent = "間違いの種類: " + (e.error_types || []).join("／") + " ― " + e.comment;
+  const fixed = document.createElement("div");
+  fixed.className = "fixed";
+  fixed.textContent = "修正文: " + e.corrected;
+  box.appendChild(fixed);
+}
+
 function reply(userText) {
   if (!trained) {
     addMsg("まだ学習していません。先に「学習開始」を押してください。", "sys");
@@ -326,6 +404,7 @@ function reply(userText) {
     const cut = Math.max(out.lastIndexOf("。"), out.lastIndexOf("、"));
     if (cut > 20) out = out.slice(0, cut + 1);
     bubble.textContent = out || "（うまく書けませんでした。もう少し学習させてみてください）";
+    if (out) showCorrection(bubble, out);
     bubble.scrollIntoView({ behavior: "smooth", block: "end" });
   }, 60);
 }
