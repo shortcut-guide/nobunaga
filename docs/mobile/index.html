@@ -50,7 +50,7 @@
   ／ loss: <span class="num" id="lmLoss">-</span>
   ／ パラメータ数: <span class="num" id="lmParams">-</span></p>
   <p>評価（教科書で推論を計測）: perplexity <span class="num" id="evPpl">-</span>（目標 20 以下）
-  ／ 次文字正解率 <span class="num" id="evTop1">-</span>（目標 50% 以上）
+  ／ 次文字正解率 <span class="num" id="evTop1">-</span>（目標 100%）
   <br><small>評価方法と各学習の合格ラインは <a href="../evaluation.md">評価基準</a> を参照。学習中は300回ごとに自動で評価し、状態を確認します。</small></p>
   <div id="evLog" style="font-size:.85rem; color:var(--muted); white-space:pre-wrap;"></div>
   <p><small id="ghState">GitHub登録: -</small></p>
@@ -115,7 +115,7 @@ function renderEval(ev, step, record) {
   if (record) {
     lastEvalStep = step;
     if (ev.ppl < bestPpl) bestPpl = ev.ppl;
-    const ok = ev.ppl <= 20 && ev.top1 >= 0.5;
+    const ok = ev.ppl <= 20 && ev.top1 >= 1.0;
     const line = "step " + step + ": PPL " + ev.ppl.toFixed(1) + " / 正解率 " + (ev.top1 * 100).toFixed(0) + "%" +
       (ok ? "（目標達成）" : "") + "（最良 PPL " + bestPpl.toFixed(1) + "）";
     const log = $("evLog");

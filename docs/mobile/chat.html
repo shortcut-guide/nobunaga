@@ -288,9 +288,9 @@ function autoEvaluate() {
   const ev = lm.evaluate($("lmText").value);
   if (!ev) return;
   lastAutoEvalStep = lm.step;
-  const ok = ev.ppl <= 20 && ev.top1 >= 0.5;
+  const ok = ev.ppl <= 20 && ev.top1 >= 1.0;
   $("autoEval").textContent = "評価 (step " + lm.step + "): PPL " + ev.ppl.toFixed(1) + "（目標 20 以下）" +
-    " / 次文字正解率 " + (ev.top1 * 100).toFixed(0) + "%（目標 50% 以上）" + (ok ? " → 目標達成" : "");
+    " / 次文字正解率 " + (ev.top1 * 100).toFixed(0) + "%（目標 100%）" + (ok ? " → 目標達成" : "");
 }
 
 function autoSave() {
