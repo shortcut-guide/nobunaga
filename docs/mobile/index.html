@@ -31,6 +31,7 @@
 <div class="brand"><div class="logo">N</div><h1>nobunaga — AIの学習</h1></div>
 <p>このページを開くと、<strong>あなたのスマホの中だけでAIの学習を自動で実施</strong>します。
 サーバーには何も送りません。進み具合は端末に自動保存され、次に開いたとき続きから学習します。
+学習回数に上限はなく、「自動学習を止める」を押すまで学習を続けます。
 学習のしくみは <a href="../how-to-train.md">学習ガイド</a> へ。</p>
 
 <div class="card">
@@ -45,8 +46,7 @@
   <p><small>教科書（学習させる文章）。書き換えると、その文章で学習し直します。</small></p>
   <textarea id="lmText" rows="8">人工知能は、人間の知能を機械で再現する技術である。機械学習は、データから規則を自動で学ぶ手法である。ニューラルネットワークは、脳の神経回路を模した計算モデルである。深層学習は、多層のニューラルネットワークを用いる手法である。言語モデルは、文章の次の単語を予測するモデルである。予測を繰り返すことで、文章を生成できる。小さなモデルから作り始めることが、理解への近道である。まず数えることから始める。次に学習させる。最後に大きなモデルへ進む。誰でも、自分のパソコンで、今日から始められる。学習とは、予測と答え合わせを繰り返すことである。間違いを少しずつ直すことで、モデルは賢くなる。データの質が、モデルの質を決める。良い文章で学べば、良い文章が書けるようになる。</textarea>
   <p>状態: <span class="num" id="runState">準備中</span></p>
-  <div class="bar"><div id="runBar"></div></div>
-  <p>学習回数: <span class="num" id="lmStep">0</span> ／ <span class="num">3000</span>
+  <p>学習回数: <span class="num" id="lmStep">0</span> 回（上限なし）
   ／ loss: <span class="num" id="lmLoss">-</span>
   ／ パラメータ数: <span class="num" id="lmParams">-</span></p>
   <p>評価（教科書で推論を計測）: perplexity <span class="num" id="evPpl">-</span>（目標 20 以下）
@@ -88,7 +88,7 @@ function drawGraph(canvas, hist, color) {
 
 /* 学習の実施 (Web Worker で裏側実行・自動保存・自動再開)。保存形式は chat と共通 */
 const AUTO_KEY = "nobunaga_autolearn_v1";
-const TARGET = 3000, SAVE_EVERY = 150;
+const SAVE_EVERY = 150;
 const EVAL_EVERY = 300; // 学習中、この回数ごとに評価する
 let wk = null, wkStep = 0, wkRunning = false, wkReady = false;
 let hist = [], lastSaved = 0, lastEvalStep = 0, bestPpl = Infinity, lastEv = null;
@@ -96,8 +96,7 @@ let exportWaiters = [], evalWaiters = [], wakeLock = null;
 
 function showStep() {
   $("lmStep").textContent = wkStep;
-  $("runBar").style.width = Math.min(100, (wkStep / TARGET) * 100) + "%";
-  $("btnState").textContent = (wkRunning ? "学習中" : "停止中") + "（" + wkStep + " / " + TARGET + " 回）";
+  $("btnState").textContent = (wkRunning ? "学習中" : "停止中") + "（" + wkStep + " 回）";
 }
 function requestExport(cb) { exportWaiters.push(cb); wk.postMessage({ type: "export" }); }
 function requestEval(record) { evalWaiters.push(record); wk.postMessage({ type: "evaluate" }); }
@@ -121,6 +120,8 @@ function renderEval(ev, step, record) {
       (ok ? "（目標達成）" : "") + "（最良 PPL " + bestPpl.toFixed(1) + "）";
     const log = $("evLog");
     log.textContent = (line + "\n" + log.textContent).split("\n").slice(0, 11).join("\n");
+    // 評価が完了するたびに、その時点の重みと評価結果を GitHub へ登録する
+    ghRegister("step " + step + " の評価完了時");
   }
 }
 function initWorker(weights) {
@@ -140,12 +141,12 @@ function initWorker(weights) {
       startRun();
     } else if (m.type === "progress") {
       wkStep = m.step; hist.push(m.loss);
+      if (hist.length > 600) hist.splice(0, hist.length - 600); // グラフ用履歴は直近分だけ保持 (無制限学習での肥大化防止)
       $("lmLoss").textContent = m.loss.toFixed(3);
       showStep();
       drawGraph($("lmGraph"), hist, "#2563eb");
       if (wkStep - lastSaved >= SAVE_EVERY) saveToLocal();
       if (wkStep - lastEvalStep >= EVAL_EVERY) requestEval(true);
-      if (wkStep - lastGhStep >= GH_EVERY) ghRegister();
     } else if (m.type === "eval") {
       const rec = evalWaiters.shift();
       if (m.ev) renderEval(m.ev, m.step, rec);
@@ -154,11 +155,6 @@ function initWorker(weights) {
       if (cb) cb(m.w);
     } else if (m.type === "gen") {
       $("lmOut").textContent = m.text;
-    } else if (m.type === "done") {
-      wkRunning = false;
-      saveToLocal();
-      stopUi("完了（目標 " + TARGET + " 回に到達、保存済み）");
-      ghRegister();
     }
   };
   wk.postMessage({ type: "init", text: $("lmText").value, weights: weights || null });
@@ -181,11 +177,10 @@ function stopRun(msg) {
   wkRunning = false;
   if (wakeLock) { wakeLock.release(); wakeLock = null; }
   stopUi(msg);
-  if (wkReady && wkStep > 0) { saveToLocal(); requestEval(false); ghRegister(); }
+  if (wkReady && wkStep > 0) { saveToLocal(); requestEval(false); ghRegister("停止時"); }
 }
 function startRun() {
   if (!wkReady || wkRunning) return;
-  if (wkStep >= TARGET) { stopUi("完了（目標 " + TARGET + " 回に到達）"); return; }
   wkRunning = true;
   $("autoBtn").textContent = "自動学習を止める";
   $("runState").textContent = "学習中…";
@@ -196,10 +191,11 @@ function startRun() {
 $("autoBtn").onclick = () => { wkRunning ? stopRun("停止中（保存済み " + lastSaved + " 回）") : startRun(); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && wkRunning) keepAwake(); });
 
-/* 学習記録の GitHub 登録 (重み + 評価ログ)。PAT は chat と共通 (端末内のみ) */
+/* 学習記録の GitHub 登録 (重み + 評価ログ)。PAT は chat と共通 (端末内のみ)
+   登録タイミング: 300回ごとの定期評価が完了するたび + 停止時。
+   直前の登録と同じ step では二重登録しない。失敗しても学習は止めず、次回の評価で再試行する */
 const GH_LOG_PATH = "docs/mobile/data/training_log.json";
 const GH_W_PATH = "docs/mobile/data/model_weights.json";
-const GH_EVERY = 600; // GitHub 登録の間隔 (回)
 let lastGhStep = 0, ghBusy = false;
 function ghRepo() { return here || UPSTREAM; }
 function b64encode(text) {
@@ -224,16 +220,17 @@ async function ghApi(path, method, body) {
   if (!res.ok) throw new Error("GitHub API " + res.status);
   return res.json();
 }
-async function ghRegister() {
+async function ghRegister(trigger) {
   const pat = localStorage.getItem("nobunaga_pat") || "";
   if (!pat) {
-    $("ghState").textContent = "GitHub登録: PAT未設定のため未登録（chat 画面の「3. GitHubに保存する」でPATを設定すると、この端末の学習記録が自動で登録されます）";
+    $("ghState").textContent = "GitHub登録: PAT未設定のため未登録（chat 画面の「3. GitHubに保存する」でPATを設定すると、評価が完了するたびにこの端末の学習記録が自動で登録されます）";
     return;
   }
   if (ghBusy || !wkReady || wkStep === 0 || wkStep === lastGhStep) return;
   ghBusy = true;
   try {
     const w = await new Promise((res) => requestExport(res));
+    if (w.step === lastGhStep) return; // 直前の登録から内容が変わっていなければ二重登録しない
     let log = { version: 1, entries: [] };
     let curLog = null;
     try {
@@ -246,9 +243,9 @@ async function ghRegister() {
     const curW = await ghApi(GH_W_PATH).catch(() => null);
     await ghApi(GH_W_PATH, "PUT", { message: "mobile: register trained weights (step " + w.step + ")", content: b64encode(JSON.stringify(w)), sha: curW ? curW.sha : undefined });
     lastGhStep = w.step;
-    $("ghState").textContent = "GitHub登録: step " + w.step + " の記録と重みを登録済み（" + new Date().toLocaleTimeString() + "）";
+    $("ghState").textContent = "GitHub登録: 成功（" + (trigger || "評価完了時") + "、step " + w.step + " の記録と重みを登録、" + new Date().toLocaleTimeString() + "）";
   } catch (e) {
-    $("ghState").textContent = "GitHub登録: 失敗（" + e.message + "）。学習は継続しています";
+    $("ghState").textContent = "GitHub登録: 失敗（" + e.message + "）。学習は継続しています。次回の評価完了時に再試行します";
   } finally { ghBusy = false; }
 }
 $("lmGen").onclick = () => { if (wkReady) wk.postMessage({ type: "generate" }); };

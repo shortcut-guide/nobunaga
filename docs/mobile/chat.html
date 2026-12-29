@@ -58,7 +58,7 @@
     <span>学習回数: <span class="num" id="lmStep">0</span> ／ loss: <span class="num" id="lmLoss">-</span></span>
   </p>
   <p>
-    <label><input type="checkbox" id="autoLearn" checked> 自動学習（開いたら自動で学習し、進み具合をこの端末に自動保存。次に開いたとき続きから学習します）</label><br>
+    <label><input type="checkbox" id="autoLearn" checked> 自動学習（開いたら自動で学習し、進み具合をこの端末に自動保存。次に開いたとき続きから学習します。学習回数に上限はなく、止めるまで続けます）</label><br>
     <span id="autoState">自動学習: 待機中</span><br>
     <span id="corrState">修正文コーパス: 読み込み中…</span><br>
     <span id="autoEval">評価: まだ計測していません（300回ごとに自動で計測）</span>
@@ -197,7 +197,7 @@ async function loadData() {
       }
     } catch (e) { /* 重みが無ければ未学習のまま */ }
   }
-  // 自動学習: GitHubの重みが無い場合は端末内の保存を引き継ぎ、目標まで自動で学習する
+  // 自動学習: GitHubの重みが無い場合は端末内の保存を引き継ぎ、上限なく自動で学習する
   if (lm && lm.step === 0) autoRestore();
   startAuto();
 }
@@ -278,7 +278,7 @@ $("lmStop").onclick = () => { clearInterval(lmTimer); lmTimer = null; autoMode =
 
 // ---- 自動学習 (端末内へ自動保存し、次回開いたとき続きから再開) ----
 const AUTO_KEY = "nobunaga_autolearn_v1";
-const AUTO_TARGET = 3000;    // 目標の学習回数
+// 学習回数に上限は設けない。止めるまで学習を続ける
 const AUTO_SAVE_EVERY = 150; // 自動保存の間隔 (回)
 const AUTO_EVAL_EVERY = 300; // 定期評価の間隔 (回)
 let autoMode = false, lastSavedStep = 0, lastAutoEvalStep = 0;
@@ -322,14 +322,12 @@ function startAuto() {
   if (!$("autoLearn").checked) { $("autoState").textContent = "自動学習: オフ"; return; }
   if (lmTimer || !lm) return;
   if (lm.chars.join("") !== [...new Set($("lmText").value)].sort().join("")) lmBuild();
-  if (lm.step >= AUTO_TARGET) { $("autoState").textContent = "自動学習: 目標 " + AUTO_TARGET + " 回に到達済み"; return; }
   autoMode = true;
   lmTimer = setInterval(() => {
     trainChunk();
     if (lm.step - lastSavedStep >= AUTO_SAVE_EVERY) autoSave();
     if (lm.step - lastAutoEvalStep >= AUTO_EVAL_EVERY) autoEvaluate();
-    if (lm.step >= AUTO_TARGET) { autoSave(); autoEvaluate(); stopAuto("完了（" + AUTO_TARGET + " 回、端末に保存済み）"); }
-    else $("autoState").textContent = "自動学習: 学習中… " + lm.step + " / " + AUTO_TARGET + " 回（自動保存済み " + lastSavedStep + " 回）";
+    $("autoState").textContent = "自動学習: 学習中… " + lm.step + " 回（自動保存済み " + lastSavedStep + " 回）";
   }, 80);
 }
 $("autoLearn").addEventListener("change", () => {

@@ -6,17 +6,12 @@ importScripts("model.js");
 
 let lm = null, text = "", running = false, timer = null;
 const rng = { s: 1234567 };
-const TARGET = 3000;
+// 学習回数に上限は設けない。画面側から stop が来るまで回し続ける。
 
 function loop() {
   let loss = 0;
-  for (let i = 0; i < 16 && lm.step < TARGET; i++) loss = lm.trainStep(8, 0.01, rng);
+  for (let i = 0; i < 16; i++) loss = lm.trainStep(8, 0.01, rng);
   postMessage({ type: "progress", step: lm.step, loss });
-  if (lm.step >= TARGET) {
-    running = false;
-    clearInterval(timer); timer = null;
-    postMessage({ type: "done", step: lm.step });
-  }
 }
 
 onmessage = (e) => {
