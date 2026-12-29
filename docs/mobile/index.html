@@ -54,6 +54,7 @@
   <br><small>評価方法と各学習の合格ラインは <a href="../evaluation.md">評価基準</a> を参照。学習中は300回ごとに自動で評価し、状態を確認します。</small></p>
   <div id="evLog" style="font-size:.85rem; color:var(--muted); white-space:pre-wrap;"></div>
   <p><small id="ghState">GitHub登録: -</small></p>
+  <p><small id="corrState">修正文コーパス: 読み込み中…</small></p>
   <canvas id="lmGraph" width="640" height="120"></canvas>
   <p>
     <button id="lmGen" class="sub">文章を書かせる</button>
@@ -67,6 +68,7 @@
 <p><small>nobunaga (MIT License) — ソース: <a href="https://github.com/shortcut-guide/nobunaga">github.com/shortcut-guide/nobunaga</a></small></p>
 
 <script src="model.js"></script>
+<script src="corrections.js"></script>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -283,6 +285,29 @@ async function loadCorpus() {
       const r = await fetch(url, { cache: "no-store" });
       if (r.ok) { $("lmText").value = (await r.text()).trim(); }
     } catch (e) { /* 読めなければ現在のテキストのまま */ }
+  }
+  // 修正文コーパスの合流: Muse の指摘データの修正文 (data/corrections_corpus.txt) を
+  // 教科書の末尾へ合流させる。合流方法 (繰り返し回数と根拠) は corrections.js を参照。
+  // fetch 失敗時は合流せず、従来どおり教科書のみで学習を続行する (フォールバック)。
+  if (src === "builtin") {
+    $("corrState").textContent = "修正文コーパス: 内蔵テキスト選択中は合流しません";
+  } else {
+    const curl = src === "own" ? "data/corrections_corpus.txt"
+      : "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/corrections_corpus.txt";
+    let corr = "";
+    try {
+      const r = await fetch(curl, { cache: "no-store" });
+      if (r.ok) corr = (await r.text()).trim();
+    } catch (e) { /* 読めなければ合流なしで続行 */ }
+    if (!corr) {
+      $("corrState").textContent = "修正文コーパス: 読み込めなかったため合流なし（教科書のみで学習）";
+    } else if ($("lmText").value.trim().includes(corr)) {
+      $("corrState").textContent = "修正文コーパス: " + corr.length + " 文字を合流中（合流済み）";
+    } else {
+      $("lmText").value = window.NobunagaCorrections.mergeCorrectionsCorpus($("lmText").value, corr);
+      $("corrState").textContent = "修正文コーパス: " + corr.length + " 文字を合流中（教科書末尾に " +
+        window.NobunagaCorrections.CORRECTIONS_REPEAT + " 回繰り返し）";
+    }
   }
   const saved = readSaved();
   initWorker(saved && saved.text === $("lmText").value ? saved.w : null);
