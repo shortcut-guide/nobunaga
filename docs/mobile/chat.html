@@ -133,6 +133,23 @@ function dataUrl(src, file) {
   if (src === "upstream") return "https://raw.githubusercontent.com/" + UPSTREAM.owner + "/" + UPSTREAM.repo + "/main/docs/mobile/data/" + file;
   return null;
 }
+// Pages の相対パスはデプロイ完了まで 404 になることがあるため、
+// 失敗したら raw (main の実ファイル) から読み直す
+function rawUrl(file) {
+  const t = here || UPSTREAM;
+  return "https://raw.githubusercontent.com/" + t.owner + "/" + t.repo + "/main/docs/mobile/data/" + file;
+}
+async function fetchDataJson(src, file) {
+  const url = dataUrl(src, file);
+  if (!url) return null;
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (r.ok) return await r.json();
+  } catch (e) { /* フォールバックへ */ }
+  const r2 = await fetch(rawUrl(file), { cache: "no-store" });
+  if (!r2.ok) throw new Error("保存済みの重みがありません");
+  return r2.json();
+}
 function currentSource() {
   const el = document.querySelector('input[name="src"]:checked');
   return el ? el.value : "own";
@@ -184,12 +201,10 @@ async function loadData() {
   }
   await applyCorrections();
   // 保存済みの重みがあれば自動で読み込む (学習済みの状態から会話を始められる)
-  const wurl = dataUrl(src, "model_weights.json");
-  if (wurl) {
+  if (dataUrl(src, "model_weights.json")) {
     try {
-      const r = await fetch(wurl, { cache: "no-store" });
-      if (r.ok) {
-        const j = await r.json();
+      const j = await fetchDataJson(src, "model_weights.json");
+      if (j) {
         if (j.text) { $("lmText").value = j.text; lmBuild(); }
         lm.importWeights(j); trained = true;
         $("lmStep").textContent = lm.step;
@@ -246,9 +261,9 @@ $("saveWeights").onclick = () => {
       JSON.stringify(lm.exportWeights($("lmText").value)), "mobile: save trained weights via chat UI"));
 };
 $("loadWeights").onclick = () => {
-  const wurl = dataUrl(currentSource(), "model_weights.json");
-  if (!wurl) { $("ghStatus").textContent = "内蔵テキスト選択中は重みを読み込みません。取得元を切り替えてください。"; return; }
-  fetch(wurl, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("保存済みの重みがありません"); return r.json(); })
+  const src = currentSource();
+  if (!dataUrl(src, "model_weights.json")) { $("ghStatus").textContent = "内蔵テキスト選択中は重みを読み込みません。取得元を切り替えてください。"; return; }
+  fetchDataJson(src, "model_weights.json")
     .then((j) => {
       if (j.text) { $("lmText").value = j.text; lmBuild(); }
       lm.importWeights(j); trained = true;
