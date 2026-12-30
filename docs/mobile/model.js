@@ -78,9 +78,9 @@ class XorNet {
    (いわゆる makemore 型MLP。Step2 bigram の発展形で、Step3 Transformer の前段) */
 class CharLM {
   constructor(text, opts = {}) {
-    this.context = opts.context ?? 3;
-    this.embDim = opts.embDim ?? 24;
-    this.hidden = opts.hidden ?? 128;
+    this.context = opts.context ?? 8;
+    this.embDim = opts.embDim ?? 32;
+    this.hidden = opts.hidden ?? 256;
     this.chars = [...new Set(text)].sort();
     this.stoi = new Map(this.chars.map((c, i) => [c, i]));
     this.V = this.chars.length;

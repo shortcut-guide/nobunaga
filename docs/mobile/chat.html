@@ -270,7 +270,11 @@ $("loadWeights").onclick = () => {
       $("lmStep").textContent = lm.step;
       $("ghStatus").textContent = "重みを読み込みました（学習回数 " + lm.step + "）";
     })
-    .catch((e) => { $("ghStatus").textContent = "読込失敗: " + e.message; });
+    .catch((e) => {
+      $("ghStatus").textContent = /mismatch/.test(e.message)
+        ? "読込失敗: 保存済みの重みは旧モデル仕様のため使えません。学習は最初から自動で始まります"
+        : "読込失敗: " + e.message;
+    });
 };
 
 // 学習は「小さく区切って、間に画面操作の時間を空ける」のが要点。
